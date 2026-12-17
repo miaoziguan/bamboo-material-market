@@ -861,6 +861,17 @@
       "series": "流浪地球"
     },
     {
+      "id": "英雄远征",
+      "name": "英雄远征",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "流浪地球系列·英雄远征主题便签皮肤（竖版）：顶部「英雄远征」横幅与地球图案，下方留白为书写区。横幅叠加静态银灰扫光；鼠标悬停触发银灰扫光动画，书写区不覆盖。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/英雄远征.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/英雄远征.svg",
+      "series": "流浪地球"
+    },
+    {
       "id": "白菜",
       "name": "白菜",
       "type": "sticker",
