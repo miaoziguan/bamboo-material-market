@@ -839,6 +839,28 @@
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/西西弗斯神话.svg"
     },
     {
+      "id": "流浪地球",
+      "name": "流浪地球",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "流浪地球主题便签皮肤（横版）：银灰渐变底与黑色「流浪地球」字样，右侧留白为书写区。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/流浪地球.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/流浪地球.svg",
+      "series": "流浪地球"
+    },
+    {
+      "id": "流浪地球O",
+      "name": "流浪地球O",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "流浪地球主题便签皮肤（竖版）：顶部「流浪地球」横幅与地球图案，下方留白为书写区。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/流浪地球O.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/流浪地球O.svg",
+      "series": "流浪地球"
+    },
+    {
       "id": "白菜",
       "name": "白菜",
       "type": "sticker",
