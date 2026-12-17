@@ -843,8 +843,8 @@
       "name": "流浪地球",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.0.0",
-      "description": "流浪地球主题便签皮肤（横版）：银灰渐变底与黑色「流浪地球」字样，右侧留白为书写区。",
+      "version": "1.0.1",
+      "description": "流浪地球主题便签皮肤（横版）：银灰渐变底与黑色「流浪地球」字样，右侧留白为书写区。v1.0.1 插画区叠加静态银灰扫光，书写区不变。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/流浪地球.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/流浪地球.svg",
       "series": "流浪地球"
@@ -854,8 +854,8 @@
       "name": "流浪地球O",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.0.1",
-      "description": "流浪地球主题便签皮肤（竖版）：顶部「流浪地球」横幅与地球图案，下方留白为书写区。v1.0.1 加宽文字编辑区：左右 8%→5%。",
+      "version": "1.0.2",
+      "description": "流浪地球主题便签皮肤（竖版）：顶部「流浪地球」横幅与地球图案，下方留白为书写区。v1.0.1 加宽文字编辑区：左右 8%→5%。v1.0.2 顶部横幅叠加静态银灰扫光，书写区不变。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/流浪地球O.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/流浪地球O.svg",
       "series": "流浪地球"

@@ -7,9 +7,18 @@
       <stop offset="0.9261" stop-color="#cccccc" data-vc-midpoint="0.6714"/>
       <stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
+      <linearGradient id="p107998-laser-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="352.5" y2="56">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="0.54" stop-color="#f2f6f8" stop-opacity="0.24"/>
+      <stop offset="0.68" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <g id="p107998-Layer_1" data-name="Layer 1">
     <path d="M0.097 0.097 H794.38 V396.326 H0.097 Z" fill="url(#p107998-linear-gradient-1)" stroke="#ffffff" stroke-width="0.194" stroke-miterlimit="10"/>
+    <rect x="0.097" y="0.097" width="352.5" height="396.229" fill="url(#p107998-laser-sheen)"/>
     <g>
       <g>
         <path d="M334.513 27.257 L334.513 352.383 L323.328 352.383 L322.969 352.383 L322.647 352.541 L294.576 366.332 L36.435 366.332 L29.425 357.287 L29.425 27.257 L334.513 27.257 M336.058 25.712 L27.88 25.712 L27.88 357.815 L35.677 367.877 L294.935 367.877 L323.328 353.928 L336.058 353.928 Z" fill="#000000"/>
