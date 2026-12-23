@@ -19,3 +19,14 @@ jobs:
       # 零依赖：脚本只用到 Node 内置模块，无需 npm install
       - name: 运行素材发布闸门
         run: node scripts/check-materials.js --report
+
+      # jsDelivr 对 @main 分支的缓存不会因 ?t= 失效，推新后仍可能吐旧 manifest，
+      # 导致用户素材市场收不到「可更新」。闸门通过后主动 purge 本次改动的文件。
+      - name: 清理 jsDelivr @main 缓存
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          paths=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- manifest.json materials previews)
+          for p in $paths; do
+            enc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$p")
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${enc}"
+          done
