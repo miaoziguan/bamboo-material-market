@@ -65,7 +65,10 @@ function normalizeSvg(svg, prefix) {
   const classMap = {};
   for (const m of styleBlock.matchAll(/\.([A-Za-z0-9_-]+)\s*\{([^}]*)\}/g)) {
     const decls = {};
-    for (const d of m[2].split(";")) {
+    // 设计稿 <style> 用 &apos; 包裹字体名（font-family:&apos;Songti SC&apos;, serif），
+    // 若直接按 ; 切分会把实体劈成 &apos 并产出非法 XML（浏览器整张 SVG 渲染失败）。
+    const declStr = m[2].replace(/&apos;/g, "'").replace(/&quot;/g, '"');
+    for (const d of declStr.split(";")) {
       const i = d.indexOf(":");
       if (i > 0) decls[d.slice(0, i).trim()] = d.slice(i + 1).trim();
     }
