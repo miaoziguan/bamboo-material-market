@@ -894,6 +894,16 @@
       "series": "草木人间"
     },
     {
+      "id": "日拱一卒",
+      "name": "日拱一卒",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "日拱一卒便签皮肤，悬停时「卒」字圆章旋转 360° 后回归原位。拖进画布新建卡片。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/日拱一卒.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/日拱一卒.svg"
+    },
+    {
       "id": "白菜",
       "name": "白菜",
       "type": "sticker",
