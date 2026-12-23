@@ -174,11 +174,13 @@ const material = {
         92%  { transform:translate(-3%,0) scale(1) rotate(0deg); }
         100% { transform:translate(0,0) scale(1) rotate(0deg); }
       }
-      .tw-card[data-paper="日拱一卒"]:hover .tw-card-main::before{
+      /* 编辑态（.editing / 正文聚焦）不触发动效，避免打字时圆章跳动分散注意力；
+         若在动效中途点进编辑，选择器失配会立即取消动画、圆章归位。 */
+      .tw-card[data-paper="日拱一卒"]:hover:not(.editing):not(:focus-within) .tw-card-main::before{
         animation:bm-rigong-badge-step 1.1s 1;
       }
       /* 圆章跃出卡片时可能与邻卡重叠，悬停期间把本卡提到最前 */
-      .tw-card[data-paper="日拱一卒"]:hover{ z-index:60; }
+      .tw-card[data-paper="日拱一卒"]:hover:not(.editing){ z-index:60; }
       /* ── 暗色主题：圆章跃出卡片后反白 ──
          与位移同周期，紧贴跨出卡片右缘（约 30.5%）与弹回卡内（约 67%）两处边界：
          28%–34% 翻白、65%–69% 翻黑；停在纸带上的黑章维持原样，亮色主题完全不受影响。 */
@@ -187,7 +189,7 @@ const material = {
         34%,65%  { filter:invert(1); }
         69%,100% { filter:invert(0); }
       }
-      :host(.dark) .tw-card[data-paper="日拱一卒"]:hover .tw-card-main::before{
+      :host(.dark) .tw-card[data-paper="日拱一卒"]:hover:not(.editing):not(:focus-within) .tw-card-main::before{
         animation:bm-rigong-badge-step 1.1s 1, bm-rigong-badge-invert 1.1s 1;
       }`;
   },
