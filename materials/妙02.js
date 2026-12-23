@@ -86,17 +86,29 @@ const material = {
     <circle class="miao02-eye" cx="277.275" cy="56.714" r="6.54" fill="#000000"/>
   </g>
 
-    <!-- 妙02 悬停交互：眼珠沿笑眼弧线左滑→回右、感叹号弹起、腮红变浓；:not(:active) 避免拖拽时误触发 -->
+    <!-- 妙02 悬停交互：眼珠沿白色月牙中线滑到最左→回右（关键帧按弧长采样，缓动编排在间距里，linear 不切角）、感叹号弹起、腮红变浓；:not(:active) 避免拖拽时误触发 -->
     <style>
       .miao02-eye,.miao02-bang,.miao02-blush{ will-change:transform,opacity; }
       .miao02-bang,.miao02-blush{ transform-box:fill-box; transform-origin:center; }
       .miao02-blush{ opacity:.78; }
       @keyframes bm-miao02-eye-glance{
-        0%,100% { transform:translate(0,0); }
-        14%     { transform:translate(-18px,-7px); }
-        28%,56% { transform:translate(-36px,0); }
-        72%     { transform:translate(-18px,-7px); }
-        86%     { transform:translate(0,0); }
+        0%,100%   { transform:translate(0,0); }
+        1.5%      { transform:translate(-5px,-4.6px); }
+        5.5%      { transform:translate(-11.4px,-8.2px); }
+        11.5%     { transform:translate(-18.7px,-9.6px); }
+        18%       { transform:translate(-26px,-8.8px); }
+        24%       { transform:translate(-32.6px,-5.6px); }
+        28%       { transform:translate(-38.1px,-0.6px); }
+        29.5%     { transform:translate(-42.7px,2px); }
+        30%,56%   { transform:translate(-45.6px,3.3px); }
+        56.5%     { transform:translate(-42.7px,2px); }
+        57.5%     { transform:translate(-38.1px,-0.6px); }
+        62%       { transform:translate(-32.6px,-5.6px); }
+        68%       { transform:translate(-26px,-8.8px); }
+        74.5%     { transform:translate(-18.7px,-9.6px); }
+        80.5%     { transform:translate(-11.4px,-8.2px); }
+        84.5%     { transform:translate(-5px,-4.6px); }
+        86%       { transform:translate(0,0); }
       }
       @keyframes bm-miao02-bang-pop{
         0%,100% { transform:translateY(0) scale(1); }
@@ -109,7 +121,7 @@ const material = {
         28%,62% { opacity:1; transform:scale(1.12); }
       }
       .miao02-root:hover:not(:active) .miao02-eye{
-        animation:bm-miao02-eye-glance .95s ease-in-out 1;
+        animation:bm-miao02-eye-glance .95s linear 1;
       }
       .miao02-root:hover:not(:active) .miao02-bang{
         animation:bm-miao02-bang-pop .95s ease-out 1;
