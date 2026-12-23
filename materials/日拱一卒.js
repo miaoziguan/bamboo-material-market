@@ -178,7 +178,18 @@ const material = {
         animation:bm-rigong-badge-step 1.1s 1;
       }
       /* 圆章跃出卡片时可能与邻卡重叠，悬停期间把本卡提到最前 */
-      .tw-card[data-paper="日拱一卒"]:hover{ z-index:60; }`;
+      .tw-card[data-paper="日拱一卒"]:hover{ z-index:60; }
+      /* ── 暗色主题：圆章跃出卡片后反白 ──
+         与位移同周期，紧贴跨出卡片右缘（约 30.5%）与弹回卡内（约 67%）两处边界：
+         28%–34% 翻白、65%–69% 翻黑；停在纸带上的黑章维持原样，亮色主题完全不受影响。 */
+      @keyframes bm-rigong-badge-invert{
+        0%,28%   { filter:invert(0); }
+        34%,65%  { filter:invert(1); }
+        69%,100% { filter:invert(0); }
+      }
+      :host(.dark) .tw-card[data-paper="日拱一卒"]:hover .tw-card-main::before{
+        animation:bm-rigong-badge-step 1.1s 1, bm-rigong-badge-invert 1.1s 1;
+      }`;
   },
 
   // paper 用：返回贴纸 DOM（本模板用 preview 作占位，按需改为 render() 自有结构）
