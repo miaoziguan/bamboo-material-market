@@ -119,9 +119,11 @@ const material = {
       }
       /* 主题自带的标题栏：本设计自带标题，隐藏掉 */
       .tw-card[data-paper="日拱一卒"] .tw-card-title{ visibility:hidden; }
-      /* 交互层铺满卡片；border:none 是关键——清掉主题默认的 2px 下边框，否则卡片底部多一条灰线 */
+      /* 交互层收成「头部感应区」，只覆盖设计稿的白色标题带（top 0.6%–40.8%，含圆章），
+         正文区（top:47% 起）悬停不再触发动效；border:none 清掉主题默认 2px 下边框。 */
       .tw-card[data-paper="日拱一卒"] .tw-card-head{
-        position:absolute; inset:0; border:none; padding:0; margin:0; z-index:1;
+        position:absolute; top:1%; left:3%; right:3%; height:41%;
+        border:none; padding:0; margin:0; z-index:1;
       }
       /* ── 文字编辑区：4 个百分比定义「用户能输入文字」的范围 ──
          top/left/right/bottom 都是相对于卡片。建议先用设计稿量出可写字块的位置。
@@ -174,13 +176,14 @@ const material = {
         92%  { transform:translate(-3%,0) scale(1) rotate(0deg); }
         100% { transform:translate(0,0) scale(1) rotate(0deg); }
       }
-      /* 编辑态（.editing / 正文聚焦）不触发动效，避免打字时圆章跳动分散注意力；
+      /* 只有悬停头部感应区（.tw-card-head:hover）才触发动效，正文区不误触发；
+         编辑态（.editing / 正文聚焦）同样屏蔽，避免打字时圆章跳动分散注意力；
          若在动效中途点进编辑，选择器失配会立即取消动画、圆章归位。 */
-      .tw-card[data-paper="日拱一卒"]:hover:not(.editing):not(:focus-within) .tw-card-main::before{
+      .tw-card[data-paper="日拱一卒"]:not(.editing):not(:focus-within) .tw-card-main:has(> .tw-card-head:hover)::before{
         animation:bm-rigong-badge-step 1.1s 1;
       }
-      /* 圆章跃出卡片时可能与邻卡重叠，悬停期间把本卡提到最前 */
-      .tw-card[data-paper="日拱一卒"]:hover:not(.editing){ z-index:60; }
+      /* 圆章跃出卡片时可能与邻卡重叠，头部悬停期间把本卡提到最前 */
+      .tw-card[data-paper="日拱一卒"]:not(.editing):has(.tw-card-head:hover){ z-index:60; }
       /* ── 暗色主题：圆章跃出卡片后反白 ──
          与位移同周期，按跨缘时刻铺开渐变而非硬切：
          圆章完全离开卡缘在 30.7%，22%–38%（≈176ms）渐白，出卡点落在过渡中点；
@@ -191,7 +194,7 @@ const material = {
         38%,64%  { filter:invert(1); animation-timing-function:ease-in-out; }
         78%,100% { filter:invert(0); }
       }
-      :host(.dark) .tw-card[data-paper="日拱一卒"]:hover:not(.editing):not(:focus-within) .tw-card-main::before{
+      :host(.dark) .tw-card[data-paper="日拱一卒"]:not(.editing):not(:focus-within) .tw-card-main:has(> .tw-card-head:hover)::before{
         animation:bm-rigong-badge-step 1.1s 1, bm-rigong-badge-invert 1.1s 1;
       }`;
   },

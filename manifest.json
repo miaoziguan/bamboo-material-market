@@ -898,8 +898,8 @@
       "name": "日拱一卒",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.0.6",
-      "description": "日拱一卒便签皮肤，非编辑态悬停时「卒」字圆章跃出卡片外（暗色主题反白）后回弹归位。拖进画布新建卡片。",
+      "version": "1.0.7",
+      "description": "日拱一卒便签皮肤，非编辑态悬停顶部标题带时「卒」字圆章跃出卡片外（暗色主题渐反白）后回弹归位。拖进画布新建卡片。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/日拱一卒.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/日拱一卒.svg"
     },
