@@ -142,6 +142,12 @@ const material = {
       /* 齿边与噪点元素：不隐藏会带上主题默认装饰 */
       .tw-card[data-paper="菊"] .tw-card-edge,
       .tw-card[data-paper="菊"] .tw-card-noise{display:none;}
+      /* 借 .tw-card-edge-bottom 做花头自转的裁切框（与卡片等大）：
+         花瓣探出纸边时干净裁在卡内，又不裁掉底图投影、也不影响卡外的工具条 */
+      .tw-card[data-paper="菊"] .tw-card-edge-bottom{
+        display:block; position:absolute; inset:0; width:auto; height:auto;
+        overflow:hidden; background:none; pointer-events:none; z-index:1;
+      }
       /* 卡片主体：display:block 覆盖主题的 flex 布局，color 供正文继承 */
       .tw-card[data-paper="菊"] .tw-card-main{
         background:transparent; color:var(--ink-dark); position:relative; height:100%; padding:0; display:block;
@@ -216,11 +222,12 @@ const material = {
         animation:bm-caoren-seal-press .7s 1;
       }
 
-      /* ── 「花头花瓣」旋转层 ──
+      /* ── 「花头花瓣」自转层 ──
          15 瓣菊花与花心从底图拆成独立图层，此处按原坐标叠回（底图已去掉花头）；
-         transform-origin 精确落在花心 (191.8, 76.2)，悬停整株菊时花瓣绕花心原地来回转动 ±15°：
-         16 点正弦采样、linear 逐段插值保证速度连续不顿挫，不越过卡片上沿与题诗；杆与两片叶全程不动。 */
-      .tw-card[data-paper="菊"]::before{
+         transform-origin 精确落在花心 (191.8, 76.2)，悬停整株菊时绕花心持续逆时针自转 360°：
+         花瓣从根部到尖端整体呈逆时针收卷，故取逆时针方向与形态角度趋势一致；
+         花头置于等大裁切框内，越出纸边的花瓣干净裁在卡内（不裁底图投影、不影响卡外工具条）；杆与两片叶全程不动。 */
+      .tw-card[data-paper="菊"] .tw-card-edge-bottom::before{
         content:''; position:absolute;
         left:34.118%; top:2.513%;
         width:62.809%; height:30.649%;
@@ -229,24 +236,9 @@ const material = {
         pointer-events:none; z-index:1;
         transform-origin:47.13% 38.07%;
       }
-      @keyframes bm-ju-head-turn{
-        0% { transform:rotate(0.000deg); }
-        6.25% { transform:rotate(5.740deg); }
-        12.5% { transform:rotate(10.607deg); }
-        18.75% { transform:rotate(13.858deg); }
-        25% { transform:rotate(15.000deg); }
-        31.25% { transform:rotate(13.858deg); }
-        37.5% { transform:rotate(10.607deg); }
-        43.75% { transform:rotate(5.740deg); }
-        50% { transform:rotate(0.000deg); }
-        56.25% { transform:rotate(-5.740deg); }
-        62.5% { transform:rotate(-10.607deg); }
-        68.75% { transform:rotate(-13.858deg); }
-        75% { transform:rotate(-15.000deg); }
-        81.25% { transform:rotate(-13.858deg); }
-        87.5% { transform:rotate(-10.607deg); }
-        93.75% { transform:rotate(-5.740deg); }
-        100% { transform:rotate(-0.000deg); }
+      @keyframes bm-ju-head-spin{
+        from { transform:rotate(0deg); }
+        to   { transform:rotate(-360deg); }
       }
       /* ── 「茎叶」静态层 ──
          花茎与两片叶（原图叠在花头之上，故单独成层压在花头层之上）；
@@ -259,9 +251,9 @@ const material = {
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
       }
-      /* 同圆印：仅悬停整株菊触发花头来回转动，编辑态屏蔽 */
-      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{
-        animation:bm-ju-head-turn 4.8s linear infinite;
+      /* 同圆印：仅悬停整株菊触发花头逆时针自转，编辑态屏蔽 */
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{
+        animation:bm-ju-head-spin 20s linear infinite;
       }
       `;
   },

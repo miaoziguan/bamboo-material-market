@@ -291,7 +291,8 @@ const material = {
       /* ── 「莲朵」动效层 ──
          莲朵（花瓣 + 花心 11 粒花蕊）从底图拆成独立图层，杆已回归静态底图；
          transform-origin 精确落在花心 (182.1, 74.9)，悬停整株莲时「随波」：
-         16 点正弦采样上下轻浮 ±1.2% 并 ±0.6° 微晃，linear 逐段插值速度连续不顿挫；杆原地不动。 */
+         16 点正弦采样上下轻浮 ±5.5%（约 ±8.6 单位）、左右微荡 ±1.2% 并 ±2.2° 轻晃，
+         linear 逐段插值速度连续不顿挫；幅度按裁层后实际尺寸放大，杆原地不动且与花底始终相连。 */
       .tw-card[data-paper="莲"]::before{
         content:''; position:absolute;
         left:25.978%; top:2.306%;
@@ -302,22 +303,23 @@ const material = {
         transform-origin:47.94% 40.20%;
       }
       @keyframes bm-lian-ripple{
-        0% { transform:translateY(0) rotate(0deg); }
-        6.25% { transform:translateY(0.459%) rotate(0.230deg); }
-        12.5% { transform:translateY(0.849%) rotate(0.424deg); }
-        18.75% { transform:translateY(1.109%) rotate(0.554deg); }
-        25% { transform:translateY(1.200%) rotate(0.600deg); }
-        31.25% { transform:translateY(1.109%) rotate(0.554deg); }
-        37.5% { transform:translateY(0.849%) rotate(0.424deg); }
-        43.75% { transform:translateY(0.459%) rotate(0.230deg); }
-        50% { transform:translateY(0) rotate(0deg); }
-        56.25% { transform:translateY(-0.459%) rotate(-0.230deg); }
-        62.5% { transform:translateY(-0.849%) rotate(-0.424deg); }
-        68.75% { transform:translateY(-1.109%) rotate(-0.554deg); }
-        75% { transform:translateY(-1.200%) rotate(-0.600deg); }
-        81.25% { transform:translateY(-1.109%) rotate(-0.554deg); }
-        87.5% { transform:translateY(-0.849%) rotate(-0.424deg); }
-        93.75% { transform:translateY(-0.459%) rotate(-0.230deg); }
+        0% { transform:translate(0.000%,0.000%) rotate(0.000deg); }
+        6.25% { transform:translate(0.459%,2.105%) rotate(0.842deg); }
+        12.5% { transform:translate(0.849%,3.889%) rotate(1.556deg); }
+        18.75% { transform:translate(1.109%,5.081%) rotate(2.033deg); }
+        25% { transform:translate(1.200%,5.500%) rotate(2.200deg); }
+        31.25% { transform:translate(1.109%,5.081%) rotate(2.033deg); }
+        37.5% { transform:translate(0.849%,3.889%) rotate(1.556deg); }
+        43.75% { transform:translate(0.459%,2.105%) rotate(0.842deg); }
+        50% { transform:translate(0.000%,0.000%) rotate(0.000deg); }
+        56.25% { transform:translate(-0.459%,-2.105%) rotate(-0.842deg); }
+        62.5% { transform:translate(-0.849%,-3.889%) rotate(-1.556deg); }
+        68.75% { transform:translate(-1.109%,-5.081%) rotate(-2.033deg); }
+        75% { transform:translate(-1.200%,-5.500%) rotate(-2.200deg); }
+        81.25% { transform:translate(-1.109%,-5.081%) rotate(-2.033deg); }
+        87.5% { transform:translate(-0.849%,-3.889%) rotate(-1.556deg); }
+        93.75% { transform:translate(-0.459%,-2.105%) rotate(-0.842deg); }
+        100% { transform:translate(-0.000%,-0.000%) rotate(-0.000deg); }
       }
       /* ── 顶部小字层（14 个字形）──
          原图压在莲朵之上，故单独成层、同样 z-index:1 但 DOM 靠后（压在莲朵之上）；不参与动画。 */
@@ -331,7 +333,7 @@ const material = {
       }
       /* 同圆印：仅悬停整株莲触发，编辑态屏蔽；莲朵随波浮沉循环 */
       .tw-card[data-paper="莲"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{
-        animation:bm-lian-ripple 4.6s linear infinite;
+        animation:bm-lian-ripple 3.6s linear infinite;
       }
       `;
   },
