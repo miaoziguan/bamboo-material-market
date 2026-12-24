@@ -876,8 +876,8 @@
       "name": "松",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.1.0",
-      "description": "草木人间系列 · 松主题便签皮肤，悬停顶部标题带时左上圆印盖印一次。拖进画布新建卡片。",
+      "version": "1.2.0",
+      "description": "草木人间系列 · 松主题便签皮肤，悬停松株时左上圆印盖印、三簇松针错相极慢微颤（树干不动）。拖进画布新建卡片。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/松.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/松.svg",
       "series": "草木人间"
