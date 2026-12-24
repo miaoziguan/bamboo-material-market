@@ -182,12 +182,14 @@ const material = {
       /* 圆章跃出卡片时可能与邻卡重叠，悬停期间把本卡提到最前 */
       .tw-card[data-paper="日拱一卒"]:hover:not(.editing){ z-index:60; }
       /* ── 暗色主题：圆章跃出卡片后反白 ──
-         与位移同周期，紧贴跨出卡片右缘（约 30.5%）与弹回卡内（约 67%）两处边界：
-         28%–34% 翻白、65%–69% 翻黑；停在纸带上的黑章维持原样，亮色主题完全不受影响。 */
+         与位移同周期，按跨缘时刻铺开渐变而非硬切：
+         圆章完全离开卡缘在 30.7%，22%–38%（≈176ms）渐白，出卡点落在过渡中点；
+         回弹时 66.1% 开始压回卡缘、71.7% 完全回纸面，64%–78%（≈154ms）渐黑，翻黑略滞后于回纸。
+         停在纸带上的黑章维持原样，亮色主题完全不受影响。 */
       @keyframes bm-rigong-badge-invert{
-        0%,28%   { filter:invert(0); }
-        34%,65%  { filter:invert(1); }
-        69%,100% { filter:invert(0); }
+        0%,22%   { filter:invert(0); animation-timing-function:ease-in-out; }
+        38%,64%  { filter:invert(1); animation-timing-function:ease-in-out; }
+        78%,100% { filter:invert(0); }
       }
       :host(.dark) .tw-card[data-paper="日拱一卒"]:hover:not(.editing):not(:focus-within) .tw-card-main::before{
         animation:bm-rigong-badge-step 1.1s 1, bm-rigong-badge-invert 1.1s 1;
