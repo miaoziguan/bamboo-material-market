@@ -10,7 +10,11 @@ jobs:
     name: 检查素材规范
     runs-on: ubuntu-latest
     steps:
+      # fetch-depth:2 才能在下一步用 git diff-tree 取到本次提交的改动路径
+      # （默认浅克隆 depth=1 无父提交，diff-tree 输出为空，purge 会静默空跑）
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v4
         with:
@@ -25,8 +29,12 @@ jobs:
       - name: 清理 jsDelivr @main 缓存
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          paths=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- manifest.json materials previews)
-          for p in $paths; do
+          # core.quotePath=false 避免中文文件名被转成 "materials/\346\227\245..." 字面量
+          paths=$(git -c core.quotePath=false diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- manifest.json materials previews)
+          # 清单必清，避免 diff-tree 空结果时静默放过旧 manifest
+          paths=$(printf 'manifest.json\n%s' "$paths")
+          printf '%s\n' "$paths" | sort -u | while IFS= read -r p; do
+            [ -n "$p" ] || continue
             enc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$p")
             curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${enc}"
           done
