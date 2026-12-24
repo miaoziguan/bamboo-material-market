@@ -768,8 +768,8 @@
       "name": "菊",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.6.0",
-      "description": "草木人间系列 · 菊主题便签皮肤，悬停菊花时左上圆印盖印、花瓣分三组错相流转。拖进画布新建卡片。",
+      "version": "1.7.0",
+      "description": "草木人间系列 · 菊主题便签皮肤，悬停菊花时左上圆印盖印、相邻花瓣明暗交替起伏。拖进画布新建卡片。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/菊.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/菊.svg",
       "series": "草木人间"

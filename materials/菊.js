@@ -142,10 +142,10 @@ const material = {
       /* 齿边与噪点元素：不隐藏会带上主题默认装饰 */
       .tw-card[data-paper="菊"] .tw-card-edge,
       .tw-card[data-paper="菊"] .tw-card-noise{display:none;}
-      /* 借 .tw-card-edge-bottom 做花头自转的裁切框（与卡片等大）：
-         花瓣探出纸边时干净裁在卡内，又不裁掉底图投影、也不影响卡外的工具条 */
-      /* .tw-card-edge-top 承载静止花心（压在花瓣之上）与第三组花瓣；
-         不设 z-index 以免形成层叠上下文，让 ::before 的 z-index:2 能盖过各组花瓣 */
+      /* 借 .tw-card-edge-bottom 承载第二组花瓣（与卡片等大作为定位框）：
+         不影响底图投影，也不影响卡外的工具条 */
+      /* .tw-card-edge-top 承载静止花心（压在交替明暗的花瓣之上）；
+         不设 z-index 以免形成层叠上下文，让 ::before 的 z-index:2 能盖过花瓣层 */
       .tw-card[data-paper="菊"] .tw-card-edge-top{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:visible; background:none; pointer-events:none;
@@ -234,55 +234,64 @@ const material = {
         animation:bm-caoren-seal-press .7s 1;
       }
 
-      /* ── 「花瓣分批流转」动效层 ──
-         14 片花瓣按隔一取一拆成 3 组（5/5/4 片，绕花心均匀分布），花心单独成静态层压在花瓣之上；
-         三组共享花心 (191.8, 76.2) 为转轴，各做 ±12° 正弦来回转动并错开 120° 相位（5.4s 循环），
-         形成「一波一波顺着花瓣卷势往前推」的流转感，整体轮廓始终均衡、不扫乱题诗；杆与两片叶不动。 */
+      /* ── 「花瓣明暗交替」动效层 ──
+         14 片花瓣按隔一取一拆成 A / B 两组（各 7 片，相邻花瓣永远一明一暗）；
+         花心单独成静态层压在花瓣之上，杆与两片叶不动。
+         两组以 16 点余弦采样做互补的 brightness 1.00→1.24 起伏（相位差 180°、3.6s 循环）：
+         A 组亮起时 B 组保持原色，随后平滑互换，整朵花不位移、不旋转，只有光在花瓣间轮流浮起。 */
       .tw-card[data-paper="菊"]::before{
         content:''; position:absolute;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTIwNC42ODQgNjQuMDQ1IEMyMDQuNjg0IDY0LjA0NSAyMjEuMzE0IDQ2LjIzMSAyMDguNDc0IDM3Ljg0NyBDMTk2LjEzMiAyOS43ODggMjA4LjMxMyAyMy4zNDcgMjE0Ljg4NiAyNi40NDggQzIyMC40MTIgMjkuMDU1IDIzMy4yNDggNDUuNjI1IDIwNi41NzYgNjQuODQ4IEMyMDIuNjcxIDY3LjY2MiAyMDQuNjg0IDY0LjA0NSAyMDQuNjg0IDY0LjA0NSBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDcuNzU4IDgyLjI2MyBDMjA3Ljc1OCA4Mi4yNjMgMjYwLjQ5OCA4My42MyAyNzYuMTA0IDY0LjE3OSBDMjc4Ljk5MiA2MC41NzkgMjg0LjU5MyA2NS40NzkgMjg0LjQ4NCA3Mi43NDUgQzI4NC4yMDEgOTEuNTUgMjQwLjA2NyA5OS40NDggMjA4LjEwMSA4NC4yOSBDMjAzLjc1MSA4Mi4yMjcgMjA3Ljc1OCA4Mi4yNjMgMjA3Ljc1OCA4Mi4yNjMgWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMTkyLjEyMiA5Mi43NzggQzE5Mi4xMjIgOTIuNzc4IDE5My42NTggMTM3Ljk2NCAxODEuODQxIDE1Ny43NzMgQzE3OS40MDQgMTYxLjg1OCAxODUuMTgzIDE2OS4xMzggMTk0LjYzNSAxNjYuNzE1IEMyMTIuMTkyIDE2Mi4yMTMgMjA5LjA5NCAxMjMuNTQ1IDE5NC4xMiA5Mi44OTYgQzE5MS43NzMgODguMDkxIDE5Mi4xMjIgOTIuNzc4IDE5Mi4xMjIgOTIuNzc4IFoiIGZpbGw9IiNmYmExMGYiIC8+PHBhdGggZD0iTTE3Ni44NDQgODUuNDA2IEMxNzYuODQ0IDg1LjQwNiAxNDcuMTc1IDEwNS44ODIgMTI0LjQzOCA4OC40MjMgQzEyMC41MjIgODUuNDE2IDExMy43MTMgOTguNTI4IDEyMi4wNzggMTA4LjA1NiBDMTMxLjMzOCAxMTguNjAyIDE2OC43MjQgMTEwLjEzMyAxNzguMDYgODYuOTQ2IEMxNzkuNTIzIDgzLjMxMSAxNzYuODQ0IDg1LjQwNiAxNzYuODQ0IDg1LjQwNiBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xODkuNjMgNjIuNzkyIEMxODkuNjMgNjIuNzkyIDE4MC4xOTYgNjIuOTE2IDE4NC42NzkgNDUuMzc5IEMxODUuNDEgNDIuNTE5IDE3NS4wMzQgNDAuNzMxIDE3Mi4zOCA0Ny44MzMgQzE2OS40NDMgNTUuNjk1IDE3NC4zMDUgNjUuNTA4IDE4OS4xNjIgNjMuODY4IEMxOTEuNDkxIDYzLjYxMSAxODkuNjMgNjIuNzkyIDE4OS42MyA2Mi43OTIgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTE5OC4wMTYgNjAuODc4IEMxOTcuOTMxIDU2LjI4OSAxOTcuNjc1IDQ4Ljc2NCAxOTEuNzUgNDYuNzc2IEMxODMuODkzIDQ0LjEzOSAxOTcuMzIyIDM2Ljg2MiAyMDAuODc5IDQzLjM1OCBDMjAzLjUzNSA0OC4yMDkgMjAwLjYxIDU2Ljk1OCAxOTguOTU4IDYxLjA3OCBDMTk4Ljc2IDYxLjU3MyAxOTguMDI2IDYxLjQxNyAxOTguMDE2IDYwLjg3OCBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDkuODg0IDcwLjI0NSBDMjA5Ljg4NCA3MC4yNDUgMjM4Ljc3NyA0OC4xNjcgMjM0LjIxIDMzLjUyOCBDMjMwLjQ0NiAyMS40NjYgMjM4Ljc5OCAyMC41MDYgMjQzLjgwMiAyNS43NzYgQzI1MC4wNjYgMzIuMzc0IDI0Mi44MDkgNjEuODA2IDIxMS40MjYgNzEuNjA1IEMyMDYuODMgNzMuMDM5IDIwOS44ODQgNzAuMjQ1IDIwOS44ODQgNzAuMjQ1IFoiIGZpbGw9IiNmZmIxMzIiIC8+PHBhdGggZD0iTTIwNy43NTggODIuMjYzIEMyMDcuNzU4IDgyLjI2MyAyNjAuNDk4IDgzLjYzIDI3Ni4xMDQgNjQuMTc5IEMyNzguOTkyIDYwLjU3OSAyODQuNTkzIDY1LjQ3OSAyODQuNDg0IDcyLjc0NSBDMjg0LjIwMSA5MS41NSAyNDAuMDY3IDk5LjQ0OCAyMDguMTAxIDg0LjI5IEMyMDMuNzUxIDgyLjIyNyAyMDcuNzU4IDgyLjI2MyAyMDcuNzU4IDgyLjI2MyBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0yMDAuMzU4IDkwLjQxOSBDMjAwLjM1OCA5MC40MTkgMjI5LjQ3IDEyMy4zMDYgMjQ5LjM2MiAxMjMuMDEgQzI1My45NzcgMTIyLjk0MSAyNTQuMTI4IDEzMi40NCAyNTAuMzM5IDEzNS45MTggQzIzNi40ODMgMTQ4LjYzNSAyMTAuMTM4IDEyNS42ODMgMTk5LjEyNSA5Mi4wNjMgQzE5Ny42MjYgODcuNDg5IDIwMC4zNTggOTAuNDE5IDIwMC4zNTggOTAuNDE5IFoiIGZpbGw9IiNmYmExMGYiIC8+PHBhdGggZD0iTTE4Ny4zMTggOTMuNDg4IEMxODcuMzE4IDkzLjQ4OCAxNjguMzYgMTQxLjI1MSAxNDUuNzQgMTU1LjA5OSBDMTQxLjUyNyAxNTcuNjc5IDE0OS4yODcgMTYzLjcxNSAxNTMuOTc2IDE2NS4zMjUgQzE3MS4xMjYgMTcxLjIxNCAxODcuNDk1IDEzMS4wMDggMTg5LjAyNSA5NC41NTYgQzE4OS4yNjQgODguODQyIDE4Ny4zMTggOTMuNDg4IDE4Ny4zMTggOTMuNDg4IFoiIGZpbGw9IiNmYmExMGYiIC8+PHBhdGggZD0iTTE3Ni44NDQgODUuNDA2IEMxNzYuODQ0IDg1LjQwNiAxNDcuMTc1IDEwNS44ODIgMTI0LjQzOCA4OC40MjMgQzEyMC41MjIgODUuNDE2IDExMy43MTMgOTguNTI4IDEyMi4wNzggMTA4LjA1NiBDMTMxLjMzOCAxMTguNjAyIDE2OC43MjQgMTEwLjEzMyAxNzguMDYgODYuOTQ2IEMxNzkuNTIzIDgzLjMxMSAxNzYuODQ0IDg1LjQwNiAxNzYuODQ0IDg1LjQwNiBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzcuMzIyIDczLjM1OSBDMTc3LjMyMiA3My4zNTkgMTYzLjIxIDY4LjkyNSAxNjcuOTY2IDUwLjMxOSBDMTY4Ljc0MiA0Ny4yODQgMTU3LjczMyA0NS4zODcgMTU0LjkxOCA1Mi45MjIgQzE1MS44MDEgNjEuMjYzIDE2MS4wNjIgNzYuMjQxIDE3Ni44MjYgNzQuNSBDMTc5LjI5NyA3NC4yMjggMTc3LjMyMiA3My4zNTkgMTc3LjMyMiA3My4zNTkgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
         left:34.118%; top:2.513%;
         width:62.809%; height:30.649%;
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
-        transform-origin:47.13% 38.07%;
-      }
-      .tw-card[data-paper="菊"] .tw-card-edge-top::after{
-        content:''; position:absolute;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTIwOS44ODQgNzAuMjQ1IEMyMDkuODg0IDcwLjI0NSAyMzguNzc3IDQ4LjE2NyAyMzQuMjEgMzMuNTI4IEMyMzAuNDQ2IDIxLjQ2NiAyMzguNzk4IDIwLjUwNiAyNDMuODAyIDI1Ljc3NiBDMjUwLjA2NiAzMi4zNzQgMjQyLjgwOSA2MS44MDYgMjExLjQyNiA3MS42MDUgQzIwNi44MyA3My4wMzkgMjA5Ljg4NCA3MC4yNDUgMjA5Ljg4NCA3MC4yNDUgWiIgZmlsbD0iI2ZmYjEzMiIgLz48cGF0aCBkPSJNMjA0LjYyNiA4Ni44NTkgQzIwNC42MjYgODYuODU5IDI1NS43MjYgMTA2LjE0IDI3NC4wOTggOTYuMjY5IEMyNzguMTYzIDk0LjA4NCAyODEuMDM1IDEwMy40OTYgMjc4LjkzOSAxMDguMTkyIEMyNzEuMjczIDEyNS4zNjYgMjI3LjYwNyAxMTUuMzM3IDIwNC4xNDcgODguODU3IEMyMDAuOTU0IDg1LjI1NCAyMDQuNjI2IDg2Ljg1OSAyMDQuNjI2IDg2Ljg1OSBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xODcuMzE4IDkzLjQ4OCBDMTg3LjMxOCA5My40ODggMTY4LjM2IDE0MS4yNTEgMTQ1Ljc0IDE1NS4wOTkgQzE0MS41MjcgMTU3LjY3OSAxNDkuMjg3IDE2My43MTUgMTUzLjk3NiAxNjUuMzI1IEMxNzEuMTI2IDE3MS4yMTQgMTg3LjQ5NSAxMzEuMDA4IDE4OS4wMjUgOTQuNTU2IEMxODkuMjY0IDg4Ljg0MiAxODcuMzE4IDkzLjQ4OCAxODcuMzE4IDkzLjQ4OCBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzUuNjEzIDc5LjQ4MiBDMTc1LjYxMyA3OS40ODIgMTUzLjExIDg2LjAwNyAxNDYuNDM1IDY1LjA1MSBDMTQ1LjM0NyA2MS42MzMgMTMzLjUwNCA2Ni40NzIgMTM1LjM0NCA3NS40OTkgQzEzNy4zOCA4NS40OTEgMTYxLjU3MiA5Mi4xNSAxNzUuODI0IDgwLjg5MiBDMTc4LjA1OCA3OS4xMjggMTc1LjYxMyA3OS40ODIgMTc1LjYxMyA3OS40ODIgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
-        left:34.118%; top:2.513%;
-        width:62.809%; height:30.649%;
-        background-size:100% 100%; background-repeat:no-repeat; background-position:center;
-        pointer-events:none; z-index:1;
-        transform-origin:47.13% 38.07%;
       }
       .tw-card[data-paper="菊"] .tw-card-edge-bottom::before{
         content:''; position:absolute;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTE5OC4wMTYgNjAuODc4IEMxOTcuOTMxIDU2LjI4OSAxOTcuNjc1IDQ4Ljc2NCAxOTEuNzUgNDYuNzc2IEMxODMuODkzIDQ0LjEzOSAxOTcuMzIyIDM2Ljg2MiAyMDAuODc5IDQzLjM1OCBDMjAzLjUzNSA0OC4yMDkgMjAwLjYxIDU2Ljk1OCAxOTguOTU4IDYxLjA3OCBDMTk4Ljc2IDYxLjU3MyAxOTguMDI2IDYxLjQxNyAxOTguMDE2IDYwLjg3OCBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDkuNzczIDc2LjQ4IEMyMDkuNzczIDc2LjQ4IDI1NC4wNDIgNjAuMTY4IDI1OC43MjIgMzAuMDg0IEMyNTkuODk1IDIyLjU0NSAyNzguNzc4IDMzLjQyNyAyODAuMTE1IDQyLjExNyBDMjgyLjk3NSA2MC43MDYgMjQzLjYwNSA3OS43MzggMjEwLjc2IDc4LjI4MyBDMjA1Ljk1MSA3OC4wNyAyMDkuNzczIDc2LjQ4IDIwOS43NzMgNzYuNDggWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMjAwLjM1OCA5MC40MTkgQzIwMC4zNTggOTAuNDE5IDIyOS40NyAxMjMuMzA2IDI0OS4zNjIgMTIzLjAxIEMyNTMuOTc3IDEyMi45NDEgMjU0LjEyOCAxMzIuNDQgMjUwLjMzOSAxMzUuOTE4IEMyMzYuNDgzIDE0OC42MzUgMjEwLjEzOCAxMjUuNjgzIDE5OS4xMjUgOTIuMDYzIEMxOTcuNjI2IDg3LjQ4OSAyMDAuMzU4IDkwLjQxOSAyMDAuMzU4IDkwLjQxOSBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzkuODc0IDkxLjMyNCBDMTc5Ljg3NCA5MS4zMjQgMTQ3Ljc0NSAxMzMuNzA2IDExNC4zMTkgMTE2Ljk5MyBDMTA5LjkwMSAxMTQuNzg0IDEwOS42MzkgMTM5LjA1NSAxMjUuNjg0IDE0NS4wNzEgQzE0Mi42NjEgMTUxLjQzOCAxNzAuNDQ2IDEyNy42NCAxODEuMjUgOTIuNzkzIEMxODIuOTQ0IDg3LjMzMSAxNzkuODc0IDkxLjMyNCAxNzkuODc0IDkxLjMyNCBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzcuMzIyIDczLjM1OSBDMTc3LjMyMiA3My4zNTkgMTYzLjIxIDY4LjkyNSAxNjcuOTY2IDUwLjMxOSBDMTY4Ljc0MiA0Ny4yODQgMTU3LjczMyA0NS4zODcgMTU0LjkxOCA1Mi45MjIgQzE1MS44MDEgNjEuMjYzIDE2MS4wNjIgNzYuMjQxIDE3Ni44MjYgNzQuNSBDMTc5LjI5NyA3NC4yMjggMTc3LjMyMiA3My4zNTkgMTc3LjMyMiA3My4zNTkgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTIwNC42ODQgNjQuMDQ1IEMyMDQuNjg0IDY0LjA0NSAyMjEuMzE0IDQ2LjIzMSAyMDguNDc0IDM3Ljg0NyBDMTk2LjEzMiAyOS43ODggMjA4LjMxMyAyMy4zNDcgMjE0Ljg4NiAyNi40NDggQzIyMC40MTIgMjkuMDU1IDIzMy4yNDggNDUuNjI1IDIwNi41NzYgNjQuODQ4IEMyMDIuNjcxIDY3LjY2MiAyMDQuNjg0IDY0LjA0NSAyMDQuNjg0IDY0LjA0NSBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDkuNzczIDc2LjQ4IEMyMDkuNzczIDc2LjQ4IDI1NC4wNDIgNjAuMTY4IDI1OC43MjIgMzAuMDg0IEMyNTkuODk1IDIyLjU0NSAyNzguNzc4IDMzLjQyNyAyODAuMTE1IDQyLjExNyBDMjgyLjk3NSA2MC43MDYgMjQzLjYwNSA3OS43MzggMjEwLjc2IDc4LjI4MyBDMjA1Ljk1MSA3OC4wNyAyMDkuNzczIDc2LjQ4IDIwOS43NzMgNzYuNDggWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMjA0LjYyNiA4Ni44NTkgQzIwNC42MjYgODYuODU5IDI1NS43MjYgMTA2LjE0IDI3NC4wOTggOTYuMjY5IEMyNzguMTYzIDk0LjA4NCAyODEuMDM1IDEwMy40OTYgMjc4LjkzOSAxMDguMTkyIEMyNzEuMjczIDEyNS4zNjYgMjI3LjYwNyAxMTUuMzM3IDIwNC4xNDcgODguODU3IEMyMDAuOTU0IDg1LjI1NCAyMDQuNjI2IDg2Ljg1OSAyMDQuNjI2IDg2Ljg1OSBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xOTIuMTIyIDkyLjc3OCBDMTkyLjEyMiA5Mi43NzggMTkzLjY1OCAxMzcuOTY0IDE4MS44NDEgMTU3Ljc3MyBDMTc5LjQwNCAxNjEuODU4IDE4NS4xODMgMTY5LjEzOCAxOTQuNjM1IDE2Ni43MTUgQzIxMi4xOTIgMTYyLjIxMyAyMDkuMDk0IDEyMy41NDUgMTk0LjEyIDkyLjg5NiBDMTkxLjc3MyA4OC4wOTEgMTkyLjEyMiA5Mi43NzggMTkyLjEyMiA5Mi43NzggWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMTc5Ljg3NCA5MS4zMjQgQzE3OS44NzQgOTEuMzI0IDE0Ny43NDUgMTMzLjcwNiAxMTQuMzE5IDExNi45OTMgQzEwOS45MDEgMTE0Ljc4NCAxMDkuNjM5IDEzOS4wNTUgMTI1LjY4NCAxNDUuMDcxIEMxNDIuNjYxIDE1MS40MzggMTcwLjQ0NiAxMjcuNjQgMTgxLjI1IDkyLjc5MyBDMTgyLjk0NCA4Ny4zMzEgMTc5Ljg3NCA5MS4zMjQgMTc5Ljg3NCA5MS4zMjQgWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMTc1LjYxMyA3OS40ODIgQzE3NS42MTMgNzkuNDgyIDE1My4xMSA4Ni4wMDcgMTQ2LjQzNSA2NS4wNTEgQzE0NS4zNDcgNjEuNjMzIDEzMy41MDQgNjYuNDcyIDEzNS4zNDQgNzUuNDk5IEMxMzcuMzggODUuNDkxIDE2MS41NzIgOTIuMTUgMTc1LjgyNCA4MC44OTIgQzE3OC4wNTggNzkuMTI4IDE3NS42MTMgNzkuNDgyIDE3NS42MTMgNzkuNDgyIFoiIGZpbGw9IiNmZmIxMzIiIC8+PHBhdGggZD0iTTE4OS42MyA2Mi43OTIgQzE4OS42MyA2Mi43OTIgMTgwLjE5NiA2Mi45MTYgMTg0LjY3OSA0NS4zNzkgQzE4NS40MSA0Mi41MTkgMTc1LjAzNCA0MC43MzEgMTcyLjM4IDQ3LjgzMyBDMTY5LjQ0MyA1NS42OTUgMTc0LjMwNSA2NS41MDggMTg5LjE2MiA2My44NjggQzE5MS40OTEgNjMuNjExIDE4OS42MyA2Mi43OTIgMTg5LjYzIDYyLjc5MiBaIiBmaWxsPSIjZmZiMTMyIiAvPjwvZz48L3N2Zz4=");
         left:34.118%; top:2.513%;
         width:62.809%; height:30.649%;
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
-        transform-origin:47.13% 38.07%;
       }
-      @keyframes bm-ju-petal-flow{
-        0% { transform:rotate(0.000deg); }
-        6.25% { transform:rotate(4.592deg); }
-        12.5% { transform:rotate(8.485deg); }
-        18.75% { transform:rotate(11.087deg); }
-        25% { transform:rotate(12.000deg); }
-        31.25% { transform:rotate(11.087deg); }
-        37.5% { transform:rotate(8.485deg); }
-        43.75% { transform:rotate(4.592deg); }
-        50% { transform:rotate(0.000deg); }
-        56.25% { transform:rotate(-4.592deg); }
-        62.5% { transform:rotate(-8.485deg); }
-        68.75% { transform:rotate(-11.087deg); }
-        75% { transform:rotate(-12.000deg); }
-        81.25% { transform:rotate(-11.087deg); }
-        87.5% { transform:rotate(-8.485deg); }
-        93.75% { transform:rotate(-4.592deg); }
-        100% { transform:rotate(-0.000deg); }
+      @keyframes bm-ju-glow-a{
+        0% { filter:brightness(1.240); }
+        6.25% { filter:brightness(1.231); }
+        12.5% { filter:brightness(1.205); }
+        18.75% { filter:brightness(1.166); }
+        25% { filter:brightness(1.120); }
+        31.25% { filter:brightness(1.074); }
+        37.5% { filter:brightness(1.035); }
+        43.75% { filter:brightness(1.009); }
+        50% { filter:brightness(1.000); }
+        56.25% { filter:brightness(1.009); }
+        62.5% { filter:brightness(1.035); }
+        68.75% { filter:brightness(1.074); }
+        75% { filter:brightness(1.120); }
+        81.25% { filter:brightness(1.166); }
+        87.5% { filter:brightness(1.205); }
+        93.75% { filter:brightness(1.231); }
+        100% { filter:brightness(1.240); }
+      }
+      @keyframes bm-ju-glow-b{
+        0% { filter:brightness(1.000); }
+        6.25% { filter:brightness(1.009); }
+        12.5% { filter:brightness(1.035); }
+        18.75% { filter:brightness(1.074); }
+        25% { filter:brightness(1.120); }
+        31.25% { filter:brightness(1.166); }
+        37.5% { filter:brightness(1.205); }
+        43.75% { filter:brightness(1.231); }
+        50% { filter:brightness(1.240); }
+        56.25% { filter:brightness(1.231); }
+        62.5% { filter:brightness(1.205); }
+        68.75% { filter:brightness(1.166); }
+        75% { filter:brightness(1.120); }
+        81.25% { filter:brightness(1.074); }
+        87.5% { filter:brightness(1.035); }
+        93.75% { filter:brightness(1.009); }
+        100% { filter:brightness(1.000); }
       }
       /* ── 「茎叶」静态层 ──
          花茎与两片叶（原图叠在花头之上，故单独成层压在花头层之上）；
@@ -295,10 +304,9 @@ const material = {
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
       }
-      /* 同圆印：仅悬停整株菊触发三组花瓣错相流转，编辑态屏蔽 */
-      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{ animation:bm-ju-petal-flow 5.4s linear infinite 0s; }
-      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{ animation:bm-ju-petal-flow 5.4s linear infinite -1.8s; }
-      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-ju-petal-flow 5.4s linear infinite -3.6s; }
+      /* 同圆印：仅悬停整株菊触发两组花瓣明暗交替，编辑态屏蔽 */
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{ animation:bm-ju-glow-a 3.6s linear infinite; }
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-ju-glow-b 3.6s linear infinite; }
       `;
   },
 
