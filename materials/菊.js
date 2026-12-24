@@ -144,6 +144,18 @@ const material = {
       .tw-card[data-paper="菊"] .tw-card-noise{display:none;}
       /* 借 .tw-card-edge-bottom 做花头自转的裁切框（与卡片等大）：
          花瓣探出纸边时干净裁在卡内，又不裁掉底图投影、也不影响卡外的工具条 */
+      /* .tw-card-edge-top 承载静止花心（压在花瓣之上）与第三组花瓣；
+         不设 z-index 以免形成层叠上下文，让 ::before 的 z-index:2 能盖过各组花瓣 */
+      .tw-card[data-paper="菊"] .tw-card-edge-top{
+        display:block; position:absolute; inset:0; width:auto; height:auto;
+        overflow:visible; background:none; pointer-events:none;
+      }
+      .tw-card[data-paper="菊"] .tw-card-edge-top::before{
+        content:''; position:absolute; inset:0;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAzMDAuODM5IDUzNy40MDQiPjxwYXRoIGQ9Ik0xODAuNzg2IDgyLjM4OCBDMTc3Ljk2NiA3Ny40NiAxODAuNDk0IDcwLjcxMSAxODYuNDMyIDY3LjMxMyBDMTkyLjM3IDYzLjkxNSAxOTkuNDY5IDY1LjE1NCAyMDIuMjkgNzAuMDgyIEMyMDUuMTEgNzUuMDEgMjAyLjU4MiA4MS43NTkgMTk2LjY0NCA4NS4xNTcgQzE5MC43MDYgODguNTU2IDE4My42MDYgODcuMzE2IDE4MC43ODYgODIuMzg4IFoiIGZpbGw9IiNmYWJhNGYiIC8+PC9zdmc+");
+        background-size:100% 100%; background-repeat:no-repeat; background-position:center;
+        pointer-events:none; z-index:2;
+      }
       .tw-card[data-paper="菊"] .tw-card-edge-bottom{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:hidden; background:none; pointer-events:none; z-index:1;
@@ -222,23 +234,55 @@ const material = {
         animation:bm-caoren-seal-press .7s 1;
       }
 
-      /* ── 「花头花瓣」自转层 ──
-         15 瓣菊花与花心从底图拆成独立图层，此处按原坐标叠回（底图已去掉花头）；
-         transform-origin 精确落在花心 (191.8, 76.2)，悬停整株菊时绕花心持续逆时针自转 360°：
-         花瓣从根部到尖端整体呈逆时针收卷，故取逆时针方向与形态角度趋势一致；
-         花头置于等大裁切框内，越出纸边的花瓣干净裁在卡内（不裁底图投影、不影响卡外工具条）；杆与两片叶全程不动。 */
-      .tw-card[data-paper="菊"] .tw-card-edge-bottom::before{
+      /* ── 「花瓣分批流转」动效层 ──
+         14 片花瓣按隔一取一拆成 3 组（5/5/4 片，绕花心均匀分布），花心单独成静态层压在花瓣之上；
+         三组共享花心 (191.8, 76.2) 为转轴，各做 ±12° 正弦来回转动并错开 120° 相位（5.4s 循环），
+         形成「一波一波顺着花瓣卷势往前推」的流转感，整体轮廓始终均衡、不扫乱题诗；杆与两片叶不动。 */
+      .tw-card[data-paper="菊"]::before{
         content:''; position:absolute;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTIwNC42ODQgNjQuMDQ1IEMyMDQuNjg0IDY0LjA0NSAyMjEuMzE0IDQ2LjIzMSAyMDguNDc0IDM3Ljg0NyBDMTk2LjEzMiAyOS43ODggMjA4LjMxMyAyMy4zNDcgMjE0Ljg4NiAyNi40NDggQzIyMC40MTIgMjkuMDU1IDIzMy4yNDggNDUuNjI1IDIwNi41NzYgNjQuODQ4IEMyMDIuNjcxIDY3LjY2MiAyMDQuNjg0IDY0LjA0NSAyMDQuNjg0IDY0LjA0NSBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDcuNzU4IDgyLjI2MyBDMjA3Ljc1OCA4Mi4yNjMgMjYwLjQ5OCA4My42MyAyNzYuMTA0IDY0LjE3OSBDMjc4Ljk5MiA2MC41NzkgMjg0LjU5MyA2NS40NzkgMjg0LjQ4NCA3Mi43NDUgQzI4NC4yMDEgOTEuNTUgMjQwLjA2NyA5OS40NDggMjA4LjEwMSA4NC4yOSBDMjAzLjc1MSA4Mi4yMjcgMjA3Ljc1OCA4Mi4yNjMgMjA3Ljc1OCA4Mi4yNjMgWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMTkyLjEyMiA5Mi43NzggQzE5Mi4xMjIgOTIuNzc4IDE5My42NTggMTM3Ljk2NCAxODEuODQxIDE1Ny43NzMgQzE3OS40MDQgMTYxLjg1OCAxODUuMTgzIDE2OS4xMzggMTk0LjYzNSAxNjYuNzE1IEMyMTIuMTkyIDE2Mi4yMTMgMjA5LjA5NCAxMjMuNTQ1IDE5NC4xMiA5Mi44OTYgQzE5MS43NzMgODguMDkxIDE5Mi4xMjIgOTIuNzc4IDE5Mi4xMjIgOTIuNzc4IFoiIGZpbGw9IiNmYmExMGYiIC8+PHBhdGggZD0iTTE3Ni44NDQgODUuNDA2IEMxNzYuODQ0IDg1LjQwNiAxNDcuMTc1IDEwNS44ODIgMTI0LjQzOCA4OC40MjMgQzEyMC41MjIgODUuNDE2IDExMy43MTMgOTguNTI4IDEyMi4wNzggMTA4LjA1NiBDMTMxLjMzOCAxMTguNjAyIDE2OC43MjQgMTEwLjEzMyAxNzguMDYgODYuOTQ2IEMxNzkuNTIzIDgzLjMxMSAxNzYuODQ0IDg1LjQwNiAxNzYuODQ0IDg1LjQwNiBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xODkuNjMgNjIuNzkyIEMxODkuNjMgNjIuNzkyIDE4MC4xOTYgNjIuOTE2IDE4NC42NzkgNDUuMzc5IEMxODUuNDEgNDIuNTE5IDE3NS4wMzQgNDAuNzMxIDE3Mi4zOCA0Ny44MzMgQzE2OS40NDMgNTUuNjk1IDE3NC4zMDUgNjUuNTA4IDE4OS4xNjIgNjMuODY4IEMxOTEuNDkxIDYzLjYxMSAxODkuNjMgNjIuNzkyIDE4OS42MyA2Mi43OTIgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
         left:34.118%; top:2.513%;
         width:62.809%; height:30.649%;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+CiAgICAgICAgICA8cGF0aCBkPSJNMTk4LjAxNiA2MC44NzggQzE5Ny45MzEgNTYuMjg5IDE5Ny42NzUgNDguNzY0IDE5MS43NSA0Ni43NzYgQzE4My44OTMgNDQuMTM5IDE5Ny4zMjIgMzYuODYyIDIwMC44NzkgNDMuMzU4IEMyMDMuNTM1IDQ4LjIwOSAyMDAuNjEgNTYuOTU4IDE5OC45NTggNjEuMDc4IEMxOTguNzYgNjEuNTczIDE5OC4wMjYgNjEuNDE3IDE5OC4wMTYgNjAuODc4IFoiIGZpbGw9IiNmZmIxMzIiIC8+CiAgICAgICAgICA8cGF0aCBkPSJNMjA0LjY4NCA2NC4wNDUgQzIwNC42ODQgNjQuMDQ1IDIyMS4zMTQgNDYuMjMxIDIwOC40NzQgMzcuODQ3IEMxOTYuMTMyIDI5Ljc4OCAyMDguMzEzIDIzLjM0NyAyMTQuODg2IDI2LjQ0OCBDMjIwLjQxMiAyOS4wNTUgMjMzLjI0OCA0NS42MjUgMjA2LjU3NiA2NC44NDggQzIwMi42NzEgNjcuNjYyIDIwNC42ODQgNjQuMDQ1IDIwNC42ODQgNjQuMDQ1IFoiIGZpbGw9IiNmZmIxMzIiIC8+CiAgICAgICAgICA8cGF0aCBkPSJNMjA5Ljg4NCA3MC4yNDUgQzIwOS44ODQgNzAuMjQ1IDIzOC43NzcgNDguMTY3IDIzNC4yMSAzMy41MjggQzIzMC40NDYgMjEuNDY2IDIzOC43OTggMjAuNTA2IDI0My44MDIgMjUuNzc2IEMyNTAuMDY2IDMyLjM3NCAyNDIuODA5IDYxLjgwNiAyMTEuNDI2IDcxLjYwNSBDMjA2LjgzIDczLjAzOSAyMDkuODg0IDcwLjI0NSAyMDkuODg0IDcwLjI0NSBaIiBmaWxsPSIjZmZiMTMyIiAvPgogICAgICAgICAgPHBhdGggZD0iTTIwOS43NzMgNzYuNDggQzIwOS43NzMgNzYuNDggMjU0LjA0MiA2MC4xNjggMjU4LjcyMiAzMC4wODQgQzI1OS44OTUgMjIuNTQ1IDI3OC43NzggMzMuNDI3IDI4MC4xMTUgNDIuMTE3IEMyODIuOTc1IDYwLjcwNiAyNDMuNjA1IDc5LjczOCAyMTAuNzYgNzguMjgzIEMyMDUuOTUxIDc4LjA3IDIwOS43NzMgNzYuNDggMjA5Ljc3MyA3Ni40OCBaIiBmaWxsPSIjZmJhMTBmIiAvPgogICAgICAgICAgPHBhdGggZD0iTTIwNy43NTggODIuMjYzIEMyMDcuNzU4IDgyLjI2MyAyNjAuNDk4IDgzLjYzIDI3Ni4xMDQgNjQuMTc5IEMyNzguOTkyIDYwLjU3OSAyODQuNTkzIDY1LjQ3OSAyODQuNDg0IDcyLjc0NSBDMjg0LjIwMSA5MS41NSAyNDAuMDY3IDk5LjQ0OCAyMDguMTAxIDg0LjI5IEMyMDMuNzUxIDgyLjIyNyAyMDcuNzU4IDgyLjI2MyAyMDcuNzU4IDgyLjI2MyBaIiBmaWxsPSIjZmJhMTBmIiAvPgogICAgICAgICAgPHBhdGggZD0iTTIwNC42MjYgODYuODU5IEMyMDQuNjI2IDg2Ljg1OSAyNTUuNzI2IDEwNi4xNCAyNzQuMDk4IDk2LjI2OSBDMjc4LjE2MyA5NC4wODQgMjgxLjAzNSAxMDMuNDk2IDI3OC45MzkgMTA4LjE5MiBDMjcxLjI3MyAxMjUuMzY2IDIyNy42MDcgMTE1LjMzNyAyMDQuMTQ3IDg4Ljg1NyBDMjAwLjk1NCA4NS4yNTQgMjA0LjYyNiA4Ni44NTkgMjA0LjYyNiA4Ni44NTkgWiIgZmlsbD0iI2ZiYTEwZiIgLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0yMDAuMzU4IDkwLjQxOSBDMjAwLjM1OCA5MC40MTkgMjI5LjQ3IDEyMy4zMDYgMjQ5LjM2MiAxMjMuMDEgQzI1My45NzcgMTIyLjk0MSAyNTQuMTI4IDEzMi40NCAyNTAuMzM5IDEzNS45MTggQzIzNi40ODMgMTQ4LjYzNSAyMTAuMTM4IDEyNS42ODMgMTk5LjEyNSA5Mi4wNjMgQzE5Ny42MjYgODcuNDg5IDIwMC4zNTggOTAuNDE5IDIwMC4zNTggOTAuNDE5IFoiIGZpbGw9IiNmYmExMGYiIC8+CiAgICAgICAgICA8cGF0aCBkPSJNMTkyLjEyMiA5Mi43NzggQzE5Mi4xMjIgOTIuNzc4IDE5My42NTggMTM3Ljk2NCAxODEuODQxIDE1Ny43NzMgQzE3OS40MDQgMTYxLjg1OCAxODUuMTgzIDE2OS4xMzggMTk0LjYzNSAxNjYuNzE1IEMyMTIuMTkyIDE2Mi4yMTMgMjA5LjA5NCAxMjMuNTQ1IDE5NC4xMiA5Mi44OTYgQzE5MS43NzMgODguMDkxIDE5Mi4xMjIgOTIuNzc4IDE5Mi4xMjIgOTIuNzc4IFoiIGZpbGw9IiNmYmExMGYiIC8+CiAgICAgICAgICA8cGF0aCBkPSJNMTg3LjMxOCA5My40ODggQzE4Ny4zMTggOTMuNDg4IDE2OC4zNiAxNDEuMjUxIDE0NS43NCAxNTUuMDk5IEMxNDEuNTI3IDE1Ny42NzkgMTQ5LjI4NyAxNjMuNzE1IDE1My45NzYgMTY1LjMyNSBDMTcxLjEyNiAxNzEuMjE0IDE4Ny40OTUgMTMxLjAwOCAxODkuMDI1IDk0LjU1NiBDMTg5LjI2NCA4OC44NDIgMTg3LjMxOCA5My40ODggMTg3LjMxOCA5My40ODggWiIgZmlsbD0iI2ZiYTEwZiIgLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0xNzkuODc0IDkxLjMyNCBDMTc5Ljg3NCA5MS4zMjQgMTQ3Ljc0NSAxMzMuNzA2IDExNC4zMTkgMTE2Ljk5MyBDMTA5LjkwMSAxMTQuNzg0IDEwOS42MzkgMTM5LjA1NSAxMjUuNjg0IDE0NS4wNzEgQzE0Mi42NjEgMTUxLjQzOCAxNzAuNDQ2IDEyNy42NCAxODEuMjUgOTIuNzkzIEMxODIuOTQ0IDg3LjMzMSAxNzkuODc0IDkxLjMyNCAxNzkuODc0IDkxLjMyNCBaIiBmaWxsPSIjZmJhMTBmIiAvPgogICAgICAgICAgPHBhdGggZD0iTTE3Ni44NDQgODUuNDA2IEMxNzYuODQ0IDg1LjQwNiAxNDcuMTc1IDEwNS44ODIgMTI0LjQzOCA4OC40MjMgQzEyMC41MjIgODUuNDE2IDExMy43MTMgOTguNTI4IDEyMi4wNzggMTA4LjA1NiBDMTMxLjMzOCAxMTguNjAyIDE2OC43MjQgMTEwLjEzMyAxNzguMDYgODYuOTQ2IEMxNzkuNTIzIDgzLjMxMSAxNzYuODQ0IDg1LjQwNiAxNzYuODQ0IDg1LjQwNiBaIiBmaWxsPSIjZmJhMTBmIiAvPgogICAgICAgICAgPHBhdGggZD0iTTE3NS42MTMgNzkuNDgyIEMxNzUuNjEzIDc5LjQ4MiAxNTMuMTEgODYuMDA3IDE0Ni40MzUgNjUuMDUxIEMxNDUuMzQ3IDYxLjYzMyAxMzMuNTA0IDY2LjQ3MiAxMzUuMzQ0IDc1LjQ5OSBDMTM3LjM4IDg1LjQ5MSAxNjEuNTcyIDkyLjE1IDE3NS44MjQgODAuODkyIEMxNzguMDU4IDc5LjEyOCAxNzUuNjEzIDc5LjQ4MiAxNzUuNjEzIDc5LjQ4MiBaIiBmaWxsPSIjZmZiMTMyIiAvPgogICAgICAgICAgPHBhdGggZD0iTTE3Ny4zMjIgNzMuMzU5IEMxNzcuMzIyIDczLjM1OSAxNjMuMjEgNjguOTI1IDE2Ny45NjYgNTAuMzE5IEMxNjguNzQyIDQ3LjI4NCAxNTcuNzMzIDQ1LjM4NyAxNTQuOTE4IDUyLjkyMiBDMTUxLjgwMSA2MS4yNjMgMTYxLjA2MiA3Ni4yNDEgMTc2LjgyNiA3NC41IEMxNzkuMjk3IDc0LjIyOCAxNzcuMzIyIDczLjM1OSAxNzcuMzIyIDczLjM1OSBaIiBmaWxsPSIjZmZiMTMyIiAvPgogICAgICAgICAgPHBhdGggZD0iTTE4OS42MyA2Mi43OTIgQzE4OS42MyA2Mi43OTIgMTgwLjE5NiA2Mi45MTYgMTg0LjY3OSA0NS4zNzkgQzE4NS40MSA0Mi41MTkgMTc1LjAzNCA0MC43MzEgMTcyLjM4IDQ3LjgzMyBDMTY5LjQ0MyA1NS42OTUgMTc0LjMwNSA2NS41MDggMTg5LjE2MiA2My44NjggQzE5MS40OTEgNjMuNjExIDE4OS42MyA2Mi43OTIgMTg5LjYzIDYyLjc5MiBaIiBmaWxsPSIjZmZiMTMyIiAvPgogICAgICAgICAgPHBhdGggZD0iTTE4MC43ODYgODIuMzg4IEMxNzcuOTY2IDc3LjQ2IDE4MC40OTQgNzAuNzExIDE4Ni40MzIgNjcuMzEzIEMxOTIuMzcgNjMuOTE1IDE5OS40NjkgNjUuMTU0IDIwMi4yOSA3MC4wODIgQzIwNS4xMSA3NS4wMSAyMDIuNTgyIDgxLjc1OSAxOTYuNjQ0IDg1LjE1NyBDMTkwLjcwNiA4OC41NTYgMTgzLjYwNiA4Ny4zMTYgMTgwLjc4NiA4Mi4zODggWiIgZmlsbD0iI2ZhYmE0ZiIgLz4KICAgICAgICA8L2c+CiAgICAgICAgPC9zdmc+");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
         transform-origin:47.13% 38.07%;
       }
-      @keyframes bm-ju-head-spin{
-        from { transform:rotate(0deg); }
-        to   { transform:rotate(-360deg); }
+      .tw-card[data-paper="菊"] .tw-card-edge-top::after{
+        content:''; position:absolute;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTIwOS44ODQgNzAuMjQ1IEMyMDkuODg0IDcwLjI0NSAyMzguNzc3IDQ4LjE2NyAyMzQuMjEgMzMuNTI4IEMyMzAuNDQ2IDIxLjQ2NiAyMzguNzk4IDIwLjUwNiAyNDMuODAyIDI1Ljc3NiBDMjUwLjA2NiAzMi4zNzQgMjQyLjgwOSA2MS44MDYgMjExLjQyNiA3MS42MDUgQzIwNi44MyA3My4wMzkgMjA5Ljg4NCA3MC4yNDUgMjA5Ljg4NCA3MC4yNDUgWiIgZmlsbD0iI2ZmYjEzMiIgLz48cGF0aCBkPSJNMjA0LjYyNiA4Ni44NTkgQzIwNC42MjYgODYuODU5IDI1NS43MjYgMTA2LjE0IDI3NC4wOTggOTYuMjY5IEMyNzguMTYzIDk0LjA4NCAyODEuMDM1IDEwMy40OTYgMjc4LjkzOSAxMDguMTkyIEMyNzEuMjczIDEyNS4zNjYgMjI3LjYwNyAxMTUuMzM3IDIwNC4xNDcgODguODU3IEMyMDAuOTU0IDg1LjI1NCAyMDQuNjI2IDg2Ljg1OSAyMDQuNjI2IDg2Ljg1OSBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xODcuMzE4IDkzLjQ4OCBDMTg3LjMxOCA5My40ODggMTY4LjM2IDE0MS4yNTEgMTQ1Ljc0IDE1NS4wOTkgQzE0MS41MjcgMTU3LjY3OSAxNDkuMjg3IDE2My43MTUgMTUzLjk3NiAxNjUuMzI1IEMxNzEuMTI2IDE3MS4yMTQgMTg3LjQ5NSAxMzEuMDA4IDE4OS4wMjUgOTQuNTU2IEMxODkuMjY0IDg4Ljg0MiAxODcuMzE4IDkzLjQ4OCAxODcuMzE4IDkzLjQ4OCBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzUuNjEzIDc5LjQ4MiBDMTc1LjYxMyA3OS40ODIgMTUzLjExIDg2LjAwNyAxNDYuNDM1IDY1LjA1MSBDMTQ1LjM0NyA2MS42MzMgMTMzLjUwNCA2Ni40NzIgMTM1LjM0NCA3NS40OTkgQzEzNy4zOCA4NS40OTEgMTYxLjU3MiA5Mi4xNSAxNzUuODI0IDgwLjg5MiBDMTc4LjA1OCA3OS4xMjggMTc1LjYxMyA3OS40ODIgMTc1LjYxMyA3OS40ODIgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
+        left:34.118%; top:2.513%;
+        width:62.809%; height:30.649%;
+        background-size:100% 100%; background-repeat:no-repeat; background-position:center;
+        pointer-events:none; z-index:1;
+        transform-origin:47.13% 38.07%;
+      }
+      .tw-card[data-paper="菊"] .tw-card-edge-bottom::before{
+        content:''; position:absolute;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjEwMi42MzkgMTMuNTA2IDE4OC45NTQgMTY0LjcwOCI+PGc+PHBhdGggZD0iTTE5OC4wMTYgNjAuODc4IEMxOTcuOTMxIDU2LjI4OSAxOTcuNjc1IDQ4Ljc2NCAxOTEuNzUgNDYuNzc2IEMxODMuODkzIDQ0LjEzOSAxOTcuMzIyIDM2Ljg2MiAyMDAuODc5IDQzLjM1OCBDMjAzLjUzNSA0OC4yMDkgMjAwLjYxIDU2Ljk1OCAxOTguOTU4IDYxLjA3OCBDMTk4Ljc2IDYxLjU3MyAxOTguMDI2IDYxLjQxNyAxOTguMDE2IDYwLjg3OCBaIiBmaWxsPSIjZmZiMTMyIiAvPjxwYXRoIGQ9Ik0yMDkuNzczIDc2LjQ4IEMyMDkuNzczIDc2LjQ4IDI1NC4wNDIgNjAuMTY4IDI1OC43MjIgMzAuMDg0IEMyNTkuODk1IDIyLjU0NSAyNzguNzc4IDMzLjQyNyAyODAuMTE1IDQyLjExNyBDMjgyLjk3NSA2MC43MDYgMjQzLjYwNSA3OS43MzggMjEwLjc2IDc4LjI4MyBDMjA1Ljk1MSA3OC4wNyAyMDkuNzczIDc2LjQ4IDIwOS43NzMgNzYuNDggWiIgZmlsbD0iI2ZiYTEwZiIgLz48cGF0aCBkPSJNMjAwLjM1OCA5MC40MTkgQzIwMC4zNTggOTAuNDE5IDIyOS40NyAxMjMuMzA2IDI0OS4zNjIgMTIzLjAxIEMyNTMuOTc3IDEyMi45NDEgMjU0LjEyOCAxMzIuNDQgMjUwLjMzOSAxMzUuOTE4IEMyMzYuNDgzIDE0OC42MzUgMjEwLjEzOCAxMjUuNjgzIDE5OS4xMjUgOTIuMDYzIEMxOTcuNjI2IDg3LjQ4OSAyMDAuMzU4IDkwLjQxOSAyMDAuMzU4IDkwLjQxOSBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzkuODc0IDkxLjMyNCBDMTc5Ljg3NCA5MS4zMjQgMTQ3Ljc0NSAxMzMuNzA2IDExNC4zMTkgMTE2Ljk5MyBDMTA5LjkwMSAxMTQuNzg0IDEwOS42MzkgMTM5LjA1NSAxMjUuNjg0IDE0NS4wNzEgQzE0Mi42NjEgMTUxLjQzOCAxNzAuNDQ2IDEyNy42NCAxODEuMjUgOTIuNzkzIEMxODIuOTQ0IDg3LjMzMSAxNzkuODc0IDkxLjMyNCAxNzkuODc0IDkxLjMyNCBaIiBmaWxsPSIjZmJhMTBmIiAvPjxwYXRoIGQ9Ik0xNzcuMzIyIDczLjM1OSBDMTc3LjMyMiA3My4zNTkgMTYzLjIxIDY4LjkyNSAxNjcuOTY2IDUwLjMxOSBDMTY4Ljc0MiA0Ny4yODQgMTU3LjczMyA0NS4zODcgMTU0LjkxOCA1Mi45MjIgQzE1MS44MDEgNjEuMjYzIDE2MS4wNjIgNzYuMjQxIDE3Ni44MjYgNzQuNSBDMTc5LjI5NyA3NC4yMjggMTc3LjMyMiA3My4zNTkgMTc3LjMyMiA3My4zNTkgWiIgZmlsbD0iI2ZmYjEzMiIgLz48L2c+PC9zdmc+");
+        left:34.118%; top:2.513%;
+        width:62.809%; height:30.649%;
+        background-size:100% 100%; background-repeat:no-repeat; background-position:center;
+        pointer-events:none; z-index:1;
+        transform-origin:47.13% 38.07%;
+      }
+      @keyframes bm-ju-petal-flow{
+        0% { transform:rotate(0.000deg); }
+        6.25% { transform:rotate(4.592deg); }
+        12.5% { transform:rotate(8.485deg); }
+        18.75% { transform:rotate(11.087deg); }
+        25% { transform:rotate(12.000deg); }
+        31.25% { transform:rotate(11.087deg); }
+        37.5% { transform:rotate(8.485deg); }
+        43.75% { transform:rotate(4.592deg); }
+        50% { transform:rotate(0.000deg); }
+        56.25% { transform:rotate(-4.592deg); }
+        62.5% { transform:rotate(-8.485deg); }
+        68.75% { transform:rotate(-11.087deg); }
+        75% { transform:rotate(-12.000deg); }
+        81.25% { transform:rotate(-11.087deg); }
+        87.5% { transform:rotate(-8.485deg); }
+        93.75% { transform:rotate(-4.592deg); }
+        100% { transform:rotate(-0.000deg); }
       }
       /* ── 「茎叶」静态层 ──
          花茎与两片叶（原图叠在花头之上，故单独成层压在花头层之上）；
@@ -251,10 +295,10 @@ const material = {
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         pointer-events:none; z-index:1;
       }
-      /* 同圆印：仅悬停整株菊触发花头逆时针自转，编辑态屏蔽 */
-      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{
-        animation:bm-ju-head-spin 20s linear infinite;
-      }
+      /* 同圆印：仅悬停整株菊触发三组花瓣错相流转，编辑态屏蔽 */
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{ animation:bm-ju-petal-flow 5.4s linear infinite 0s; }
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{ animation:bm-ju-petal-flow 5.4s linear infinite -1.8s; }
+      .tw-card[data-paper="菊"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-ju-petal-flow 5.4s linear infinite -3.6s; }
       `;
   },
 
