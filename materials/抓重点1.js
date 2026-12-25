@@ -52,29 +52,51 @@ const material = {
   // 市场列表缩略图（内联 SVG，零外链）。
   // 注意：这里是【缩略图】，不是卡片背景——卡片背景在 css() 的 ::after 里。
   // 根 <svg> 必须自带 width="100%" height="100%"；禁止 <style> / class= / 铺满画布的实色 rect。
-  preview: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 277 277.5">
+  preview: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 314.922 277.5">
   <defs>
-    <filter id="p91466-filter-1" filterUnits="userSpaceOnUse" x="34" y="34.5" width="245" height="245" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/></filter>
-    <filter id="p91466-filter-2" filterUnits="userSpaceOnUse" x="-2" y="-2" width="107" height="107" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/></filter>
+    <filter id="p91466-filter-1" filterUnits="userSpaceOnUse" x="71.922" y="34.5" width="245" height="245" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
+    <filter id="p91466-filter-2" filterUnits="userSpaceOnUse" x="35.922" y="-2" width="107" height="107" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
   </defs>
-  <g id="p91466-Asset_108" data-name="Asset 108">
+  <path d="M15.33 56.868 C11.421 55.092 7.132 55.942 4.643 59.283 C1.012 64.157 0.593 71.169 1.53 76.955 C2.735 84.394 4.408 92.538 10.579 97.559 C17.444 103.146 22.328 100.312 27.316 94.367 C29.676 95.888 31.116 96.501 33.919 96.651 C43.01 97.137 47.547 95.049 55.051 90.043 C59.738 91.46 60.895 90.569 64.133 87.278 L53.598 62.81 C52.32 59.843 52.523 60.762 52.55 57.499 L52.782 29.727 C42.473 30.586 33.177 32.991 25.196 39.906 C19.527 44.817 17.546 49.86 15.33 56.868 Z" fill="#ffffff" />
+  <path d="M15.33 56.868 C11.421 55.092 7.132 55.942 4.643 59.283 C1.012 64.157 0.593 71.169 1.53 76.955 C2.735 84.394 4.408 92.538 10.579 97.559 C17.444 103.146 22.328 100.312 27.316 94.367 C29.676 95.888 31.116 96.501 33.919 96.651 C43.01 97.137 47.547 95.049 55.051 90.043 C59.738 91.46 60.895 90.569 64.133 87.278 L53.598 62.81 C52.32 59.843 52.523 60.762 52.55 57.499 L52.782 29.727 C42.473 30.586 33.177 32.991 25.196 39.906 C19.527 44.817 17.546 49.86 15.33 56.868 Z" fill="#ffffff" />
+  <g>
     <g>
-      <g>
-        <path d="M63 43.5 L250 43.5 C261.043 43.5 270 52.457 270 63.5 L270 250.5 C270 261.543 261.043 270.5 250 270.5 L63 270.5 C51.957 270.5 43 261.543 43 250.5 L43 63.5 C43 52.457 51.957 43.5 63 43.5 Z" fill="#ffffff"/>
-        <path d="M20.034 20.034 C37.411 2.657 65.589 2.657 82.966 20.034 C100.343 37.411 100.343 65.589 82.966 82.966 C65.589 100.343 37.411 100.343 20.034 82.966 C2.657 65.589 2.657 37.411 20.034 20.034 Z" fill="#ffffff"/>
-      </g>
-      <g>
-        <g filter="url(#p91466-filter-1)">
-          <path d="M63 51.5 L250 51.5 C256.627 51.5 262 56.873 262 63.5 L262 250.5 C262 257.127 256.627 262.5 250 262.5 L63 262.5 C56.373 262.5 51 257.127 51 250.5 L51 63.5 C51 56.873 56.373 51.5 63 51.5 Z" fill="#ffb5d5"/>
-        </g>
-        <g filter="url(#p91466-filter-2)">
-          <circle cx="51.5" cy="51.5" r="36.5" fill="#ffb5d5"/>
-        </g>
-      </g>
-      <circle cx="51.5" cy="51.5" r="23.092" fill="#ffffff"/>
-      <path transform="matrix(2.5 0 0 2.5 43 60)" fill="#ffb5d5" d="M3.504 -8.412Q3.012 -8.412 2.73 -8.13Q2.448 -7.848 2.448 -7.296V0.204Q2.448 0.756 2.724 1.044Q3 1.332 3.54 1.332Q4.068 1.332 4.338 1.044Q4.608 0.756 4.608 0.204V-7.296Q4.608 -7.86 4.344 -8.136Q4.08 -8.412 3.504 -8.412ZM2.916 -7.572Q2.916 -7.8 3.072 -7.956Q3.228 -8.112 3.456 -8.112Q3.684 -8.112 3.84 -7.956Q3.996 -7.8 3.996 -7.572Q3.996 -7.344 3.84 -7.188Q3.684 -7.032 3.456 -7.032Q3.228 -7.032 3.072 -7.188Q2.916 -7.344 2.916 -7.572Z"/>
+      <path d="M100.922 43.5 L287.922 43.5 C298.965 43.5 307.922 52.457 307.922 63.5 L307.922 250.5 C307.922 261.543 298.965 270.5 287.922 270.5 L100.922 270.5 C89.88 270.5 80.922 261.543 80.922 250.5 L80.922 63.5 C80.922 52.457 89.88 43.5 100.922 43.5 Z" fill="#ffffff" />
+      <path d="M57.956 20.034 C75.333 2.657 103.512 2.657 120.889 20.034 C138.266 37.411 138.266 65.589 120.889 82.966 C103.512 100.343 75.333 100.343 57.956 82.966 C40.579 65.589 40.579 37.411 57.956 20.034 Z" fill="#ffffff" />
     </g>
+    <g>
+      <g filter="url(#p91466-filter-1)">
+        <path d="M100.922 51.5 L287.922 51.5 C294.55 51.5 299.922 56.873 299.922 63.5 L299.922 250.5 C299.922 257.127 294.55 262.5 287.922 262.5 L100.922 262.5 C94.295 262.5 88.922 257.127 88.922 250.5 L88.922 63.5 C88.922 56.873 94.295 51.5 100.922 51.5 Z" fill="#ffb5d5" />
+      </g>
+      <g filter="url(#p91466-filter-2)">
+        <circle cx="89.422" cy="51.5" r="36.5" fill="#ffb5d5" />
+      </g>
+    </g>
+    <circle cx="89.422" cy="51.5" r="23.092" fill="#ffffff" />
+    <path transform="matrix(2.5 0 0 2.5 80.922 60)" fill="#ffb5d5" d="M3.504 -8.412Q3.012 -8.412 2.73 -8.13Q2.448 -7.848 2.448 -7.296V0.204Q2.448 0.756 2.724 1.044Q3 1.332 3.54 1.332Q4.068 1.332 4.338 1.044Q4.608 0.756 4.608 0.204V-7.296Q4.608 -7.86 4.344 -8.136Q4.08 -8.412 3.504 -8.412ZM2.916 -7.572Q2.916 -7.8 3.072 -7.956Q3.228 -8.112 3.456 -8.112Q3.684 -8.112 3.84 -7.956Q3.996 -7.8 3.996 -7.572Q3.996 -7.344 3.84 -7.188Q3.684 -7.032 3.456 -7.032Q3.228 -7.032 3.072 -7.188Q2.916 -7.344 2.916 -7.572Z" />
   </g>
+  <path d="M63.156 88.832 C62.316 90.166 57.206 91.308 55.644 89.974" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M63.156 88.832 C62.316 90.166 57.206 91.308 55.644 89.974" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15.33 56.868 C15.33 56.868 3.902 50.645 1.294 68.949 C-1.313 87.253 13.909 112.147 27.028 94.732" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15.33 56.868 C15.33 56.868 3.902 50.645 1.294 68.949 C-1.313 87.253 13.909 112.147 27.028 94.732" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M57.098 88.492 C57.098 88.492 30.408 110.909 20.612 83.572" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M57.098 88.492 C57.098 88.492 30.408 110.909 20.612 83.572" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M50.387 29.727 C50.387 29.727 8.858 32.623 16.2 71.416" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M50.387 29.727 C50.387 29.727 8.858 32.623 16.2 71.416" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M54.484 55.691 C57.287 58.053 73.008 64.028 79.56 53.009 C85.126 43.648 78.621 37.886 73.661 37.513 C68.701 37.141 67.089 42.145 59.821 38.772 C51.291 34.813 37.406 41.65 37.406 41.65 L28.169 53.934 L40.224 64.004 L47.819 63.136 L50.446 57.676 Z" fill="#ffffff" />
+  <path d="M54.484 55.691 C57.287 58.053 73.008 64.028 79.56 53.009 C85.126 43.648 78.621 37.886 73.661 37.513 C68.701 37.141 67.089 42.145 59.821 38.772 C51.291 34.813 37.406 41.65 37.406 41.65 L28.169 53.934 L40.224 64.004 L47.819 63.136 L50.446 57.676 Z" fill="#ffffff" />
+  <path d="M37.406 41.65 C37.406 41.65 51.291 34.813 59.821 38.772 C67.089 42.145 68.701 37.141 73.661 37.513 C78.621 37.886 85.126 43.648 79.56 53.009 C73.008 64.028 57.287 58.053 54.484 55.691" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M54.484 56.662 C54.484 56.662 51.21 59.32 44.923 56.054" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M54.484 56.662 C54.484 56.662 51.21 59.32 44.923 56.054" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M49.704 58.056 C49.704 58.056 48.354 59.688 43.811 59.44" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M49.704 58.056 C49.704 58.056 48.354 59.688 43.811 59.44" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M50.387 58.761 C50.387 58.761 52.455 76.764 30.01 79.137" fill="none" stroke="#000000" stroke-width="1.632" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M50.387 58.761 C50.387 58.761 52.455 76.764 30.01 79.137" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M26.001 94.732 C26.001 94.732 21.658 94.732 19.082 89.7" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`,
 
   // 注入到 .tw-card[data-paper="抓重点1"] 的 CSS（作用域隔离，不会污染其他素材）
@@ -84,7 +106,7 @@ const material = {
         background:transparent;                 /* 必须透明：背景交给设计图，别盖掉它 */
         box-shadow:none;
         border:none;
-        aspect-ratio: 277 / 277.5;                /* TODO: 设计稿宽高比，须与背景图一致 */
+        aspect-ratio: 314.922 / 277.5;                /* TODO: 设计稿宽高比，须与背景图一致 */
         --rice-paper:transparent;               /* 纸底色；若设计本身是不透明纸才改 */
         --ink-dark:#d6336c;                     /* 主墨色（正文）*/
         --ink-pale:#8c857c;                     /* 淡墨（标题等弱信息）*/
@@ -110,7 +132,7 @@ const material = {
          这里【不要写 font-size】——字号由主题 var(--tw-fs-base) 联动 A↑A↓ 按钮，
          paper 规则特异性更高，写死即使字号调节失效。 */
       .tw-card[data-paper="抓重点1"] .tw-card-text{
-        position:absolute; top:30%; left:24%; right:10%; bottom:10%;
+        position:absolute; top:30.0%; left:33.15%; right:8.8%; bottom:10.0%;
         color:#d6336c; z-index:2; overflow:auto;
         /* 不要写 text-align：全局 .tw-card-text 已设 justify（两端对齐），
            皮肤规则特异性更高，写死 left/center 会顶掉它 —— 生活渐变四款就是这样踩的。 */
@@ -128,9 +150,54 @@ const material = {
          background-size:100% 100% 会拉伸，故背景图宽高比必须与 aspect-ratio 一致。 */
       .tw-card[data-paper="抓重点1"] .tw-card-main::after{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjc3IDI3Ny41Ij4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InA5MTQ2Ni1maWx0ZXItMSIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIzNCIgeT0iMzQuNSIgd2lkdGg9IjI0NSIgaGVpZ2h0PSIyNDUiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+PGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VHcmFwaGljIiBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj4KICAgIDxmaWx0ZXIgaWQ9InA5MTQ2Ni1maWx0ZXItMiIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItMiIgeT0iLTIiIHdpZHRoPSIxMDciIGhlaWdodD0iMTA3IiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZUdhdXNzaWFuQmx1ciBpbj0iU291cmNlR3JhcGhpYyIgc3RkRGV2aWF0aW9uPSI1Ii8+PC9maWx0ZXI+CiAgPC9kZWZzPgogIDxnIGlkPSJwOTE0NjYtQXNzZXRfMTA4IiBkYXRhLW5hbWU9IkFzc2V0IDEwOCI+CiAgICA8Zz4KICAgICAgPGc+CiAgICAgICAgPHBhdGggZD0iTTYzIDQzLjUgTDI1MCA0My41IEMyNjEuMDQzIDQzLjUgMjcwIDUyLjQ1NyAyNzAgNjMuNSBMMjcwIDI1MC41IEMyNzAgMjYxLjU0MyAyNjEuMDQzIDI3MC41IDI1MCAyNzAuNSBMNjMgMjcwLjUgQzUxLjk1NyAyNzAuNSA0MyAyNjEuNTQzIDQzIDI1MC41IEw0MyA2My41IEM0MyA1Mi40NTcgNTEuOTU3IDQzLjUgNjMgNDMuNSBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBhdGggZD0iTTIwLjAzNCAyMC4wMzQgQzM3LjQxMSAyLjY1NyA2NS41ODkgMi42NTcgODIuOTY2IDIwLjAzNCBDMTAwLjM0MyAzNy40MTEgMTAwLjM0MyA2NS41ODkgODIuOTY2IDgyLjk2NiBDNjUuNTg5IDEwMC4zNDMgMzcuNDExIDEwMC4zNDMgMjAuMDM0IDgyLjk2NiBDMi42NTcgNjUuNTg5IDIuNjU3IDM3LjQxMSAyMC4wMzQgMjAuMDM0IFoiIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgPC9nPgogICAgICA8Zz4KICAgICAgICA8ZyBmaWx0ZXI9InVybCgjcDkxNDY2LWZpbHRlci0xKSI+CiAgICAgICAgICA8cGF0aCBkPSJNNjMgNTEuNSBMMjUwIDUxLjUgQzI1Ni42MjcgNTEuNSAyNjIgNTYuODczIDI2MiA2My41IEwyNjIgMjUwLjUgQzI2MiAyNTcuMTI3IDI1Ni42MjcgMjYyLjUgMjUwIDI2Mi41IEw2MyAyNjIuNSBDNTYuMzczIDI2Mi41IDUxIDI1Ny4xMjcgNTEgMjUwLjUgTDUxIDYzLjUgQzUxIDU2Ljg3MyA1Ni4zNzMgNTEuNSA2MyA1MS41IFoiIGZpbGw9IiNmZmI1ZDUiLz4KICAgICAgICA8L2c+CiAgICAgICAgPGcgZmlsdGVyPSJ1cmwoI3A5MTQ2Ni1maWx0ZXItMikiPgogICAgICAgICAgPGNpcmNsZSBjeD0iNTEuNSIgY3k9IjUxLjUiIHI9IjM2LjUiIGZpbGw9IiNmZmI1ZDUiLz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgICAgPGNpcmNsZSBjeD0iNTEuNSIgY3k9IjUxLjUiIHI9IjIzLjA5MiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICA8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgyLjUgMCAwIDIuNSA0MyA2MCkiIGZpbGw9IiNmZmI1ZDUiIGQ9Ik0zLjUwNCAtOC40MTJRMy4wMTIgLTguNDEyIDIuNzMgLTguMTNRMi40NDggLTcuODQ4IDIuNDQ4IC03LjI5NlYwLjIwNFEyLjQ0OCAwLjc1NiAyLjcyNCAxLjA0NFEzIDEuMzMyIDMuNTQgMS4zMzJRNC4wNjggMS4zMzIgNC4zMzggMS4wNDRRNC42MDggMC43NTYgNC42MDggMC4yMDRWLTcuMjk2UTQuNjA4IC03Ljg2IDQuMzQ0IC04LjEzNlE0LjA4IC04LjQxMiAzLjUwNCAtOC40MTJaTTIuOTE2IC03LjU3MlEyLjkxNiAtNy44IDMuMDcyIC03Ljk1NlEzLjIyOCAtOC4xMTIgMy40NTYgLTguMTEyUTMuNjg0IC04LjExMiAzLjg0IC03Ljk1NlEzLjk5NiAtNy44IDMuOTk2IC03LjU3MlEzLjk5NiAtNy4zNDQgMy44NCAtNy4xODhRMy42ODQgLTcuMDMyIDMuNDU2IC03LjAzMlEzLjIyOCAtNy4wMzIgMy4wNzIgLTcuMTg4UTIuOTE2IC03LjM0NCAyLjkxNiAtNy41NzJaIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=");
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAzMTQuOTIyIDI3Ny41Ij48ZGVmcz48ZmlsdGVyIGlkPSJwOTE0NjYtZmlsdGVyLTEiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iNzEuOTIyIiB5PSIzNC41IiB3aWR0aD0iMjQ1IiBoZWlnaHQ9IjI0NSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj48ZmVHYXVzc2lhbkJsdXIgaW49IlNvdXJjZUdyYXBoaWMiIHN0ZERldmlhdGlvbj0iNSIgLz48L2ZpbHRlcj48ZmlsdGVyIGlkPSJwOTE0NjYtZmlsdGVyLTIiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMzUuOTIyIiB5PSItMiIgd2lkdGg9IjEwNyIgaGVpZ2h0PSIxMDciIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+PGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VHcmFwaGljIiBzdGREZXZpYXRpb249IjUiIC8+PC9maWx0ZXI+PC9kZWZzPjxnPjxnPjxwYXRoIGQ9Ik0xMDAuOTIyIDQzLjUgTDI4Ny45MjIgNDMuNSBDMjk4Ljk2NSA0My41IDMwNy45MjIgNTIuNDU3IDMwNy45MjIgNjMuNSBMMzA3LjkyMiAyNTAuNSBDMzA3LjkyMiAyNjEuNTQzIDI5OC45NjUgMjcwLjUgMjg3LjkyMiAyNzAuNSBMMTAwLjkyMiAyNzAuNSBDODkuODggMjcwLjUgODAuOTIyIDI2MS41NDMgODAuOTIyIDI1MC41IEw4MC45MjIgNjMuNSBDODAuOTIyIDUyLjQ1NyA4OS44OCA0My41IDEwMC45MjIgNDMuNSBaIiBmaWxsPSIjZmZmZmZmIiAvPjxwYXRoIGQ9Ik01Ny45NTYgMjAuMDM0IEM3NS4zMzMgMi42NTcgMTAzLjUxMiAyLjY1NyAxMjAuODg5IDIwLjAzNCBDMTM4LjI2NiAzNy40MTEgMTM4LjI2NiA2NS41ODkgMTIwLjg4OSA4Mi45NjYgQzEwMy41MTIgMTAwLjM0MyA3NS4zMzMgMTAwLjM0MyA1Ny45NTYgODIuOTY2IEM0MC41NzkgNjUuNTg5IDQwLjU3OSAzNy40MTEgNTcuOTU2IDIwLjAzNCBaIiBmaWxsPSIjZmZmZmZmIiAvPjwvZz48Zz48ZyBmaWx0ZXI9InVybCgjcDkxNDY2LWZpbHRlci0xKSI+PHBhdGggZD0iTTEwMC45MjIgNTEuNSBMMjg3LjkyMiA1MS41IEMyOTQuNTUgNTEuNSAyOTkuOTIyIDU2Ljg3MyAyOTkuOTIyIDYzLjUgTDI5OS45MjIgMjUwLjUgQzI5OS45MjIgMjU3LjEyNyAyOTQuNTUgMjYyLjUgMjg3LjkyMiAyNjIuNSBMMTAwLjkyMiAyNjIuNSBDOTQuMjk1IDI2Mi41IDg4LjkyMiAyNTcuMTI3IDg4LjkyMiAyNTAuNSBMODguOTIyIDYzLjUgQzg4LjkyMiA1Ni44NzMgOTQuMjk1IDUxLjUgMTAwLjkyMiA1MS41IFoiIGZpbGw9IiNmZmI1ZDUiIC8+PC9nPjxnIGZpbHRlcj0idXJsKCNwOTE0NjYtZmlsdGVyLTIpIj48Y2lyY2xlIGN4PSI4OS40MjIiIGN5PSI1MS41IiByPSIzNi41IiBmaWxsPSIjZmZiNWQ1IiAvPjwvZz48L2c+PGNpcmNsZSBjeD0iODkuNDIyIiBjeT0iNTEuNSIgcj0iMjMuMDkyIiBmaWxsPSIjZmZmZmZmIiAvPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDIuNSAwIDAgMi41IDgwLjkyMiA2MCkiIGZpbGw9IiNmZmI1ZDUiIGQ9Ik0zLjUwNCAtOC40MTJRMy4wMTIgLTguNDEyIDIuNzMgLTguMTNRMi40NDggLTcuODQ4IDIuNDQ4IC03LjI5NlYwLjIwNFEyLjQ0OCAwLjc1NiAyLjcyNCAxLjA0NFEzIDEuMzMyIDMuNTQgMS4zMzJRNC4wNjggMS4zMzIgNC4zMzggMS4wNDRRNC42MDggMC43NTYgNC42MDggMC4yMDRWLTcuMjk2UTQuNjA4IC03Ljg2IDQuMzQ0IC04LjEzNlE0LjA4IC04LjQxMiAzLjUwNCAtOC40MTJaTTIuOTE2IC03LjU3MlEyLjkxNiAtNy44IDMuMDcyIC03Ljk1NlEzLjIyOCAtOC4xMTIgMy40NTYgLTguMTEyUTMuNjg0IC04LjExMiAzLjg0IC03Ljk1NlEzLjk5NiAtNy44IDMuOTk2IC03LjU3MlEzLjk5NiAtNy4zNDQgMy44NCAtNy4xODhRMy42ODQgLTcuMDMyIDMuNDU2IC03LjAzMlEzLjIyOCAtNy4wMzIgMy4wNzIgLTcuMTg4UTIuOTE2IC03LjM0NCAyLjkxNiAtNy41NzJaIiAvPjwvZz48L3N2Zz4=");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
-      }`;
+      }
+      /* ── 「抓」手部动效层 ──
+         作者把「手」（掌 + 指 + 速写线）画在气泡左侧的留白里，默认收着不显示：
+         拖动便签时主题会给卡片挂上 .dragging（CardInteractions.startGroupDrag 在 pointerdown 加、
+         松手摘掉），只有这时手才从左侧探出来「抓住」气泡左缘，再轻轻来回拽两下，松手即淡出。
+         手分两层夹住底图——掌（.tw-card-main::before，z-index:0，排在 ::after 之前）在下、
+         指与速写线（.tw-card::after，z-index:1）在上，复刻设计稿「掌 → 气泡 → 指」的叠放次序
+         （底图里标号圆的粉色柔光会漫到掌上，掌若压在上层那层粉晕就没了）。
+         支点 transform-origin 落在左下的手腕 (3% 36%)，整只手绕腕轻摆，指尖贴着气泡左缘晃动。
+         只动 transform/opacity（合成层属性），拖动期不掉帧；不做 drop-shadow（拖动时主题会 filter:none）。 */
+      .tw-card[data-paper="抓重点1"] .tw-card-main::before,
+      .tw-card[data-paper="抓重点1"]::after{
+        content:''; position:absolute; inset:0; pointer-events:none;
+        background-size:100% 100%; background-repeat:no-repeat; background-position:center;
+        opacity:0; transform-origin:3% 36%;
+        transition:opacity .16s ease;
+      }
+      .tw-card[data-paper="抓重点1"] .tw-card-main::before{
+        z-index:0;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAzMTQuOTIyIDI3Ny41Ij48cGF0aCBkPSJNMTUuMzMgNTYuODY4IEMxMS40MjEgNTUuMDkyIDcuMTMyIDU1Ljk0MiA0LjY0MyA1OS4yODMgQzEuMDEyIDY0LjE1NyAwLjU5MyA3MS4xNjkgMS41MyA3Ni45NTUgQzIuNzM1IDg0LjM5NCA0LjQwOCA5Mi41MzggMTAuNTc5IDk3LjU1OSBDMTcuNDQ0IDEwMy4xNDYgMjIuMzI4IDEwMC4zMTIgMjcuMzE2IDk0LjM2NyBDMjkuNjc2IDk1Ljg4OCAzMS4xMTYgOTYuNTAxIDMzLjkxOSA5Ni42NTEgQzQzLjAxIDk3LjEzNyA0Ny41NDcgOTUuMDQ5IDU1LjA1MSA5MC4wNDMgQzU5LjczOCA5MS40NiA2MC44OTUgOTAuNTY5IDY0LjEzMyA4Ny4yNzggTDUzLjU5OCA2Mi44MSBDNTIuMzIgNTkuODQzIDUyLjUyMyA2MC43NjIgNTIuNTUgNTcuNDk5IEw1Mi43ODIgMjkuNzI3IEM0Mi40NzMgMzAuNTg2IDMzLjE3NyAzMi45OTEgMjUuMTk2IDM5LjkwNiBDMTkuNTI3IDQ0LjgxNyAxNy41NDYgNDkuODYgMTUuMzMgNTYuODY4IFoiIGZpbGw9IiNmZmZmZmYiIC8+PHBhdGggZD0iTTE1LjMzIDU2Ljg2OCBDMTEuNDIxIDU1LjA5MiA3LjEzMiA1NS45NDIgNC42NDMgNTkuMjgzIEMxLjAxMiA2NC4xNTcgMC41OTMgNzEuMTY5IDEuNTMgNzYuOTU1IEMyLjczNSA4NC4zOTQgNC40MDggOTIuNTM4IDEwLjU3OSA5Ny41NTkgQzE3LjQ0NCAxMDMuMTQ2IDIyLjMyOCAxMDAuMzEyIDI3LjMxNiA5NC4zNjcgQzI5LjY3NiA5NS44ODggMzEuMTE2IDk2LjUwMSAzMy45MTkgOTYuNjUxIEM0My4wMSA5Ny4xMzcgNDcuNTQ3IDk1LjA0OSA1NS4wNTEgOTAuMDQzIEM1OS43MzggOTEuNDYgNjAuODk1IDkwLjU2OSA2NC4xMzMgODcuMjc4IEw1My41OTggNjIuODEgQzUyLjMyIDU5Ljg0MyA1Mi41MjMgNjAuNzYyIDUyLjU1IDU3LjQ5OSBMNTIuNzgyIDI5LjcyNyBDNDIuNDczIDMwLjU4NiAzMy4xNzcgMzIuOTkxIDI1LjE5NiAzOS45MDYgQzE5LjUyNyA0NC44MTcgMTcuNTQ2IDQ5Ljg2IDE1LjMzIDU2Ljg2OCBaIiBmaWxsPSIjZmZmZmZmIiAvPjwvc3ZnPg==");
+      }
+      .tw-card[data-paper="抓重点1"]::after{
+        z-index:1;
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAzMTQuOTIyIDI3Ny41Ij48cGF0aCBkPSJNNjMuMTU2IDg4LjgzMiBDNjIuMzE2IDkwLjE2NiA1Ny4yMDYgOTEuMzA4IDU1LjY0NCA4OS45NzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik02My4xNTYgODguODMyIEM2Mi4zMTYgOTAuMTY2IDU3LjIwNiA5MS4zMDggNTUuNjQ0IDg5Ljk3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNMTUuMzMgNTYuODY4IEMxNS4zMyA1Ni44NjggMy45MDIgNTAuNjQ1IDEuMjk0IDY4Ljk0OSBDLTEuMzEzIDg3LjI1MyAxMy45MDkgMTEyLjE0NyAyNy4wMjggOTQuNzMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS42MzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNMTUuMzMgNTYuODY4IEMxNS4zMyA1Ni44NjggMy45MDIgNTAuNjQ1IDEuMjk0IDY4Ljk0OSBDLTEuMzEzIDg3LjI1MyAxMy45MDkgMTEyLjE0NyAyNy4wMjggOTQuNzMyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik01Ny4wOTggODguNDkyIEM1Ny4wOTggODguNDkyIDMwLjQwOCAxMTAuOTA5IDIwLjYxMiA4My41NzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik01Ny4wOTggODguNDkyIEM1Ny4wOTggODguNDkyIDMwLjQwOCAxMTAuOTA5IDIwLjYxMiA4My41NzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTUwLjM4NyAyOS43MjcgQzUwLjM4NyAyOS43MjcgOC44NTggMzIuNjIzIDE2LjIgNzEuNDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS42MzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNNTAuMzg3IDI5LjcyNyBDNTAuMzg3IDI5LjcyNyA4Ljg1OCAzMi42MjMgMTYuMiA3MS40MTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTU0LjQ4NCA1NS42OTEgQzU3LjI4NyA1OC4wNTMgNzMuMDA4IDY0LjAyOCA3OS41NiA1My4wMDkgQzg1LjEyNiA0My42NDggNzguNjIxIDM3Ljg4NiA3My42NjEgMzcuNTEzIEM2OC43MDEgMzcuMTQxIDY3LjA4OSA0Mi4xNDUgNTkuODIxIDM4Ljc3MiBDNTEuMjkxIDM0LjgxMyAzNy40MDYgNDEuNjUgMzcuNDA2IDQxLjY1IEwyOC4xNjkgNTMuOTM0IEw0MC4yMjQgNjQuMDA0IEw0Ny44MTkgNjMuMTM2IEw1MC40NDYgNTcuNjc2IFoiIGZpbGw9IiNmZmZmZmYiIC8+PHBhdGggZD0iTTU0LjQ4NCA1NS42OTEgQzU3LjI4NyA1OC4wNTMgNzMuMDA4IDY0LjAyOCA3OS41NiA1My4wMDkgQzg1LjEyNiA0My42NDggNzguNjIxIDM3Ljg4NiA3My42NjEgMzcuNTEzIEM2OC43MDEgMzcuMTQxIDY3LjA4OSA0Mi4xNDUgNTkuODIxIDM4Ljc3MiBDNTEuMjkxIDM0LjgxMyAzNy40MDYgNDEuNjUgMzcuNDA2IDQxLjY1IEwyOC4xNjkgNTMuOTM0IEw0MC4yMjQgNjQuMDA0IEw0Ny44MTkgNjMuMTM2IEw1MC40NDYgNTcuNjc2IFoiIGZpbGw9IiNmZmZmZmYiIC8+PHBhdGggZD0iTTM3LjQwNiA0MS42NSBDMzcuNDA2IDQxLjY1IDUxLjI5MSAzNC44MTMgNTkuODIxIDM4Ljc3MiBDNjcuMDg5IDQyLjE0NSA2OC43MDEgMzcuMTQxIDczLjY2MSAzNy41MTMgQzc4LjYyMSAzNy44ODYgODUuMTI2IDQzLjY0OCA3OS41NiA1My4wMDkgQzczLjAwOCA2NC4wMjggNTcuMjg3IDU4LjA1MyA1NC40ODQgNTUuNjkxIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik01NC40ODQgNTYuNjYyIEM1NC40ODQgNTYuNjYyIDUxLjIxIDU5LjMyIDQ0LjkyMyA1Ni4wNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik01NC40ODQgNTYuNjYyIEM1NC40ODQgNTYuNjYyIDUxLjIxIDU5LjMyIDQ0LjkyMyA1Ni4wNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTQ5LjcwNCA1OC4wNTYgQzQ5LjcwNCA1OC4wNTYgNDguMzU0IDU5LjY4OCA0My44MTEgNTkuNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik00OS43MDQgNTguMDU2IEM0OS43MDQgNTguMDU2IDQ4LjM1NCA1OS42ODggNDMuODExIDU5LjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik01MC4zODcgNTguNzYxIEM1MC4zODcgNTguNzYxIDUyLjQ1NSA3Ni43NjQgMzAuMDEgNzkuMTM3IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMS42MzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNNTAuMzg3IDU4Ljc2MSBDNTAuMzg3IDU4Ljc2MSA1Mi40NTUgNzYuNzY0IDMwLjAxIDc5LjEzNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNMjYuMDAxIDk0LjczMiBDMjYuMDAxIDk0LjczMiAyMS42NTggOTQuNzMyIDE5LjA4MiA4OS43IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==");
+      }
+      @keyframes bm-zzd-grab{
+        0%   { opacity:0; transform:translate(-3.2%, 2.4%) rotate(-9deg) scale(.9);
+                animation-timing-function:cubic-bezier(.2,.9,.28,1); }
+        62%  { opacity:1; transform:translate(.5%, -.4%) rotate(2.6deg) scale(1.045);
+                animation-timing-function:ease-in-out; }
+        100% { opacity:1; transform:translate(0, 0) rotate(0deg) scale(1); }
+      }
+      @keyframes bm-zzd-tug{
+        0%, 100% { transform:rotate(0deg) translateY(0); }
+        25%      { transform:rotate(-1.7deg) translateY(-.4%); }
+        75%      { transform:rotate(1.5deg) translateY(.4%); }
+      }
+      /* 仅在「真正拖动」时探手：按下不动不会触发手（只点选一下不该闪手）。
+         CardInteractions 按下即挂 .dragging，位移真正产生后才往 style 写 --tw-drag-x/y，
+         所以用 [style*="--tw-drag-x"] 当「已开始拖动」的信号；松手两个条件都摘掉即淡出归位。 */
+      .tw-card[data-paper="抓重点1"].dragging[style*="--tw-drag-x"] .tw-card-main::before,
+      .tw-card[data-paper="抓重点1"].dragging[style*="--tw-drag-x"]::after{
+        opacity:1;
+        animation:bm-zzd-grab .36s linear 1 both, bm-zzd-tug 2.6s ease-in-out .36s infinite;
+      }
+      `;
   },
 
   // paper 用：返回贴纸 DOM（本模板用 preview 作占位，按需改为 render() 自有结构）
