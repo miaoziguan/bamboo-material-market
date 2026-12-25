@@ -279,29 +279,68 @@ const material = {
         animation:bm-caoren-seal-press .7s 1;
       }
 
-      /* ── 三簇松针「极慢微颤」动效层 ──
+      /* ── 三簇松针「随风轻摆」动效层 ──
          树干与底部水墨松字（169×208 内嵌位图）留在静态底图不动，也避免位图参与动画；
          三簇松针各自拆成独立图层，沿用整卡 viewBox 按原坐标叠回，
          支点分别落在各簇与枝条的接入处：左大簇 (105, 145)、顶簇 (188, 61)、右小簇 (247, 84)。
-         16 点正弦采样 + linear，±1.6°、3.4s 极缓循环；三簇以正延迟 0s / 1.13s / 2.27s
-         依次起振，避免悬停瞬间跳变，也避免整齐划一的机械感。 */
-      @keyframes bm-song-needle{
+         三簇大小不同，按针尖线速度相近给角度：左大簇 ±4.2°、顶簇 ±5.2°、右小簇 ±6.2°，
+         16 点正弦采样 + linear，2.9s 循环；三簇以正延迟 0s / 0.97s / 1.93s 依次起振，
+         避免悬停瞬间跳变，也避免整齐划一的机械感。 */
+      @keyframes bm-song-needle-1{
         0.00% { transform:rotate(0.000deg); }
-        6.25% { transform:rotate(0.612deg); }
-        12.50% { transform:rotate(1.131deg); }
-        18.75% { transform:rotate(1.478deg); }
-        25.00% { transform:rotate(1.600deg); }
-        31.25% { transform:rotate(1.478deg); }
-        37.50% { transform:rotate(1.131deg); }
-        43.75% { transform:rotate(0.612deg); }
+        6.25% { transform:rotate(1.607deg); }
+        12.50% { transform:rotate(2.970deg); }
+        18.75% { transform:rotate(3.880deg); }
+        25.00% { transform:rotate(4.200deg); }
+        31.25% { transform:rotate(3.880deg); }
+        37.50% { transform:rotate(2.970deg); }
+        43.75% { transform:rotate(1.607deg); }
         50.00% { transform:rotate(0.000deg); }
-        56.25% { transform:rotate(-0.612deg); }
-        62.50% { transform:rotate(-1.131deg); }
-        68.75% { transform:rotate(-1.478deg); }
-        75.00% { transform:rotate(-1.600deg); }
-        81.25% { transform:rotate(-1.478deg); }
-        87.50% { transform:rotate(-1.131deg); }
-        93.75% { transform:rotate(-0.612deg); }
+        56.25% { transform:rotate(-1.607deg); }
+        62.50% { transform:rotate(-2.970deg); }
+        68.75% { transform:rotate(-3.880deg); }
+        75.00% { transform:rotate(-4.200deg); }
+        81.25% { transform:rotate(-3.880deg); }
+        87.50% { transform:rotate(-2.970deg); }
+        93.75% { transform:rotate(-1.607deg); }
+        100.00% { transform:rotate(-0.000deg); }
+      }
+      @keyframes bm-song-needle-2{
+        0.00% { transform:rotate(0.000deg); }
+        6.25% { transform:rotate(1.990deg); }
+        12.50% { transform:rotate(3.677deg); }
+        18.75% { transform:rotate(4.804deg); }
+        25.00% { transform:rotate(5.200deg); }
+        31.25% { transform:rotate(4.804deg); }
+        37.50% { transform:rotate(3.677deg); }
+        43.75% { transform:rotate(1.990deg); }
+        50.00% { transform:rotate(0.000deg); }
+        56.25% { transform:rotate(-1.990deg); }
+        62.50% { transform:rotate(-3.677deg); }
+        68.75% { transform:rotate(-4.804deg); }
+        75.00% { transform:rotate(-5.200deg); }
+        81.25% { transform:rotate(-4.804deg); }
+        87.50% { transform:rotate(-3.677deg); }
+        93.75% { transform:rotate(-1.990deg); }
+        100.00% { transform:rotate(-0.000deg); }
+      }
+      @keyframes bm-song-needle-3{
+        0.00% { transform:rotate(0.000deg); }
+        6.25% { transform:rotate(2.373deg); }
+        12.50% { transform:rotate(4.384deg); }
+        18.75% { transform:rotate(5.728deg); }
+        25.00% { transform:rotate(6.200deg); }
+        31.25% { transform:rotate(5.728deg); }
+        37.50% { transform:rotate(4.384deg); }
+        43.75% { transform:rotate(2.373deg); }
+        50.00% { transform:rotate(0.000deg); }
+        56.25% { transform:rotate(-2.373deg); }
+        62.50% { transform:rotate(-4.384deg); }
+        68.75% { transform:rotate(-5.728deg); }
+        75.00% { transform:rotate(-6.200deg); }
+        81.25% { transform:rotate(-5.728deg); }
+        87.50% { transform:rotate(-4.384deg); }
+        93.75% { transform:rotate(-2.373deg); }
         100.00% { transform:rotate(-0.000deg); }
       }
       .tw-card[data-paper="松"]::before{
@@ -328,15 +367,15 @@ const material = {
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         transform-origin:82.10% 15.72%; transform:rotate(0deg);
       }
-      /* 同圆印：仅悬停整株松触发，编辑态屏蔽；三簇松针错相微颤 */
+      /* 同圆印：仅悬停整株松触发，编辑态屏蔽；三簇松针错相轻摆 */
       .tw-card[data-paper="松"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{
-        animation:bm-song-needle 3.4s linear infinite 0s;
+        animation:bm-song-needle-1 2.9s linear infinite 0s;
       }
       .tw-card[data-paper="松"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::after{
-        animation:bm-song-needle 3.4s linear infinite 1.13s;
+        animation:bm-song-needle-2 2.9s linear infinite .97s;
       }
       .tw-card[data-paper="松"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::before{
-        animation:bm-song-needle 3.4s linear infinite 2.27s;
+        animation:bm-song-needle-3 2.9s linear infinite 1.93s;
       }
       `;
   },
