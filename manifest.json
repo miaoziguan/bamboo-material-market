@@ -887,8 +887,8 @@
       "name": "莲",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.5.0",
-      "description": "草木人间系列 · 莲主题便签皮肤，悬停莲花时左上圆印盖印、莲朵绕花托缓慢循环点头（杆不动）。拖进画布新建卡片。",
+      "version": "1.6.0",
+      "description": "草木人间系列 · 莲主题便签皮肤，悬停莲花时左上圆印盖印、莲朵绕花托缓慢循环点头（向左俯身，杆不动）。拖进画布新建卡片。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/莲.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/莲.svg",
       "series": "草木人间"

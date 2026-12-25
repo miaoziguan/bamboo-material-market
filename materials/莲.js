@@ -291,7 +291,8 @@ const material = {
       /* ── 「莲朵点头」动效层 ──
          莲朵（花瓣 + 花心 11 粒花蕊）从底图拆成独立图层，杆已回归静态底图；
          transform-origin 落在莲梗接入花托处 (187.2, 117.7)，花头绕这个「脖子」俯仰：
-         下点时顺时针轻倾 8° 并 scaleY(.96) 微微俯身，到低处略顿一下再缓缓抬起带轻微过冲，
+         下点时逆时针（朝左、顺着莲杆弯过来的方向）轻倾 8° 并 scaleY(.96) 微微俯身，
+         到低处略顿一下再缓缓抬起带轻微过冲，
          3.8s 缓循环，有拟人的顿挫感；花托始终连在梗上不脱节，杆与顶部小字原地不动。 */
       .tw-card[data-paper="莲"]::before{
         content:''; position:absolute;
@@ -304,9 +305,9 @@ const material = {
       }
       @keyframes bm-lian-nod{
         0%   { transform:rotate(0deg) scaleY(1);       animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        28%  { transform:rotate(8deg) scaleY(.96);     animation-timing-function:ease-in-out; }
-        40%  { transform:rotate(8.5deg) scaleY(.958);  animation-timing-function:cubic-bezier(.2,.8,.3,1); }
-        78%  { transform:rotate(-1.2deg) scaleY(1.005);animation-timing-function:ease-in-out; }
+        28%  { transform:rotate(-8deg) scaleY(.96);    animation-timing-function:ease-in-out; }
+        40%  { transform:rotate(-8.5deg) scaleY(.958); animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+        78%  { transform:rotate(1.2deg) scaleY(1.005); animation-timing-function:ease-in-out; }
         100% { transform:rotate(0deg) scaleY(1); }
       }
       /* ── 顶部小字层（14 个字形）──
