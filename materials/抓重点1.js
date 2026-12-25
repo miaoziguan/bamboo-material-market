@@ -155,8 +155,10 @@ const material = {
       }
       /* ── 「抓」手部动效层 ──
          作者把「手」（掌 + 指 + 速写线）画在气泡左侧的留白里，默认收着不显示：
-         拖动便签时主题会给卡片挂上 .dragging（CardInteractions.startGroupDrag 在 pointerdown 加、
-         松手摘掉），只有这时手才从左侧探出来「抓住」气泡左缘，再轻轻来回拽两下，松手即淡出。
+         只有真正拖动时才探手：CardInteractions 在 pointerdown 先挂 .dragging，
+         产生位移后才往 style 写 --tw-drag-x/y，所以用「.dragging + [style*=--tw-drag-x]」双条件门控
+         （按下没动不触发，避免点选便签时闪一下手）；此时手从左侧探出「抓住」气泡左缘，
+         轻拽两下，松手两个条件都摘掉即淡出归位。
          手分两层夹住底图——掌（.tw-card-main::before，z-index:0，排在 ::after 之前）在下、
          指与速写线（.tw-card::after，z-index:1）在上，复刻设计稿「掌 → 气泡 → 指」的叠放次序
          （底图里标号圆的粉色柔光会漫到掌上，掌若压在上层那层粉晕就没了）。
