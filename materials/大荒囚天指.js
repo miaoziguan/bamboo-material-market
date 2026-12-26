@@ -28,8 +28,9 @@ const material = {
 
   // 拖入画布后，插件用此 DOM 包裹素材（外层由插件加拖拽/旋转/缩放/翻转手柄）
   // 悬停交互：只把「指」字右上「匕」的那一撇拆成独立 <path>（原复合路径第 8 段子路径，独立闭合、
-  // 与竖弯钩仅叠压不相连）。悬停时沿笔势方向（约 (-0.92, +0.39)，即撇的走向左下 23°）
-  // 平移 96 单位再收回，像顺着笔势「点」了一下；往这个方向推重叠反而增加，不会露白缝。
+  // 与竖弯钩仅叠压不相连）。悬停时沿笔尖朝向（约 (+0.92, -0.39)，即朝右上 23° 向外）
+  // 平移 80 单位再收回，像撇尖往外「戳」出一指；沿此向推撇尖越出字廓 2~3px 仍与主体连通
+  // （连通域实测始终为同一团，无断缝），尖端停于 viewBox 内（x 5372 / y 33）。
   // 不用 drop-shadow、不用 transform-origin（纯 translate）；preview 保持原样（无 class/<style>）。
   // 触发写法同妙02：hover 触发一次、:not(:active) 避免拖拽时误触发。
   // <style> 会被 SvgIsolate.scopeCss 加实例作用域前缀，选择器须为后代选择器（.dhq-root 在 <g> 上）。
@@ -45,12 +46,12 @@ const material = {
       </g>
     </g>
   </g>
-  <!-- 大荒囚天指悬停交互：撇画顺笔势点出一次即收，:not(:active) 避免拖动贴纸时误触发 -->
+  <!-- 大荒囚天指悬停交互：撇画沿笔锋向外出戳一次即收，:not(:active) 避免拖动贴纸时误触发 -->
   <style>
     .dhq-stroke{ will-change:transform; }
     @keyframes bm-dhq-flick{
       0%   { transform:translate(0,0); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-      30%  { transform:translate(-88.5px,37.2px); animation-timing-function:cubic-bezier(.5,0,.4,1); }
+      30%  { transform:translate(73.8px,-31px); animation-timing-function:cubic-bezier(.5,0,.4,1); }
       100% { transform:translate(0,0); }
     }
     .dhq-root:hover:not(:active) .dhq-stroke{
