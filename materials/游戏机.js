@@ -1,0 +1,103 @@
+// 文件名: 游戏机.js  →  全局变量: __bamboo_material_游戏机
+// 版权：竹林用户专享 · 未经授权禁止使用（含个人使用） © 2026 羽鳞君 保留所有权利
+
+const material = {
+  type: 'vessel',
+  name: '游戏机',
+
+  // 市场缩略图：竹青掌机正视矢量图，与 previews/游戏机.svg 同内容。
+  preview: '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 170 230"><defs><linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96bca1"/><stop offset="0.48" stop-color="#6d9b7f"/><stop offset="1" stop-color="#446c55"/></linearGradient><linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3327"/><stop offset="1" stop-color="#0e2018"/></linearGradient><radialGradient id="key" cx="0.34" cy="0.28" r="0.72"><stop offset="0" stop-color="#eef5e8"/><stop offset="1" stop-color="#9bbfa2"/></radialGradient><linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M22 10 H158 Q170 10 170 22 V186 Q170 230 126 230 H22 Q10 230 10 218 V22 Q10 10 22 10 Z" fill="url(#shell)" stroke="#355744" stroke-width="2"/><path d="M22 14 H156 Q166 14 166 24 V184 Q166 226 126 226 H22 Q14 226 14 218 V24 Q14 14 22 14 Z" fill="none" stroke="#d6ead8" stroke-opacity="0.35" stroke-width="1"/><circle cx="30" cy="26" r="3.2" fill="#d96f5a"/><rect x="46" y="21" width="48" height="10" rx="3" fill="#2c4d3b" fill-opacity="0.65"/><rect x="104" y="21" width="16" height="10" rx="5" fill="#2c4d3b" fill-opacity="0.55"/><rect x="126" y="21" width="16" height="10" rx="5" fill="#2c4d3b" fill-opacity="0.55"/><rect x="22" y="42" width="126" height="86" rx="7" fill="#244034" stroke="#1a3026" stroke-width="2"/><rect x="28" y="48" width="114" height="74" rx="4" fill="url(#lcd)"/><path d="M28 48 H142 V122 H28 Z" fill="url(#glare)"/><path d="M28 58 H142 M28 68 H142 M28 78 H142 M28 88 H142 M28 98 H142 M28 108 H142" stroke="#9fd7aa" stroke-opacity="0.07" stroke-width="1"/><rect x="38" y="64" width="76" height="5" rx="2.5" fill="#9fd7aa" fill-opacity="0.65"/><rect x="38" y="78" width="94" height="3.5" rx="1.75" fill="#9fd7aa" fill-opacity="0.38"/><rect x="38" y="89" width="62" height="3.5" rx="1.75" fill="#9fd7aa" fill-opacity="0.38"/><circle cx="40" cy="154" r="13" fill="url(#key)" stroke="#355744" stroke-width="1.5"/><circle cx="74" cy="154" r="13" fill="url(#key)" stroke="#355744" stroke-width="1.5"/><circle cx="108" cy="154" r="13" fill="url(#key)" stroke="#355744" stroke-width="1.5"/><path d="M36 154 H44 M70 154 H78 M104 154 H112" stroke="#4a7258" stroke-width="1.5" stroke-linecap="round"/><path d="M32 188 L40 182 M42 188 L50 182 M52 188 L60 182 M62 188 L70 182 M72 188 L80 182 M82 188 L90 182 M92 188 L100 182" stroke="#223c2e" stroke-width="2.5" stroke-linecap="round"/><rect x="108" y="180" width="36" height="13" rx="6.5" fill="#d7b27a" stroke="#7a5b32" stroke-width="1.5"/><rect x="162" y="52" width="8" height="34" rx="3" fill="#355744"/></svg>',
+
+  /** 法宝盘小印：掌机轮廓，与太极玉印一脉相承。不拖入画布，仅满足素材 render() 契约。 */
+  render() {
+    return '<div class="bm-vessel-游戏机" aria-label="游戏机器物">' + this.preview + '</div>';
+  },
+
+  /** 器物 CSS：只改材质与造型，完全复用打字机 28 个契约 id、三区骨架与全部交互。 */
+  css() {
+    return [
+      '/* 游戏机 · 竹青掌机：根属性选择器挂载，随主题色相/暗色自适应 */',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-case {',
+      '  background:',
+      '    linear-gradient(155deg, rgba(var(--white-rgb), 0.24) 0%, transparent 38%),',
+      '    linear-gradient(155deg,',
+      '      rgba(var(--bm-primary-rgb), 0.72) 0%,',
+      '      rgba(var(--bamboo-deep-rgb), 0.82) 56%,',
+      '      rgba(var(--black-rgb), 0.44) 100%);',
+      '  border: 1px solid rgba(var(--white-rgb), 0.24);',
+      '  border-bottom-color: rgba(var(--black-rgb), 0.45);',
+      '  border-radius: 1.6em 1.6em 3.2em 1.6em;',
+      '  box-shadow:',
+      '    inset 0 1px 0 rgba(var(--white-rgb), 0.42),',
+      '    inset 0 -6px 14px rgba(var(--black-rgb), 0.32),',
+      '    0 12px 28px rgba(var(--black-rgb), 0.42);',
+      '  padding: 1.07em 1.6em 1.9em;',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-case-label {',
+      '  margin-bottom: 0.7em;',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-brand {',
+      '  border-radius: 0.28em;',
+      '  background: rgba(var(--black-rgb), 0.28);',
+      '  border-color: rgba(var(--white-rgb), 0.22);',
+      '  color: rgba(var(--white-rgb), 0.86);',
+      '  letter-spacing: 0.16em;',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-screen {',
+      '  position: relative;',
+      '  overflow: hidden;',
+      '  border-radius: 0.55em;',
+      '  background: linear-gradient(180deg, rgba(18, 44, 32, 0.96), rgba(10, 28, 20, 0.98));',
+      '  border: 1px solid rgba(var(--black-rgb), 0.65);',
+      '  box-shadow: inset 0 3px 10px rgba(var(--black-rgb), 0.72), 0 1px 0 rgba(var(--white-rgb), 0.16);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-screen::after {',
+      '  content: "";',
+      '  position: absolute;',
+      '  inset: 0;',
+      '  z-index: 1;',
+      '  pointer-events: none;',
+      '  border-radius: inherit;',
+      '  background: repeating-linear-gradient(180deg, rgba(var(--white-rgb), 0.035) 0 1px, transparent 1px 3px);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-input,',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-screen-msg,',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] #twScreenTitle {',
+      '  font-family: var(--tw-font-mono);',
+      '  color: rgba(var(--green-very-bright-rgb), 0.92);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-rbtn {',
+      '  border-radius: 50%;',
+      '  background: radial-gradient(circle at 34% 28%, rgba(var(--white-rgb), 0.92), rgba(var(--bm-primary-rgb), 0.55));',
+      '  border-color: rgba(var(--bamboo-deep-rgb), 0.45);',
+      '  color: rgba(var(--bamboo-deep-rgb), 0.95);',
+      '  box-shadow: inset 0 1px 2px rgba(var(--white-rgb), 0.8), 0 3px 6px rgba(var(--black-rgb), 0.42);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-print {',
+      '  border-radius: 999em;',
+      '  background: radial-gradient(circle at 34% 28%, #f6dfb4, #c69a5e);',
+      '  border-color: rgba(var(--black-rgb), 0.32);',
+      '  color: #3b2a12;',
+      '  box-shadow: inset 0 1px 2px rgba(var(--white-rgb), 0.65), 0 3px 6px rgba(var(--black-rgb), 0.4);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-grill {',
+      '  background: repeating-linear-gradient(135deg, rgba(var(--black-rgb), 0.55) 0 2px, transparent 2px 6px);',
+      '  opacity: 0.75;',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-knob {',
+      '  background: linear-gradient(180deg, rgba(var(--white-rgb), 0.22), rgba(var(--black-rgb), 0.45));',
+      '  border-color: rgba(var(--black-rgb), 0.6);',
+      '}',
+      '.scroll-typewriter-feature[data-tw-vessel="游戏机"] .tw-theme-switch {',
+      '  border-radius: 999em;',
+      '  background: rgba(var(--black-rgb), 0.28);',
+      '  border-color: rgba(var(--white-rgb), 0.22);',
+      '}',
+    ].join('\n');
+  },
+
+  init(el) {},
+  destroy() {},
+};
+
+window.__bamboo_material_游戏机 = material;
