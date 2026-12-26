@@ -1018,8 +1018,8 @@
       "name": "大荒囚天指",
       "type": "sticker",
       "author": "羽鳞君",
-      "version": "1.0.0",
-      "description": "字造系列 · 大荒囚天指书法贴纸，墨色随主题自适应（亮色近黑、暗色转浅墨），明暗两种模式都清晰。拖到画布落一张贴纸。",
+      "version": "1.1.0",
+      "description": "字造系列 · 大荒囚天指书法贴纸，墨色随主题自适应（亮色近黑、暗色转浅墨）；悬停时「指」字匕部的撇画沿笔势点出一次即收，拖动时不误触发。拖到画布落一张贴纸。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/大荒囚天指.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/大荒囚天指.svg",
       "series": "字造"
