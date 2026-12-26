@@ -318,7 +318,7 @@ const list = (mf && mf.materials) || [];
 if (!list.length) { console.error('❌ manifest.materials 为空'); process.exit(1); }
 
 const REQUIRED = ['id', 'name', 'type', 'author', 'version', 'description', 'url'];
-const VALID_TYPES = ['sticker', 'paper', 'font', 'template', 'vessel'];
+const VALID_TYPES = ['sticker', 'paper', 'font', 'template'];
 
 for (const m of list) {
   const id = m.id;
