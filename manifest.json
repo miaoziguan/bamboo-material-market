@@ -915,6 +915,72 @@
       "series": "字造"
     },
     {
+      "id": "书燕",
+      "name": "书燕",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/书燕.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/书燕.svg",
+      "series": "典藏六笺"
+    },
+    {
+      "id": "红绸",
+      "name": "红绸",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/红绸.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/红绸.svg",
+      "series": "典藏六笺"
+    },
+    {
+      "id": "若水",
+      "name": "若水",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/若水.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/若水.svg",
+      "series": "典藏六笺"
+    },
+    {
+      "id": "腾云",
+      "name": "腾云",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/腾云.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/腾云.svg",
+      "series": "典藏六笺"
+    },
+    {
+      "id": "举火",
+      "name": "举火",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/举火.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/举火.svg",
+      "series": "典藏六笺"
+    },
+    {
+      "id": "映月",
+      "name": "映月",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "原插件内置的古典装饰便签皮肤（600×300 定高画框），现拆分至素材市场。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/映月.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/映月.svg",
+      "series": "典藏六笺"
+    },
+    {
       "id": "白菜",
       "name": "白菜",
       "type": "sticker",
