@@ -182,13 +182,13 @@ const material = {
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-cyber-shatter-a 3.8s linear 1; }
       @keyframes bm-cyber-shatter-a{
         0%    { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        2.4%  { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); }
-        7.5%  { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        2.4%  { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(-3.6%,-2.6%) rotate(-2.4deg); }
+        7.5%  { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(-3.6%,-2.6%) rotate(-2.4deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         16.2% { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); }
         87.0% { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); animation-timing-function:step-end; }
-        87.1% { clip-path:polygon(polygon(0 0, 100% 0, 100% 12%, 0 12%)); transform:translate(-2.8%,0%); animation-timing-function:step-end; }
-        89.5% { clip-path:polygon(polygon(0 0, 100% 0, 100% 12%, 0 12%)); transform:translate(1.6%,0%); animation-timing-function:step-end; }
-        92.0% { clip-path:polygon(polygon(0 0, 100% 0, 100% 12%, 0 12%)); transform:translate(-0.8%,0%); animation-timing-function:step-end; }
+        87.1% { clip-path:polygon(0 0, 100% 0, 100% 12%, 0 12%); transform:translate(-2.8%,0%); animation-timing-function:step-end; }
+        89.5% { clip-path:polygon(0 0, 100% 0, 100% 12%, 0 12%); transform:translate(1.6%,0%); animation-timing-function:step-end; }
+        92.0% { clip-path:polygon(0 0, 100% 0, 100% 12%, 0 12%); transform:translate(-0.8%,0%); animation-timing-function:step-end; }
         94.0% { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); }
         100%  { clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform:translate(0,0) rotate(0deg); }
       }
@@ -196,13 +196,13 @@ const material = {
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-cyber-shatter-b 3.8s linear 1; }
       @keyframes bm-cyber-shatter-b{
         0%    { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        2.4%  { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); }
-        7.5%  { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        2.4%  { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(3.2%,2.4%) rotate(2.0deg); }
+        7.5%  { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(3.2%,2.4%) rotate(2.0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         16.2% { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); }
         87.0% { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); animation-timing-function:step-end; }
-        87.1% { clip-path:polygon(polygon(0 13%, 100% 13%, 100% 23%, 0 23%)); transform:translate(3.2%,0%); animation-timing-function:step-end; }
-        89.5% { clip-path:polygon(polygon(0 13%, 100% 13%, 100% 23%, 0 23%)); transform:translate(-2.0%,0%); animation-timing-function:step-end; }
-        92.0% { clip-path:polygon(polygon(0 13%, 100% 13%, 100% 23%, 0 23%)); transform:translate(1.0%,0%); animation-timing-function:step-end; }
+        87.1% { clip-path:polygon(0 13%, 100% 13%, 100% 23%, 0 23%); transform:translate(3.2%,0%); animation-timing-function:step-end; }
+        89.5% { clip-path:polygon(0 13%, 100% 13%, 100% 23%, 0 23%); transform:translate(-2.0%,0%); animation-timing-function:step-end; }
+        92.0% { clip-path:polygon(0 13%, 100% 13%, 100% 23%, 0 23%); transform:translate(1.0%,0%); animation-timing-function:step-end; }
         94.0% { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); }
         100%  { clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform:translate(0,0) rotate(0deg); }
       }
@@ -210,13 +210,13 @@ const material = {
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-cyber-shatter-c 3.8s linear 1; }
       @keyframes bm-cyber-shatter-c{
         0%    { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        2.4%  { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); }
-        7.5%  { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        2.4%  { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(-2.8%,3.2%) rotate(-1.6deg); }
+        7.5%  { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(-2.8%,3.2%) rotate(-1.6deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         16.2% { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); }
         87.0% { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:step-end; }
-        87.1% { clip-path:polygon(polygon(0 24%, 100% 24%, 100% 34%, 0 34%)); transform:translate(-2.2%,0%); animation-timing-function:step-end; }
-        89.5% { clip-path:polygon(polygon(0 24%, 100% 24%, 100% 34%, 0 34%)); transform:translate(2.4%,0%); animation-timing-function:step-end; }
-        92.0% { clip-path:polygon(polygon(0 24%, 100% 24%, 100% 34%, 0 34%)); transform:translate(-0.6%,0%); animation-timing-function:step-end; }
+        87.1% { clip-path:polygon(0 24%, 100% 24%, 100% 34%, 0 34%); transform:translate(-2.2%,0%); animation-timing-function:step-end; }
+        89.5% { clip-path:polygon(0 24%, 100% 24%, 100% 34%, 0 34%); transform:translate(2.4%,0%); animation-timing-function:step-end; }
+        92.0% { clip-path:polygon(0 24%, 100% 24%, 100% 34%, 0 34%); transform:translate(-0.6%,0%); animation-timing-function:step-end; }
         94.0% { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); }
         100%  { clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform:translate(0,0) rotate(0deg); }
       }
@@ -224,13 +224,13 @@ const material = {
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-cyber-shatter-d 3.8s linear 1; }
       @keyframes bm-cyber-shatter-d{
         0%    { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        2.4%  { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); }
-        7.5%  { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        2.4%  { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0.4%,-4.0%) rotate(0.8deg); }
+        7.5%  { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0.4%,-4.0%) rotate(0.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         16.2% { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); }
         87.0% { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:step-end; }
-        87.1% { clip-path:polygon(polygon(0 35%, 100% 35%, 100% 44%, 0 44%)); transform:translate(2.6%,0%); animation-timing-function:step-end; }
-        89.5% { clip-path:polygon(polygon(0 35%, 100% 35%, 100% 44%, 0 44%)); transform:translate(-1.4%,0%); animation-timing-function:step-end; }
-        92.0% { clip-path:polygon(polygon(0 35%, 100% 35%, 100% 44%, 0 44%)); transform:translate(0.8%,0%); animation-timing-function:step-end; }
+        87.1% { clip-path:polygon(0 35%, 100% 35%, 100% 44%, 0 44%); transform:translate(2.6%,0%); animation-timing-function:step-end; }
+        89.5% { clip-path:polygon(0 35%, 100% 35%, 100% 44%, 0 44%); transform:translate(-1.4%,0%); animation-timing-function:step-end; }
+        92.0% { clip-path:polygon(0 35%, 100% 35%, 100% 44%, 0 44%); transform:translate(0.8%,0%); animation-timing-function:step-end; }
         94.0% { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); }
         100%  { clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform:translate(0,0) rotate(0deg); }
       }
@@ -238,13 +238,13 @@ const material = {
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::after{ animation:bm-cyber-shatter-e 3.8s linear 1; }
       @keyframes bm-cyber-shatter-e{
         0%    { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        2.4%  { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); }
-        7.5%  { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        2.4%  { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(2.8%,3.0%) rotate(1.8deg); }
+        7.5%  { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(2.8%,3.0%) rotate(1.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         16.2% { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); }
         87.0% { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); animation-timing-function:step-end; }
-        87.1% { clip-path:polygon(polygon(0 45%, 100% 45%, 100% 52%, 0 52%)); transform:translate(-1.8%,0%); animation-timing-function:step-end; }
-        89.5% { clip-path:polygon(polygon(0 45%, 100% 45%, 100% 52%, 0 52%)); transform:translate(1.8%,0%); animation-timing-function:step-end; }
-        92.0% { clip-path:polygon(polygon(0 45%, 100% 45%, 100% 52%, 0 52%)); transform:translate(-0.5%,0%); animation-timing-function:step-end; }
+        87.1% { clip-path:polygon(0 45%, 100% 45%, 100% 52%, 0 52%); transform:translate(-1.8%,0%); animation-timing-function:step-end; }
+        89.5% { clip-path:polygon(0 45%, 100% 45%, 100% 52%, 0 52%); transform:translate(1.8%,0%); animation-timing-function:step-end; }
+        92.0% { clip-path:polygon(0 45%, 100% 45%, 100% 52%, 0 52%); transform:translate(-0.5%,0%); animation-timing-function:step-end; }
         94.0% { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); }
         100%  { clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform:translate(0,0) rotate(0deg); }
       }
