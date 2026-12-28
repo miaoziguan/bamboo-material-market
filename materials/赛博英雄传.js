@@ -116,6 +116,9 @@ const material = {
         box-shadow:none;
         border:none;
         aspect-ratio: 971.261 / 563.285;
+        /* 横幅大字需要更大画布：初始宽 440px（默认 340px），高随比例约 255px；
+           只改 width 不动 --tw-card-zoom，初始字号与工具钮尺寸不受影响 */
+        width:calc(440px * var(--tw-card-zoom, 1));
         --rice-paper:transparent;               /* 纸底色；若设计本身是不透明纸才改 */
         --ink-dark:#1a1a1a;                     /* 主墨色（正文）*/
         --ink-pale:#666666;                     /* 淡墨（标题等弱信息）*/
