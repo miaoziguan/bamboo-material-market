@@ -164,8 +164,8 @@ const material = {
         background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBkYXRhLXZjLWdlbmVyYXRlZC1jbGFzc2VzPSJjbHM6NCIgdmlld0JveD0iMCAwIDk3MS4yNjEgNTYzLjI4NSI+CiAgPGRlZnM+CiAgICA8L2RlZnM+CiAgPGcgaWQ9InAxNDk4OTgtTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIj4KICAgIDxnPgogICAgICA8cG9seWdvbiBwb2ludHM9Ijc5LjEwOSwxNjAuMjgzIDkxMy41MTYsMTYwLjI4MyA5MTMuNTE2LDU0MS40MjQgNTI4Ljg2Niw1NDEuNDI0IDQ4My45MDgsNTYyLjAyMiAxMDUuMTA1LDU2Mi4wMjIgNzkuMTA5LDUzMi4zNDYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyLjUyNyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iODk3LjY1MSw1MjEuNzk2IDUzMC4yNTgsNTIxLjc5NiA0ODUuNTA0LDU0MS40MjQgMTA2LjI3OSw1NDEuNDI0IDk3LjAwMiw1MzAuNDAzIDk3LjAwMiw1MDMuODAzIDg5Ny42NTEsNTAzLjgwMyIgZmlsbD0iIzAwMDAwMCIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjQ4OC4zOTUsNTI1LjQxNCA0ODguMDUsNTI0Ljc2NiA1MTYuNjY1LDUxMi41NTkgNTE3LjAwOSw1MTMuMjA3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxnPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNTMyLjE2Myw1MDkuNjk0IDUyNy41ODgsNTE1LjM5NyA1MzYuNTI5LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjU3NS42NjQsNTA5LjY5NCA1NzEuMDksNTE1LjM5NyA1ODAuMDMxLDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjYxOS4xNjYsNTA5LjY5NCA2MTQuNTkyLDUxNS4zOTcgNjIzLjUzMiw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI2NjIuNjY3LDUwOS42OTQgNjU4LjA5Myw1MTUuMzk3IDY2Ny4wMzQsNTE1LjM5NyIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNzA2LjE2OSw1MDkuNjk0IDcwMS41OTQsNTE1LjM5NyA3MTAuNTM1LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijc0OS42Nyw1MDkuNjk0IDc0NS4wOTYsNTE1LjM5NyA3NTQuMDM3LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijc5My4xNzIsNTA5LjY5NCA3ODguNTk4LDUxNS4zOTcgNzk3LjUzOCw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI4MzYuNjczLDUwOS42OTQgODMyLjA5OSw1MTUuMzk3IDg0MS4wNCw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI4ODAuMTc1LDUwOS42OTQgODc1LjYwMSw1MTUuMzk3IDg4NC41NDEsNTE1LjM5NyIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICA8L2c+CiAgICAgIDxnPgogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
       }
-      /* ── ⓪ 英雄标题：5 片锯齿咬合破碎归位（底图留空，五片无缝拼合＝原稿 1:1）──
-         悬停与暗红亮起同一拍，五片朝不同方向三段炸开再干脆归位，0.95s 只播一次；编辑态屏蔽。 */
+      /* ── ⓪ 英雄标题：3 横锯齿带 + 2 竖斜切条，单向炸开→停住→干脆合拢→稳住（无往返晃动）──
+         底图留空，五片同图叠加无缝拼合＝原稿 1:1；悬停与暗红亮起同一拍，0.95s 只播一次；编辑态屏蔽。 */
       .tw-card[data-paper="赛博英雄传"] .tw-card-main::before,
       .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before,
       .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after,
@@ -179,57 +179,51 @@ const material = {
       .tw-card[data-paper="赛博英雄传"] .tw-card-noise,.tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:visible; background:none; pointer-events:none; z-index:1;
-        /* 基础 .tw-card-noise 带 opacity:.03 + mix-blend-mode:multiply，不覆盖会让挂在它上面的两片碎片几乎全透明 */
         opacity:1; mix-blend-mode:normal;
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-main::before{ clip-path:polygon(0 0, 100% 0, 100% 12%, 80% 6%, 60% 10%, 40% 4%, 20% 7%, 0 3%); transform-origin:50% 8%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-main::before{ clip-path:polygon(0 0, 100% 0, 100% 18%, 80% 12%, 60% 16%, 40% 10%, 20% 13%, 0 7%); transform-origin:50% 10%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-cyber-shatter-a .95s linear 1; }
       @keyframes bm-cyber-shatter-a{
-        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-        12%  { transform:translate(-3.4%,-1.6%) rotate(-2.6deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        30%  { transform:translate(2.0%,0.9%) rotate(1.4deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        48%  { transform:translate(-1.4%,-0.5%) rotate(-0.9deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        72%  { transform:translate(0,0) rotate(0deg); }
+        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(-3.6%,-2.4%) rotate(-2.8deg); }
+        30%  { transform:translate(-3.6%,-2.4%) rotate(-2.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before{ clip-path:polygon(0 3%, 20% 7%, 40% 4%, 60% 10%, 80% 6%, 100% 12%, 100% 23%, 80% 17%, 60% 21%, 40% 15%, 20% 18%, 0 14%); transform-origin:50% 18%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before{ clip-path:polygon(0 7%, 20% 13%, 40% 10%, 60% 16%, 80% 12%, 100% 18%, 100% 36%, 80% 30%, 60% 34%, 40% 28%, 20% 31%, 0 25%); transform-origin:50% 22%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-cyber-shatter-b .95s linear 1; }
       @keyframes bm-cyber-shatter-b{
-        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-        12%  { transform:translate(3.0%,-1.2%) rotate(2.2deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        30%  { transform:translate(-2.4%,1.1%) rotate(-1.6deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        48%  { transform:translate(1.1%,0.4%) rotate(0.7deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        72%  { transform:translate(0,0) rotate(0deg); }
+        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(3.2%,0.6%) rotate(2.2deg); }
+        30%  { transform:translate(3.2%,0.6%) rotate(2.2deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after{ clip-path:polygon(0 14%, 20% 18%, 40% 15%, 60% 21%, 80% 17%, 100% 23%, 100% 35%, 80% 29%, 60% 33%, 40% 27%, 20% 30%, 0 26%); transform-origin:50% 26%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after{ clip-path:polygon(0 25%, 20% 31%, 40% 28%, 60% 34%, 80% 30%, 100% 36%, 100% 55%, 0 55%); transform-origin:50% 40%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-cyber-shatter-c .95s linear 1; }
       @keyframes bm-cyber-shatter-c{
-        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-        12%  { transform:translate(0.6%,2.2%) rotate(1.8deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        30%  { transform:translate(-1.8%,-1.4%) rotate(-1.2deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        48%  { transform:translate(1.2%,0.5%) rotate(0.8deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        72%  { transform:translate(0,0) rotate(0deg); }
+        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(-2.6%,2.6%) rotate(-2.0deg); }
+        30%  { transform:translate(-2.6%,2.6%) rotate(-2.0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::before{ clip-path:polygon(0 26%, 20% 30%, 40% 27%, 60% 33%, 80% 29%, 100% 35%, 100% 47%, 80% 41%, 60% 45%, 40% 39%, 20% 42%, 0 38%); transform-origin:50% 34%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::before{ clip-path:polygon(0 0, 33% 0, 36% 55%, 0 55%); transform-origin:18% 28%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-cyber-shatter-d .95s linear 1; }
       @keyframes bm-cyber-shatter-d{
-        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-        12%  { transform:translate(-2.8%,1.5%) rotate(-2.0deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        30%  { transform:translate(2.2%,-1.0%) rotate(1.5deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        48%  { transform:translate(-0.9%,0.4%) rotate(-0.6deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        72%  { transform:translate(0,0) rotate(0deg); }
+        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(-1.2%,-4.2%) rotate(-1.5deg); }
+        30%  { transform:translate(-1.2%,-4.2%) rotate(-1.5deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::after{ clip-path:polygon(0 38%, 20% 42%, 40% 39%, 60% 45%, 80% 41%, 100% 47%, 100% 55%, 0 55%); transform-origin:50% 45%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::after{ clip-path:polygon(64% 0, 100% 0, 100% 55%, 61% 55%); transform-origin:82% 28%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::after{ animation:bm-cyber-shatter-e .95s linear 1; }
       @keyframes bm-cyber-shatter-e{
-        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.16,.84,.3,1); }
-        12%  { transform:translate(3.2%,1.4%) rotate(2.4deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        30%  { transform:translate(-2.0%,-1.2%) rotate(-1.5deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        48%  { transform:translate(0.8%,-0.3%) rotate(0.5deg); animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        72%  { transform:translate(0,0) rotate(0deg); }
+        0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(1.4%,4.0%) rotate(1.6deg); }
+        30%  { transform:translate(1.4%,4.0%) rotate(1.6deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
       /* ── ① 赛博之眼：瞳孔用 CSS mask 着色（黑→暗红），白高光独立同步层 ──
