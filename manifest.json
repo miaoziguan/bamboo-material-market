@@ -985,8 +985,8 @@
       "name": "赛博英雄传",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.0.0",
-      "description": "用户手搓的赛博英雄传主题便签皮肤，锐角黑体标题与底部台词条，拖进画布新建卡片。",
+      "version": "1.1.0",
+      "description": "用户手搓的赛博英雄传主题便签皮肤：悬停触发赛博之眼对焦扫视与台词条三角跑马灯，编辑态自动屏蔽。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/赛博英雄传.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/赛博英雄传.svg",
       "series": "字造"
