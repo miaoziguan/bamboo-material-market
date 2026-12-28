@@ -224,7 +224,7 @@ const material = {
         100% { transform:translate(0,0) rotate(0deg); }
       }
       /* ── ① 赛博之眼：瞳孔用 CSS mask 着色（黑→暗红），白高光独立同步层 ──
-         静止时 1:1 还原原稿；悬停「左移锁定」那一拍同步亮起暗红，移出褪回黑；编辑态屏蔽。 */
+         静止时 1:1 还原原稿；与破碎/台词共用 3.4s 单次时间轴：重击时亮红锁定，台词打完褪回黑归位；编辑态屏蔽。 */
       .tw-card[data-paper="赛博英雄传"] .tw-card-edge-top{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:visible; background:none; pointer-events:none; z-index:3;
@@ -249,23 +249,21 @@ const material = {
         transform-origin:38.87% 6.57%; transform:translate(0,0) scale(1);
         will-change:transform;
       }
+      /* 与破碎、台词共用 3.4s 单次时间轴：重击时亮红锁定，台词打完褪回黑并归位，末尾静止 */
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{
-        background-color:#c62828;
-        filter:drop-shadow(0 0 2px rgba(198,40,40,.45));
-        animation:bm-cyber-eye 3.4s linear infinite;
-        transition:background-color .32s ease .08s, filter .32s ease .08s;
+        animation:bm-cyber-eye 3.4s linear 1;
       }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::before{
-        animation:bm-cyber-glint 3.4s linear infinite;
+        animation:bm-cyber-glint 3.4s linear 1;
       }
       @keyframes bm-cyber-eye{
-        0%   { transform:translate(0,0) scale(1);              animation-timing-function:cubic-bezier(.22,.7,.3,1); }
-        14%  { transform:translate(-.3%,.05%) scale(1.06);    animation-timing-function:cubic-bezier(.4,0,.25,1); }
-        26%  { transform:translate(-.3%,.05%) scale(.9);      animation-timing-function:cubic-bezier(.2,.8,.3,1); }
-        46%  { transform:translate(.3%,-.05%) scale(1.05);    animation-timing-function:ease-in-out; }
-        62%  { transform:translate(.2%,0) scale(.94);         animation-timing-function:cubic-bezier(.2,.8,.3,1); }
-        82%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
-        100% { transform:translate(0,0) scale(1); }
+        0%   { transform:translate(0,0) scale(1);           background-color:#000000; filter:none; animation-timing-function:cubic-bezier(.12,.9,.2,1); }
+        10%  { transform:translate(-.3%,.05%) scale(1.06); background-color:#c62828; filter:drop-shadow(0 0 2px rgba(198,40,40,.45)); animation-timing-function:cubic-bezier(.4,0,.25,1); }
+        30%  { transform:translate(-.3%,.05%) scale(.9);   background-color:#c62828; filter:drop-shadow(0 0 2px rgba(198,40,40,.45)); animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+        46%  { transform:translate(.3%,-.05%) scale(1.05); background-color:#c62828; filter:drop-shadow(0 0 2px rgba(198,40,40,.45)); animation-timing-function:ease-in-out; }
+        62%  { transform:translate(.2%,0) scale(.94);      background-color:#c62828; filter:drop-shadow(0 0 2px rgba(198,40,40,.45)); animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+        78%  { transform:translate(0,0) scale(1);          background-color:#000000; filter:none; }
+        100% { transform:translate(0,0) scale(1);          background-color:#000000; filter:none; }
       }
       /* 白高光相对瞳孔做 ~0.1% 反向微移，制造眼球表面反光视差 */
       @keyframes bm-cyber-glint{
@@ -274,7 +272,7 @@ const material = {
         26%  { transform:translate(-.2%,.03%) scale(.9);      animation-timing-function:cubic-bezier(.2,.8,.3,1); }
         46%  { transform:translate(.2%,-.03%) scale(1.05);    animation-timing-function:ease-in-out; }
         62%  { transform:translate(.13%,0) scale(.94);        animation-timing-function:cubic-bezier(.2,.8,.3,1); }
-        82%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
+        78%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
         100% { transform:translate(0,0) scale(1); }
       }
       /* ── ② 台词逐字打字：底图台词位置留黑，白字独立层由 17 段自定义关键帧逐格揭示（含标点停顿） ──
