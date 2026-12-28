@@ -47,7 +47,7 @@
 
 const material = {
   type: 'paper',                 // 必填：paper = 便签皮肤（拖进画布新建卡片）
-  name: '赛博英雄传',            // TODO: 市场展示名，与文件名一致
+  name: '赛博英雄传',
 
   // 市场列表缩略图（内联 SVG，零外链）。
   // 注意：这里是【缩略图】，不是卡片背景——卡片背景在 css() 的 ::after 里。
@@ -115,7 +115,7 @@ const material = {
         background:transparent;                 /* 必须透明：背景交给设计图，别盖掉它 */
         box-shadow:none;
         border:none;
-        aspect-ratio: 971.261 / 563.285;                /* TODO: 设计稿宽高比，须与背景图一致 */
+        aspect-ratio: 971.261 / 563.285;
         --rice-paper:transparent;               /* 纸底色；若设计本身是不透明纸才改 */
         --ink-dark:#1a1a1a;                     /* 主墨色（正文）*/
         --ink-pale:#666666;                     /* 淡墨（标题等弱信息）*/
@@ -155,17 +155,14 @@ const material = {
       .tw-card[data-paper="赛博英雄传"] .tw-card-text::-webkit-scrollbar-track{background:transparent;}
       .tw-card[data-paper="赛博英雄传"] .tw-card-text::-webkit-scrollbar-thumb{background:transparent;border-radius:2px;}
       .tw-card[data-paper="赛博英雄传"]:hover .tw-card-text::-webkit-scrollbar-thumb{background:rgba(35,24,21,0.12);}
-      /* ── 设计图（卡片背景）──
-         TODO: 用上面的命令生成 data-URI 整行替换。
-         优先矢量 SVG（无限清晰）；若只有位图，长边务必 ≥1600px。
-         background-size:100% 100% 会拉伸，故背景图宽高比必须与 aspect-ratio 一致。 */
+      /* ── 设计图（卡片背景）：已剔除标题、瞳孔/高光与台词，分别由独立动效层拼回 ── */
       .tw-card[data-paper="赛博英雄传"] .tw-card-main::after{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
         background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBkYXRhLXZjLWdlbmVyYXRlZC1jbGFzc2VzPSJjbHM6NCIgdmlld0JveD0iMCAwIDk3MS4yNjEgNTYzLjI4NSI+CiAgPGRlZnM+CiAgICA8L2RlZnM+CiAgPGcgaWQ9InAxNDk4OTgtTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIj4KICAgIDxnPgogICAgICA8cG9seWdvbiBwb2ludHM9Ijc5LjEwOSwxNjAuMjgzIDkxMy41MTYsMTYwLjI4MyA5MTMuNTE2LDU0MS40MjQgNTI4Ljg2Niw1NDEuNDI0IDQ4My45MDgsNTYyLjAyMiAxMDUuMTA1LDU2Mi4wMjIgNzkuMTA5LDUzMi4zNDYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIyLjUyNyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIi8+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iODk3LjY1MSw1MjEuNzk2IDUzMC4yNTgsNTIxLjc5NiA0ODUuNTA0LDU0MS40MjQgMTA2LjI3OSw1NDEuNDI0IDk3LjAwMiw1MzAuNDAzIDk3LjAwMiw1MDMuODAzIDg5Ny42NTEsNTAzLjgwMyIgZmlsbD0iIzAwMDAwMCIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjQ4OC4zOTUsNTI1LjQxNCA0ODguMDUsNTI0Ljc2NiA1MTYuNjY1LDUxMi41NTkgNTE3LjAwOSw1MTMuMjA3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgIDxnPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNTMyLjE2Myw1MDkuNjk0IDUyNy41ODgsNTE1LjM5NyA1MzYuNTI5LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjU3NS42NjQsNTA5LjY5NCA1NzEuMDksNTE1LjM5NyA1ODAuMDMxLDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9IjYxOS4xNjYsNTA5LjY5NCA2MTQuNTkyLDUxNS4zOTcgNjIzLjUzMiw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI2NjIuNjY3LDUwOS42OTQgNjU4LjA5Myw1MTUuMzk3IDY2Ny4wMzQsNTE1LjM5NyIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNzA2LjE2OSw1MDkuNjk0IDcwMS41OTQsNTE1LjM5NyA3MTAuNTM1LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijc0OS42Nyw1MDkuNjk0IDc0NS4wOTYsNTE1LjM5NyA3NTQuMDM3LDUxNS4zOTciIGZpbGw9IiNmZmZmZmYiLz4KICAgICAgICA8cG9seWdvbiBwb2ludHM9Ijc5My4xNzIsNTA5LjY5NCA3ODguNTk4LDUxNS4zOTcgNzk3LjUzOCw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI4MzYuNjczLDUwOS42OTQgODMyLjA5OSw1MTUuMzk3IDg0MS4wNCw1MTUuMzk3IiBmaWxsPSIjZmZmZmZmIi8+CiAgICAgICAgPHBvbHlnb24gcG9pbnRzPSI4ODAuMTc1LDUwOS42OTQgODc1LjYwMSw1MTUuMzk3IDg4NC41NDEsNTE1LjM5NyIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICA8L2c+CiAgICAgIDxnPgogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICAgIAogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
       }
-      /* ── ⓪ 英雄标题：3 横锯齿带 + 2 竖斜切条，单向炸开→停住→干脆合拢→稳住（无往返晃动）──
-         底图留空，五片同图叠加无缝拼合＝原稿 1:1；悬停与暗红亮起同一拍，0.95s 只播一次；编辑态屏蔽。 */
+      /* ── ⓪ 英雄标题：互斥五片（上横带 + 中带三竖条 + 下横带），零重叠零重影 ──
+         每块像素只属一片；单向炸开→停住→干脆合拢→稳住，无往返晃动；悬停标题字形触发，编辑态屏蔽。 */
       .tw-card[data-paper="赛博英雄传"] .tw-card-main::before,
       .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before,
       .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after,
@@ -181,48 +178,48 @@ const material = {
         overflow:visible; background:none; pointer-events:none; z-index:1;
         opacity:1; mix-blend-mode:normal;
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-main::before{ clip-path:polygon(0 0, 100% 0, 100% 18%, 80% 12%, 60% 16%, 40% 10%, 20% 13%, 0 7%); transform-origin:50% 10%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-main::before{ clip-path:polygon(0 0, 100% 0, 100% 18%, 0 18%); transform-origin:50% 9%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-cyber-shatter-a .95s linear 1; }
       @keyframes bm-cyber-shatter-a{
         0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        10%  { transform:translate(-3.6%,-2.4%) rotate(-2.8deg); }
-        30%  { transform:translate(-3.6%,-2.4%) rotate(-2.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        10%  { transform:translate(-3.6%,-2.6%) rotate(-2.4deg); }
+        30%  { transform:translate(-3.6%,-2.6%) rotate(-2.4deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before{ clip-path:polygon(0 7%, 20% 13%, 40% 10%, 60% 16%, 80% 12%, 100% 18%, 100% 36%, 80% 30%, 60% 34%, 40% 28%, 20% 31%, 0 25%); transform-origin:50% 22%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::before{ clip-path:polygon(0 36%, 100% 36%, 100% 55%, 0 55%); transform-origin:50% 45%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-cyber-shatter-b .95s linear 1; }
       @keyframes bm-cyber-shatter-b{
         0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        10%  { transform:translate(3.2%,0.6%) rotate(2.2deg); }
-        30%  { transform:translate(3.2%,0.6%) rotate(2.2deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        10%  { transform:translate(3.2%,2.4%) rotate(2.0deg); }
+        30%  { transform:translate(3.2%,2.4%) rotate(2.0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after{ clip-path:polygon(0 25%, 20% 31%, 40% 28%, 60% 34%, 80% 30%, 100% 36%, 100% 55%, 0 55%); transform-origin:50% 40%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-noise::after{ clip-path:polygon(0 18%, 33% 18%, 36% 36%, 0 36%); transform-origin:18% 27%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-cyber-shatter-c .95s linear 1; }
       @keyframes bm-cyber-shatter-c{
         0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        10%  { transform:translate(-2.6%,2.6%) rotate(-2.0deg); }
-        30%  { transform:translate(-2.6%,2.6%) rotate(-2.0deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        10%  { transform:translate(-2.8%,3.2%) rotate(-1.6deg); }
+        30%  { transform:translate(-2.8%,3.2%) rotate(-1.6deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::before{ clip-path:polygon(0 0, 33% 0, 36% 55%, 0 55%); transform-origin:18% 28%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::before{ clip-path:polygon(33% 18%, 66% 18%, 69% 36%, 36% 36%); transform-origin:50% 27%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-cyber-shatter-d .95s linear 1; }
       @keyframes bm-cyber-shatter-d{
         0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        10%  { transform:translate(-1.2%,-4.2%) rotate(-1.5deg); }
-        30%  { transform:translate(-1.2%,-4.2%) rotate(-1.5deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        10%  { transform:translate(0.4%,-4.0%) rotate(0.8deg); }
+        30%  { transform:translate(0.4%,-4.0%) rotate(0.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
-      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::after{ clip-path:polygon(64% 0, 100% 0, 100% 55%, 61% 55%); transform-origin:82% 28%; }
+      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-bottom::after{ clip-path:polygon(66% 18%, 100% 18%, 100% 36%, 69% 36%); transform-origin:82% 27%; }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::after{ animation:bm-cyber-shatter-e .95s linear 1; }
       @keyframes bm-cyber-shatter-e{
         0%   { transform:translate(0,0) rotate(0deg); animation-timing-function:cubic-bezier(.12,.9,.2,1); }
-        10%  { transform:translate(1.4%,4.0%) rotate(1.6deg); }
-        30%  { transform:translate(1.4%,4.0%) rotate(1.6deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        10%  { transform:translate(2.8%,3.0%) rotate(1.8deg); }
+        30%  { transform:translate(2.8%,3.0%) rotate(1.8deg); animation-timing-function:cubic-bezier(.4,0,.2,1); }
         55%  { transform:translate(0,0) rotate(0deg); }
         100% { transform:translate(0,0) rotate(0deg); }
       }
@@ -280,7 +277,7 @@ const material = {
         82%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
         100% { transform:translate(0,0) scale(1); }
       }
-      /* ── ② 台词逐字打字：底图台词位置留黑，白字独立层由 CSS steps(17) 逐格揭示 ──
+      /* ── ② 台词逐字打字：底图台词位置留黑，白字独立层由 17 段自定义关键帧逐格揭示（含标点停顿） ──
          静止时全显（与原稿 1:1）；悬停时重播一次「打出」，随后停留；编辑态屏蔽。 */
       .tw-card[data-paper="赛博英雄传"]::after{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:3;
