@@ -122,6 +122,9 @@ const material = {
         --tw-rule-rgb:102,102,102;              /* 分隔线 RGB 三元组，与 --ink-pale 同色 */
         --edge-distort:0;
         --noise:0;
+        /* 横幅便签文字区仅约 36.5% 高，初始字号收至 80%；两变量同比例缩放，A↑A↓ 按钮仍等比联动 */
+        --tw-type-fs:calc(var(--tw-card-fs) * var(--tw-text-zoom, 1) * .8);
+        --tw-fs-floor:calc(var(--tw-card-zoom, 1) * var(--tw-text-zoom, 1) * .8);
       }
       /* 齿边与噪点元素：不隐藏会带上主题默认装饰 */
       .tw-card[data-paper="赛博英雄传"] .tw-card-edge,
