@@ -177,8 +177,9 @@ const material = {
         -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
         -webkit-mask-position:center; mask-position:center;
         transform-origin:38.87% 6.57%; transform:translate(0,0) scale(1);
-        transition:background-color .4s ease;
-        will-change:transform,background-color;
+        filter:none;
+        transition:background-color .4s ease, filter .4s ease;
+        will-change:transform,background-color,filter;
       }
       .tw-card[data-paper="赛博英雄传"] .tw-card-edge-top::before{
         content:''; position:absolute; inset:0; pointer-events:none;
@@ -189,11 +190,12 @@ const material = {
       }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover)::before{
         background-color:#c62828;
+        filter:drop-shadow(0 0 2px rgba(198,40,40,.45));
         animation:bm-cyber-eye 3.4s linear infinite;
-        transition:background-color .32s ease .08s;
+        transition:background-color .32s ease .08s, filter .32s ease .08s;
       }
       .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::before{
-        animation:bm-cyber-eye 3.4s linear infinite;
+        animation:bm-cyber-glint 3.4s linear infinite;
       }
       @keyframes bm-cyber-eye{
         0%   { transform:translate(0,0) scale(1);              animation-timing-function:cubic-bezier(.22,.7,.3,1); }
@@ -201,6 +203,16 @@ const material = {
         26%  { transform:translate(-.3%,.05%) scale(.9);      animation-timing-function:cubic-bezier(.2,.8,.3,1); }
         46%  { transform:translate(.3%,-.05%) scale(1.05);    animation-timing-function:ease-in-out; }
         62%  { transform:translate(.2%,0) scale(.94);         animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+        82%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
+        100% { transform:translate(0,0) scale(1); }
+      }
+      /* 白高光相对瞳孔做 ~0.1% 反向微移，制造眼球表面反光视差 */
+      @keyframes bm-cyber-glint{
+        0%   { transform:translate(0,0) scale(1);              animation-timing-function:cubic-bezier(.22,.7,.3,1); }
+        14%  { transform:translate(-.2%,.03%) scale(1.06);    animation-timing-function:cubic-bezier(.4,0,.25,1); }
+        26%  { transform:translate(-.2%,.03%) scale(.9);      animation-timing-function:cubic-bezier(.2,.8,.3,1); }
+        46%  { transform:translate(.2%,-.03%) scale(1.05);    animation-timing-function:ease-in-out; }
+        62%  { transform:translate(.13%,0) scale(.94);        animation-timing-function:cubic-bezier(.2,.8,.3,1); }
         82%  { transform:translate(0,0) scale(1);             animation-timing-function:ease-in-out; }
         100% { transform:translate(0,0) scale(1); }
       }
@@ -216,9 +228,58 @@ const material = {
         animation:bm-cyber-type 3.4s linear 1;
       }
       @keyframes bm-cyber-type{
-        0%   { clip-path:inset(0 86% 0 0); animation-timing-function:steps(17,end); }
-        65%  { clip-path:inset(0 52.2% 0 0); }
-        100% { clip-path:inset(0 52.2% 0 0); }
+          0.0% { clip-path:inset(0 86.11% 0 0); animation-timing-function:step-end; }
+          3.5% { clip-path:inset(0 83.99% 0 0); animation-timing-function:step-end; }
+          7.0% { clip-path:inset(0 81.87% 0 0); animation-timing-function:step-end; }
+         10.5% { clip-path:inset(0 79.75% 0 0); animation-timing-function:step-end; }
+         14.0% { clip-path:inset(0 77.63% 0 0); animation-timing-function:step-end; }
+         17.5% { clip-path:inset(0 75.51% 0 0); animation-timing-function:step-end; }
+         26.3% { clip-path:inset(0 73.39% 0 0); animation-timing-function:step-end; }
+         29.8% { clip-path:inset(0 71.27% 0 0); animation-timing-function:step-end; }
+         33.3% { clip-path:inset(0 69.15% 0 0); animation-timing-function:step-end; }
+         36.8% { clip-path:inset(0 67.03% 0 0); animation-timing-function:step-end; }
+         40.3% { clip-path:inset(0 64.91% 0 0); animation-timing-function:step-end; }
+         43.8% { clip-path:inset(0 62.79% 0 0); animation-timing-function:step-end; }
+         47.3% { clip-path:inset(0 60.67% 0 0); animation-timing-function:step-end; }
+         50.8% { clip-path:inset(0 58.55% 0 0); animation-timing-function:step-end; }
+         54.3% { clip-path:inset(0 56.43% 0 0); animation-timing-function:step-end; }
+         57.8% { clip-path:inset(0 54.31% 0 0); animation-timing-function:step-end; }
+         61.3% { clip-path:inset(0 52.19% 0 0); animation-timing-function:step-end; }
+        65.0% { clip-path:inset(0 52.19% 0 0); }
+        100%  { clip-path:inset(0 52.19% 0 0); }
+      }
+      /* 打字光标：细白竖条随字尾逐格前移，打完后闪两下淡出 */
+      .tw-card[data-paper="赛博英雄传"] .tw-card-edge-top::after{
+        content:''; position:absolute; top:91.25%; left:11.77%; width:.26%; height:3.2%;
+        background:#ffffff; pointer-events:none; opacity:0;
+      }
+      .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{
+        animation:bm-cyber-cursor 3.4s linear 1;
+      }
+      @keyframes bm-cyber-cursor{
+          0.0% { left:11.77%; opacity:1; animation-timing-function:step-end; }
+          3.5% { left:13.89%; opacity:1; animation-timing-function:step-end; }
+          7.0% { left:16.01%; opacity:1; animation-timing-function:step-end; }
+         10.5% { left:18.13%; opacity:1; animation-timing-function:step-end; }
+         14.0% { left:20.25%; opacity:1; animation-timing-function:step-end; }
+         17.5% { left:22.37%; opacity:1; animation-timing-function:step-end; }
+         26.3% { left:24.49%; opacity:1; animation-timing-function:step-end; }
+         29.8% { left:26.61%; opacity:1; animation-timing-function:step-end; }
+         33.3% { left:28.73%; opacity:1; animation-timing-function:step-end; }
+         36.8% { left:30.85%; opacity:1; animation-timing-function:step-end; }
+         40.3% { left:32.97%; opacity:1; animation-timing-function:step-end; }
+         43.8% { left:35.09%; opacity:1; animation-timing-function:step-end; }
+         47.3% { left:37.21%; opacity:1; animation-timing-function:step-end; }
+         50.8% { left:39.33%; opacity:1; animation-timing-function:step-end; }
+         54.3% { left:41.45%; opacity:1; animation-timing-function:step-end; }
+         57.8% { left:43.57%; opacity:1; animation-timing-function:step-end; }
+         61.3% { left:45.69%; opacity:1; animation-timing-function:step-end; }
+        65.0% { left:47.81%; opacity:1; animation-timing-function:step-end; }
+        72.0% { opacity:0; animation-timing-function:step-end; }
+        79.0% { opacity:1; animation-timing-function:step-end; }
+        86.0% { opacity:0; animation-timing-function:step-end; }
+        93.0% { opacity:1; animation-timing-function:step-end; }
+        100%  { opacity:0; }
       }
       }`;
   },
