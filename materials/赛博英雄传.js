@@ -154,17 +154,6 @@ const material = {
         /* 不要写 text-align：全局 .tw-card-text 已设 justify（两端对齐），
            皮肤规则特异性更高，写死 left/center 会顶掉它 —— 生活渐变四款就是这样踩的。 */
       }
-      /* 演出期间隐藏用户正文，避开标题破碎/红眼/台词打字的叙事冲突；
-         故障收尾结束后显现。点进正文时 :focus-within 会即时解除动画恢复可见。 */
-      .tw-card[data-paper="赛博英雄传"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-text{
-        animation:bm-cyber-text-hide 3.8s linear 1;
-      }
-      @keyframes bm-cyber-text-hide{
-        0%   { opacity:0; animation-timing-function:step-end; }
-        94%  { opacity:0; animation-timing-function:step-end; }
-        96%  { opacity:1; }
-        100% { opacity:1; }
-      }
       /* ── 发丝级悬停滚动条 ──
          默认完全隐形（轨道与滑块皆透明），鼠标悬停卡片时才浮现 3px 淡墨滑块。
          既有「还有更多内容」的提示，又不破坏设计。勿改 scrollbar-width:none。 */
@@ -329,7 +318,7 @@ const material = {
         92.5% { opacity:1; transform:translate(0,0) scale(1); }
         100%  { opacity:1; transform:translate(0,0) scale(1); }
       }
-      /* ── ② 台词逐字打字：底图台词位置留黑，白字独立层由 17 段自定义关键帧逐格揭示（含标点停顿） ──
+      /* ── ② 台词逐字打字：底图台词位置留黑，白字独立层触发瞬间全隐藏，破碎/眼球走完后由 17 段关键帧逐格打出（含标点停顿） ──
          静止时全显（与原稿 1:1）；悬停时重播一次「打出」，随后停留；编辑态屏蔽。 */
       .tw-card[data-paper="赛博英雄传"]::after{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:3;
@@ -341,7 +330,7 @@ const material = {
         animation:bm-cyber-type 3.8s linear 1;
       }
       @keyframes bm-cyber-type{
-        0.0% { clip-path:inset(0 52.19% 0 0); animation-timing-function:step-end; }
+        0.0% { clip-path:inset(0 100% 0 0); animation-timing-function:step-end; }
          48.4% { clip-path:inset(0 86.11% 0 0); animation-timing-function:step-end; }
          50.4% { clip-path:inset(0 83.99% 0 0); animation-timing-function:step-end; }
          52.4% { clip-path:inset(0 81.87% 0 0); animation-timing-function:step-end; }
