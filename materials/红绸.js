@@ -43,8 +43,14 @@ const material = {
       .tw-card[data-paper="红绸"] .tw-card-text::-webkit-scrollbar-track{background:transparent;}
       .tw-card[data-paper="红绸"] .tw-card-text::-webkit-scrollbar-thumb{background:transparent;border-radius:2px;}
       .tw-card[data-paper="红绸"]:hover .tw-card-text::-webkit-scrollbar-thumb{background:rgba(35,24,21,0.12);}
-      /* ── 素绸逐缕染红：触发区仅左侧绸带；5 条斜横丝缕依次染浓（错相 0.55s、每缕染入 0.70s，约 2.9s 染满、驻留后快速依次褪回）── */
+      /* ── 素绸逐笔染红：触发区仅左侧绸带。绸带源图是 1 条复合 path，按子路径拆为 5 笔
+         （顶部卷云弧 s3 / 顶部心形 s2 / Z 形 s1 / 中心回纹 s0 / 底部大 S s4，小碎片并入所属笔画）。
+         相对 m 子路径已按完整路径上下文换算为绝对 M，单独成层不错位。
+         每笔独立浓红 SVG 层 + clip-path 沿笔势分步扫入，按笔画顺序依次染红；
+         每笔时长递减（4.6-delay）保证五笔 4.6s 同刻一起褪回。锚定卡片 600×300 坐标。 ── */
       .tw-card[data-paper="红绸"] .tw-card-head{ clip-path:inset(0 66.67% 0 0); }
+      .tw-card[data-paper="红绸"] .tw-card-edge,
+      .tw-card[data-paper="红绸"] .tw-card-noise{display:none;}
       .tw-card[data-paper="红绸"] .tw-card-edge-top,.tw-card[data-paper="红绸"] .tw-card-edge-bottom{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:visible; background:none; pointer-events:none; z-index:1;
@@ -55,8 +61,8 @@ const material = {
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik05NDIgNDI0YzEwNjIgMTIyLTg3NCAxMTM1LTY1IDgzNyA1MzAtMTk0LTcyIDM3OSAxOCAzNDEgMTQyLTYwIDI0OSA4IDE0NSAxNDMtOTMgMTIxLTE0NSAyMTUtMTA1IDI0NiAzNyAyOCA5NC0xOCAxNTctMTIxLTU5IDcyMi03MzcgNTQ5LTQ0NiAyMjEgMjgxLTMxOCAzMDQtNDI5IDE5Ny0zOTQtMTAzIDM4LTE3OC03NiAxMS0yNjcgOTEtOTAgNTktNzgtMTk1IDIwLTEwNCA0MC0xNTQgMzUtMTg4LTIwLTQ3LTc1IDI3LTIwOCAzMjEtNDg3IDE5My0xODMgMjE2LTM5MSAxNTAtNTE5Wm0yMjMgODIxYy03Ni04My00NS0yNTcgODYtMjg5LTQxIDc1LTEzIDkzIDQ4IDkzIDI2MSAxIDQ1NS0xOTcgNTQ2LTg0IDU3IDcwIDM2IDIwMy0yMzYgNDg4LTIxMiAyMjEtMjQzIDM5MSAxNzkgODkgMjM2LTE2OCA0MjAgMjA4IDEyMiAzNDggNTAtNjkgMzEtMTQ5LTQwLTE0NC0xNTQgMTMtMjk3IDEwOC01MjEgMjMxLTE1MiA4NS0yMjktNy0xODQtMTU1IDMyLTEwNCAxNzQtMjYyIDI4Ni00MTMgMTE1LTE1NyAxOTYtMzI4LTMwLTE5My02NyA0MC0xOTQgOTctMjU2IDI5Wm03MzAgNTcyYy0xNTcgMjEtNDExIDEwNC02NDYgMzE2LTIzNCAyMTMtMzIzIDI4Ny00MjEgMzIzLTIzNSA4NC01MDYtMzItMjgyLTM0OSAxODItMjU3IDI1OS00MzMgMTctNTEwLTE1NS00OS0zODMtMjg3LTU5LTUzMyAyOTgtMjI2IDM1Ni0zNjUgMzAzLTYyMy00MC0xOTMgMzQxLTIwMCA0OTUgMjAgMTUyIDIyMS03MiA1NjggMTUxIDQ2MSAyMjEtMTA1IDM1OS0xNjUgNDcyLTczIDE4NiAxNTMtODIgNDk0LTE3MCA1OTMtODcgOTggMTk5LTIzMCAzNjAgOTggMTMtNDcgMzgtMTcxIDUxLTI1NCA0My0yODUtMTktNDAyLTk1LTQ5MC0yNDAtMjc4LTY1OCAxMjQtNjIwIDYgMTQ5LTQ2Mi0zNDMtODI3LTYwOS03MTItMTAzIDQ1LTE1MCAxMjItMTY0IDIwNi0xNyA5NyAzNiAxNjUgMzYgMjc1IDAgMjI1LTI5OSA0NjgtNDgwIDYzMy0xNzYgMTYyLTE4NCAzOTktNTcgNDkzIDI3NCAyMDQgNTk3LTE0OSAxMzcgNTEwLTIzNyAzNDAgMTM1IDg5NCA3NzcgNDY4IDQ4Mi0zMjIgNzEzLTM4OSAxMDQ1LTM2NC0xODktNzUtNDA1LTIxOC0yNDEtNDk0Wk0xNTM4IDcxOGMyMjUtMTkxIDU3OC0xMDAgNjQ5IDE2NiA0Ni03MTMtODkzLTExMzQtMTQwOC0xMDIyQzU5Ny05OCAzOTUgOTIgNDc0IDMyNmMxNjEgNDc1LTk2IDMyOC00NyA2Mi01MSAxNjItMTk5IDE2NS0yNDggNjNDNyA3MDMgMTk2IDkzMiAzNzEgOTA0YzE3OC0yNyAyOTktMjQzIDIzMi01NTEtNjUtMzAwIDM0OS00NjEgNjM4LTI3MSAzNjYgMjQwIDMxNSA1MTggMjk3IDYzNlpNMTAyIDE2NTZjNDYgMTcwIDI3NCAxOTQgNDAxIDE3Ny0zNzUgMzQ3LTQyMiA3MTctMTc5IDk1MyAxMzIgMTI4IDMxMiAxNjUgNTI4IDgyIDQ5Ny0xOTIgOTY0LTY2MSAxMjU2LTQxOCAxMzUgMTEyIDk0IDQ1NiAyMCA1OTgtMTE5LTc2LTI0NS0xMjItNDUyIDAgMjcxLTM5MSA4Mi00NTQtNDk2LTM1LTIzNyAxNzItNDg1IDI3OS03NzIgMTg3LTIwNi02Ni0zNzQtMjU5LTM5OC03ODMtMjAtNDQxIDQzLTY2NCA5Mi03NjFaTTAgMzI0MnYtNTI3YzUyIDQxOSAyMzQgNDk3IDQxOSA1MjdIMFptMjAwNC0yMTdjLTI3NiAxMzEtNTEyIDEwOS0zMjItMjE1LTE1NSAxOTEtNTcwIDQwOS04NzggNDMxaDg5NGMxMzMtMjEgMjY2LTEzNSAzMDYtMjE2Wm0xOTUtMTUwMnMzIDEyMS02OSAxMTFjMiAxMzEtMjIgMjQzLTIxOCAzMzEgMCAxODAgMTI4IDI5MiAyODcgMjkzdi03MzVaTTc3IDcwM2MtMTAgMTIzIDczIDI3OCAyNjMgMjc4LTgxIDE3NC0zNDIgMjQ1LTM0MiA0OTNsMi02NzJjMC00MiAzMy04OSA3Ny05OVptMTM0My04NjFjMjA5IDQ5IDc1OSA0MzAgNzc5IDc5MlYtNmMtMTItNDMtMTE4LTE0Mi0yMDQtMTUyaC01NzVabS03MjUgMEM0ODAtNjQgMzI4IDE1MCAzNzEgNDUxIDMwMCAzNTEgMTAxIDMxMy0xIDUxMmMwLTM3OSA5NS01NzYgMjIwLTY3MGg0NzZabS01MzggMUM5OC0xMzItMyA0Mi0zIDE3NGw0LTMzMiAxNTYgMVptMjA0NSAzMDkzYy0zMCAxNDYtOTEgMTgyLTE3MCAxMDYgMCA3Ni0xMTIgMTkzLTIzNiAxOTlsNDA2IDF2LTMwNlptLTItNjU5Yy0xNiA1LTQ4IDQtNzUtNiAyMCAyNCA1NiA4Ni03MCA3OSA2OCAzNSAxMjMgMTI0IDE0NSAyMjB2LTI5M1ptLTk2LTI0MzVjNDAgMTggODEgNTMgOTYgODJ2LTgyaC05NloiIHN0eWxlPSJmaWxsOnJnYigyMjQsMTg2LDE3OSk7ZmlsbC1ydWxlOm5vbnplcm8iLz48L2c+PC9zdmc+");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
       }
-      /* 第 1、2 缕的宿主：真实 DOM 里没有嵌套 .tw-card，.tw-card::before/::after 不会匹配；
-         必须用 .tw-card-noise 作为层宿主（display:none 会连同伪元素一起消失，故重新启用并去掉噪点）。 */
+      /* 层宿主：真实 DOM 无嵌套 .tw-card，.tw-card::before/::after 永不匹配；
+         noise 已在上方 display:none，这里重新启用作宿主（同特异性靠声明顺序取胜）。 */
       .tw-card[data-paper="红绸"] .tw-card-noise{
         display:block; position:absolute; inset:0; width:auto; height:auto;
         overflow:visible; background:none; pointer-events:none; z-index:1;
@@ -68,26 +74,85 @@ const material = {
       .tw-card[data-paper="红绸"] .tw-card-edge-top::after,
       .tw-card[data-paper="红绸"] .tw-card-edge-bottom::before{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
-        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik05NDIgNDI0YzEwNjIgMTIyLTg3NCAxMTM1LTY1IDgzNyA1MzAtMTk0LTcyIDM3OSAxOCAzNDEgMTQyLTYwIDI0OSA4IDE0NSAxNDMtOTMgMTIxLTE0NSAyMTUtMTA1IDI0NiAzNyAyOCA5NC0xOCAxNTctMTIxLTU5IDcyMi03MzcgNTQ5LTQ0NiAyMjEgMjgxLTMxOCAzMDQtNDI5IDE5Ny0zOTQtMTAzIDM4LTE3OC03NiAxMS0yNjcgOTEtOTAgNTktNzgtMTk1IDIwLTEwNCA0MC0xNTQgMzUtMTg4LTIwLTQ3LTc1IDI3LTIwOCAzMjEtNDg3IDE5My0xODMgMjE2LTM5MSAxNTAtNTE5Wm0yMjMgODIxYy03Ni04My00NS0yNTcgODYtMjg5LTQxIDc1LTEzIDkzIDQ4IDkzIDI2MSAxIDQ1NS0xOTcgNTQ2LTg0IDU3IDcwIDM2IDIwMy0yMzYgNDg4LTIxMiAyMjEtMjQzIDM5MSAxNzkgODkgMjM2LTE2OCA0MjAgMjA4IDEyMiAzNDggNTAtNjkgMzEtMTQ5LTQwLTE0NC0xNTQgMTMtMjk3IDEwOC01MjEgMjMxLTE1MiA4NS0yMjktNy0xODQtMTU1IDMyLTEwNCAxNzQtMjYyIDI4Ni00MTMgMTE1LTE1NyAxOTYtMzI4LTMwLTE5My02NyA0MC0xOTQgOTctMjU2IDI5Wm03MzAgNTcyYy0xNTcgMjEtNDExIDEwNC02NDYgMzE2LTIzNCAyMTMtMzIzIDI4Ny00MjEgMzIzLTIzNSA4NC01MDYtMzItMjgyLTM0OSAxODItMjU3IDI1OS00MzMgMTctNTEwLTE1NS00OS0zODMtMjg3LTU5LTUzMyAyOTgtMjI2IDM1Ni0zNjUgMzAzLTYyMy00MC0xOTMgMzQxLTIwMCA0OTUgMjAgMTUyIDIyMS03MiA1NjggMTUxIDQ2MSAyMjEtMTA1IDM1OS0xNjUgNDcyLTczIDE4NiAxNTMtODIgNDk0LTE3MCA1OTMtODcgOTggMTk5LTIzMCAzNjAgOTggMTMtNDcgMzgtMTcxIDUxLTI1NCA0My0yODUtMTktNDAyLTk1LTQ5MC0yNDAtMjc4LTY1OCAxMjQtNjIwIDYgMTQ5LTQ2Mi0zNDMtODI3LTYwOS03MTItMTAzIDQ1LTE1MCAxMjItMTY0IDIwNi0xNyA5NyAzNiAxNjUgMzYgMjc1IDAgMjI1LTI5OSA0NjgtNDgwIDYzMy0xNzYgMTYyLTE4NCAzOTktNTcgNDkzIDI3NCAyMDQgNTk3LTE0OSAxMzcgNTEwLTIzNyAzNDAgMTM1IDg5NCA3NzcgNDY4IDQ4Mi0zMjIgNzEzLTM4OSAxMDQ1LTM2NC0xODktNzUtNDA1LTIxOC0yNDEtNDk0Wk0xNTM4IDcxOGMyMjUtMTkxIDU3OC0xMDAgNjQ5IDE2NiA0Ni03MTMtODkzLTExMzQtMTQwOC0xMDIyQzU5Ny05OCAzOTUgOTIgNDc0IDMyNmMxNjEgNDc1LTk2IDMyOC00NyA2Mi01MSAxNjItMTk5IDE2NS0yNDggNjNDNyA3MDMgMTk2IDkzMiAzNzEgOTA0YzE3OC0yNyAyOTktMjQzIDIzMi01NTEtNjUtMzAwIDM0OS00NjEgNjM4LTI3MSAzNjYgMjQwIDMxNSA1MTggMjk3IDYzNlpNMTAyIDE2NTZjNDYgMTcwIDI3NCAxOTQgNDAxIDE3Ny0zNzUgMzQ3LTQyMiA3MTctMTc5IDk1MyAxMzIgMTI4IDMxMiAxNjUgNTI4IDgyIDQ5Ny0xOTIgOTY0LTY2MSAxMjU2LTQxOCAxMzUgMTEyIDk0IDQ1NiAyMCA1OTgtMTE5LTc2LTI0NS0xMjItNDUyIDAgMjcxLTM5MSA4Mi00NTQtNDk2LTM1LTIzNyAxNzItNDg1IDI3OS03NzIgMTg3LTIwNi02Ni0zNzQtMjU5LTM5OC03ODMtMjAtNDQxIDQzLTY2NCA5Mi03NjFaTTAgMzI0MnYtNTI3YzUyIDQxOSAyMzQgNDk3IDQxOSA1MjdIMFptMjAwNC0yMTdjLTI3NiAxMzEtNTEyIDEwOS0zMjItMjE1LTE1NSAxOTEtNTcwIDQwOS04NzggNDMxaDg5NGMxMzMtMjEgMjY2LTEzNSAzMDYtMjE2Wm0xOTUtMTUwMnMzIDEyMS02OSAxMTFjMiAxMzEtMjIgMjQzLTIxOCAzMzEgMCAxODAgMTI4IDI5MiAyODcgMjkzdi03MzVaTTc3IDcwM2MtMTAgMTIzIDczIDI3OCAyNjMgMjc4LTgxIDE3NC0zNDIgMjQ1LTM0MiA0OTNsMi02NzJjMC00MiAzMy04OSA3Ny05OVptMTM0My04NjFjMjA5IDQ5IDc1OSA0MzAgNzc5IDc5MlYtNmMtMTItNDMtMTE4LTE0Mi0yMDQtMTUyaC01NzVabS03MjUgMEM0ODAtNjQgMzI4IDE1MCAzNzEgNDUxIDMwMCAzNTEgMTAxIDMxMy0xIDUxMmMwLTM3OSA5NS01NzYgMjIwLTY3MGg0NzZabS01MzggMUM5OC0xMzItMyA0Mi0zIDE3NGw0LTMzMiAxNTYgMVptMjA0NSAzMDkzYy0zMCAxNDYtOTEgMTgyLTE3MCAxMDYgMCA3Ni0xMTIgMTkzLTIzNiAxOTlsNDA2IDF2LTMwNlptLTItNjU5Yy0xNiA1LTQ4IDQtNzUtNiAyMCAyNCA1NiA4Ni03MCA3OSA2OCAzNSAxMjMgMTI0IDE0NSAyMjB2LTI5M1ptLTk2LTI0MzVjNDAgMTggODEgNTMgOTYgODJ2LTgyaC05NloiIHN0eWxlPSJmaWxsOiNiNTM1MmI7ZmlsbC1ydWxlOm5vbnplcm8iLz48L2c+PC9zdmc+");
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
+        clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%);
         opacity:0;
       }
-
-      .tw-card[data-paper="红绸"] .tw-card-noise::before{ clip-path:polygon(0 4%, 100% -2%, 100% 16%, 0 22%); }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-hong-strand 3.2s ease-in-out 1 0.00s; }
-      .tw-card[data-paper="红绸"] .tw-card-noise::after{ clip-path:polygon(0 21%, 100% 15%, 100% 33%, 0 39%); }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-hong-strand 3.2s ease-in-out 1 0.55s; }
-      .tw-card[data-paper="红绸"] .tw-card-main::before{ clip-path:polygon(0 38%, 100% 32%, 100% 50%, 0 56%); }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-hong-strand 3.2s ease-in-out 1 1.10s; }
-      .tw-card[data-paper="红绸"] .tw-card-edge-top::after{ clip-path:polygon(0 55%, 100% 49%, 100% 67%, 0 73%); }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{ animation:bm-hong-strand 3.2s ease-in-out 1 1.65s; }
-      .tw-card[data-paper="红绸"] .tw-card-edge-bottom::before{ clip-path:polygon(0 72%, 100% 66%, 100% 88%, 0 94%); }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-hong-strand 3.2s ease-in-out 1 2.20s; }
-      @keyframes bm-hong-strand{
-        0%   { opacity:0; }
-        22%  { opacity:1; }
-        88%  { opacity:1; }
-        100% { opacity:0; }
+      /* s3 */
+      .tw-card[data-paper="红绸"] .tw-card-noise::before{
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0xNTM4IDcxOGMyMjUtMTkxIDU3OC0xMDAgNjQ5IDE2NiA0Ni03MTMtODkzLTExMzQtMTQwOC0xMDIyQzU5Ny05OCAzOTUgOTIgNDc0IDMyNmMxNjEgNDc1LTk2IDMyOC00NyA2Mi01MSAxNjItMTk5IDE2NS0yNDggNjNDNyA3MDMgMTk2IDkzMiAzNzEgOTA0YzE3OC0yNyAyOTktMjQzIDIzMi01NTEtNjUtMzAwIDM0OS00NjEgNjM4LTI3MSAzNjYgMjQwIDMxNSA1MTggMjk3IDYzNlpNIDE0MjAgLTE1OGMyMDkgNDkgNzU5IDQzMCA3NzkgNzkyVi02Yy0xMi00My0xMTgtMTQyLTIwNC0xNTJoLTU3NVpNIDY5NSAtMTU4QzQ4MC02NCAzMjggMTUwIDM3MSA0NTEgMzAwIDM1MSAxMDEgMzEzLTEgNTEyYzAtMzc5IDk1LTU3NiAyMjAtNjcwaDQ3NlpNIDE1NyAtMTU3Qzk4LTEzMi0zIDQyLTMgMTc0bDQtMzMyIDE1NiAxWk0gMjEwNCAtMTU4YzQwIDE4IDgxIDUzIDk2IDgydi04MmgtOTZaIiBzdHlsZT0iZmlsbDojYjUzNTJiO2ZpbGwtcnVsZTpub256ZXJvIi8+PC9nPjwvc3ZnPg==");
+      }
+      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-hong-s3 4.60s ease-in-out 1 0.00s; }
+      /* s2 */
+      .tw-card[data-paper="红绸"] .tw-card-noise::after{
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0gMTg5NSAxODE3Yy0xNTcgMjEtNDExIDEwNC02NDYgMzE2LTIzNCAyMTMtMzIzIDI4Ny00MjEgMzIzLTIzNSA4NC01MDYtMzItMjgyLTM0OSAxODItMjU3IDI1OS00MzMgMTctNTEwLTE1NS00OS0zODMtMjg3LTU5LTUzMyAyOTgtMjI2IDM1Ni0zNjUgMzAzLTYyMy00MC0xOTMgMzQxLTIwMCA0OTUgMjAgMTUyIDIyMS03MiA1NjggMTUxIDQ2MSAyMjEtMTA1IDM1OS0xNjUgNDcyLTczIDE4NiAxNTMtODIgNDk0LTE3MCA1OTMtODcgOTggMTk5LTIzMCAzNjAgOTggMTMtNDcgMzgtMTcxIDUxLTI1NCA0My0yODUtMTktNDAyLTk1LTQ5MC0yNDAtMjc4LTY1OCAxMjQtNjIwIDYgMTQ5LTQ2Mi0zNDMtODI3LTYwOS03MTItMTAzIDQ1LTE1MCAxMjItMTY0IDIwNi0xNyA5NyAzNiAxNjUgMzYgMjc1IDAgMjI1LTI5OSA0NjgtNDgwIDYzMy0xNzYgMTYyLTE4NCAzOTktNTcgNDkzIDI3NCAyMDQgNTk3LTE0OSAxMzcgNTEwLTIzNyAzNDAgMTM1IDg5NCA3NzcgNDY4IDQ4Mi0zMjIgNzEzLTM4OSAxMDQ1LTM2NC0xODktNzUtNDA1LTIxOC0yNDEtNDk0Wk0gMjE5OSAxNTIzczMgMTIxLTY5IDExMWMyIDEzMS0yMiAyNDMtMjE4IDMzMSAwIDE4MCAxMjggMjkyIDI4NyAyOTN2LTczNVpNNzcgNzAzYy0xMCAxMjMgNzMgMjc4IDI2MyAyNzgtODEgMTc0LTM0MiAyNDUtMzQyIDQ5M2wyLTY3MmMwLTQyIDMzLTg5IDc3LTk5Wk0gMjIwMCAyMjc3Yy0xNiA1LTQ4IDQtNzUtNiAyMCAyNCA1NiA4Ni03MCA3OSA2OCAzNSAxMjMgMTI0IDE0NSAyMjB2LTI5M1oiIHN0eWxlPSJmaWxsOiNiNTM1MmI7ZmlsbC1ydWxlOm5vbnplcm8iLz48L2c+PC9zdmc+");
+      }
+      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-hong-s2 4.05s ease-in-out 1 0.55s; }
+      /* s0 */
+      .tw-card[data-paper="红绸"] .tw-card-main::before{
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik05NDIgNDI0YzEwNjIgMTIyLTg3NCAxMTM1LTY1IDgzNyA1MzAtMTk0LTcyIDM3OSAxOCAzNDEgMTQyLTYwIDI0OSA4IDE0NSAxNDMtOTMgMTIxLTE0NSAyMTUtMTA1IDI0NiAzNyAyOCA5NC0xOCAxNTctMTIxLTU5IDcyMi03MzcgNTQ5LTQ0NiAyMjEgMjgxLTMxOCAzMDQtNDI5IDE5Ny0zOTQtMTAzIDM4LTE3OC03NiAxMS0yNjcgOTEtOTAgNTktNzgtMTk1IDIwLTEwNCA0MC0xNTQgMzUtMTg4LTIwLTQ3LTc1IDI3LTIwOCAzMjEtNDg3IDE5My0xODMgMjE2LTM5MSAxNTAtNTE5WiIgc3R5bGU9ImZpbGw6I2I1MzUyYjtmaWxsLXJ1bGU6bm9uemVybyIvPjwvZz48L3N2Zz4=");
+      }
+      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-hong-s0 3.50s ease-in-out 1 1.10s; }
+      /* s1 */
+      .tw-card[data-paper="红绸"] .tw-card-edge-top::after{
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0gMTE2NSAxMjQ1Yy03Ni04My00NS0yNTcgODYtMjg5LTQxIDc1LTEzIDkzIDQ4IDkzIDI2MSAxIDQ1NS0xOTcgNTQ2LTg0IDU3IDcwIDM2IDIwMy0yMzYgNDg4LTIxMiAyMjEtMjQzIDM5MSAxNzkgODkgMjM2LTE2OCA0MjAgMjA4IDEyMiAzNDggNTAtNjkgMzEtMTQ5LTQwLTE0NC0xNTQgMTMtMjk3IDEwOC01MjEgMjMxLTE1MiA4NS0yMjktNy0xODQtMTU1IDMyLTEwNCAxNzQtMjYyIDI4Ni00MTMgMTE1LTE1NyAxOTYtMzI4LTMwLTE5My02NyA0MC0xOTQgOTctMjU2IDI5WiIgc3R5bGU9ImZpbGw6I2I1MzUyYjtmaWxsLXJ1bGU6bm9uemVybyIvPjwvZz48L3N2Zz4=");
+      }
+      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{ animation:bm-hong-s1 2.95s ease-in-out 1 1.65s; }
+      /* s4 */
+      .tw-card[data-paper="红绸"] .tw-card-edge-bottom::before{
+        background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0xMDIgMTY1NmM0NiAxNzAgMjc0IDE5NCA0MDEgMTc3LTM3NSAzNDctNDIyIDcxNy0xNzkgOTUzIDEzMiAxMjggMzEyIDE2NSA1MjggODIgNDk3LTE5MiA5NjQtNjYxIDEyNTYtNDE4IDEzNSAxMTIgOTQgNDU2IDIwIDU5OC0xMTktNzYtMjQ1LTEyMi00NTIgMCAyNzEtMzkxIDgyLTQ1NC00OTYtMzUtMjM3IDE3Mi00ODUgMjc5LTc3MiAxODctMjA2LTY2LTM3NC0yNTktMzk4LTc4My0yMC00NDEgNDMtNjY0IDkyLTc2MVpNMCAzMjQydi01MjdjNTIgNDE5IDIzNCA0OTcgNDE5IDUyN0gwWk0gMjAwNCAzMDI1Yy0yNzYgMTMxLTUxMiAxMDktMzIyLTIxNS0xNTUgMTkxLTU3MCA0MDktODc4IDQzMWg4OTRjMTMzLTIxIDI2Ni0xMzUgMzA2LTIxNlpNIDIyMDIgMjkzNmMtMzAgMTQ2LTkxIDE4Mi0xNzAgMTA2IDAgNzYtMTEyIDE5My0yMzYgMTk5bDQwNiAxdi0zMDZaIiBzdHlsZT0iZmlsbDojYjUzNTJiO2ZpbGwtcnVsZTpub256ZXJvIi8+PC9nPjwvc3ZnPg==");
+      }
+      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-hong-s4 2.40s ease-in-out 1 2.20s; }
+      @keyframes bm-hong-s3{
+        0.0% { opacity:0; clip-path:polygon(0 -2%, 8% -2%, 6% 36%, 0 36%); }
+        4.3% { opacity:1; clip-path:polygon(0 -2%, 14% -2%, 12% 36%, 0 36%); }
+        8.7% { opacity:1; clip-path:polygon(0 -2%, 20% -2%, 18% 36%, 0 36%); }
+        13.0% { opacity:1; clip-path:polygon(0 -2%, 26% -2%, 24% 36%, 0 36%); }
+        17.4% { opacity:1; clip-path:polygon(0 -2%, 32% -2%, 30% 36%, 0 36%); }
+        21.7% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        87.0% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        100% { opacity:0; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+      }
+      @keyframes bm-hong-s2{
+        0.0% { opacity:0; clip-path:polygon(-2% 8%, 34% 8%, 32% 20%, -2% 20%); }
+        4.1% { opacity:1; clip-path:polygon(-2% 8%, 34% 8%, 32% 32%, -2% 32%); }
+        8.2% { opacity:1; clip-path:polygon(-2% 8%, 34% 8%, 32% 44%, -2% 44%); }
+        12.3% { opacity:1; clip-path:polygon(-2% 8%, 34% 8%, 32% 56%, -2% 56%); }
+        16.5% { opacity:1; clip-path:polygon(-2% 8%, 34% 8%, 32% 68%, -2% 68%); }
+        20.6% { opacity:1; clip-path:polygon(-2% 8%, 34% 8%, 32% 80%, -2% 80%); }
+        24.7% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        85.2% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        100% { opacity:0; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+      }
+      @keyframes bm-hong-s0{
+        0.0% { opacity:0; clip-path:polygon(6% 18%, 26% 18%, 24% 30%, 8% 30%); }
+        5.7% { opacity:1; clip-path:polygon(6% 18%, 26% 18%, 24% 42%, 8% 42%); }
+        11.4% { opacity:1; clip-path:polygon(6% 18%, 26% 18%, 24% 54%, 8% 54%); }
+        17.1% { opacity:1; clip-path:polygon(6% 18%, 26% 18%, 24% 64%, 8% 64%); }
+        22.9% { opacity:1; clip-path:polygon(6% 18%, 26% 18%, 24% 72%, 8% 72%); }
+        28.6% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        82.9% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        100% { opacity:0; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+      }
+      @keyframes bm-hong-s1{
+        0.0% { opacity:0; clip-path:polygon(16% 32%, 34% 32%, 34% 42%, 16% 42%); }
+        8.5% { opacity:1; clip-path:polygon(16% 32%, 34% 32%, 34% 50%, 16% 50%); }
+        16.9% { opacity:1; clip-path:polygon(16% 32%, 34% 32%, 34% 56%, 16% 56%); }
+        25.4% { opacity:1; clip-path:polygon(16% 32%, 34% 32%, 34% 62%, 16% 62%); }
+        33.9% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        79.7% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        100% { opacity:0; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+      }
+      @keyframes bm-hong-s4{
+        0.0% { opacity:0; clip-path:polygon(0 51%, 24% 51%, 24% 60%, 0 60%); }
+        6.9% { opacity:1; clip-path:polygon(0 51%, 24% 51%, 24% 68%, 0 68%); }
+        13.9% { opacity:1; clip-path:polygon(0 51%, 24% 51%, 24% 76%, 0 76%); }
+        20.8% { opacity:1; clip-path:polygon(0 51%, 24% 51%, 24% 82%, 0 82%); }
+        27.8% { opacity:1; clip-path:polygon(0 51%, 26% 51%, 26% 102%, 0 102%); }
+        34.7% { opacity:1; clip-path:polygon(0 51%, 30% 51%, 30% 102%, 0 102%); }
+        41.7% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        75.0% { opacity:1; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
+        100% { opacity:0; clip-path:polygon(-2% -2%, 102% -2%, 102% 102%, -2% 102%); }
       }
 
       .tw-card[data-paper="红绸"] .tw-card-main::after{
