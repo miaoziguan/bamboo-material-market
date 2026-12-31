@@ -1,3 +1,12 @@
 .DS_Store
 *.log
 node_modules/
+
+# 禁区：密钥 / 令牌 / 用户 vault 内容，绝不入仓
+*.token
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+obsidian-vault/
