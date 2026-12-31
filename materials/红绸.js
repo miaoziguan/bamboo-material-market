@@ -45,7 +45,7 @@ const material = {
       .tw-card[data-paper="红绸"]:hover .tw-card-text::-webkit-scrollbar-thumb{background:rgba(35,24,21,0.12);}
       /* ── 素绸染红：只认左侧绸带区触发，右侧书写区悬停不触发 ── */
       .tw-card[data-paper="红绸"] .tw-card-head{ clip-path:inset(0 66.67% 0 0); }
-      /* 静态裁切层：右缘平口钉在 x=200，子层只做 skewY/translateY（不改变 x 坐标），杜绝断裂面 */
+      /* 静态裁切层：绸带几何完全静止、左右边界钉死，只做染红与光泽，杜绝断裂面 */
       .tw-card[data-paper="红绸"] .tw-card-edge-top,
       .tw-card[data-paper="红绸"] .tw-card-edge-bottom{
         display:block; position:absolute; inset:0; width:auto; height:auto;
@@ -72,21 +72,11 @@ const material = {
         background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.55) 48%,transparent 60%);
         opacity:0;
       }
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::before{
-        animation:bm-hong-sway 2.8s ease-in-out 1;
-      }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{
-        animation:bm-hong-dye 2.8s linear 1, bm-hong-sway 2.8s ease-in-out 1;
+        animation:bm-hong-dye 2.8s linear 1;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::after{
         animation:bm-hong-sheen 2.8s linear 1;
-      }
-      @keyframes bm-hong-sway{
-        0%   { transform:skewY(0deg) translateY(0); }
-        22%  { transform:skewY(1.1deg) translateY(-1.4%); }
-        48%  { transform:skewY(-.9deg) translateY(1.1%); }
-        72%  { transform:skewY(.6deg) translateY(-.6%); }
-        100% { transform:skewY(0deg) translateY(0); }
       }
       @keyframes bm-hong-dye{
         0%   { opacity:0; -webkit-mask-position:100% 0; mask-position:100% 0; animation-timing-function:cubic-bezier(.22,.7,.3,1); }
