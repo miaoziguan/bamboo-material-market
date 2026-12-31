@@ -65,12 +65,6 @@ const material = {
         background-size:100% 100%; background-repeat:no-repeat; background-position:center;
         opacity:0;
       }
-      /* 真丝光泽：斜向柔光只掠过左侧绸带 */
-      .tw-card[data-paper="红绸"] .tw-card-edge-bottom::after{
-        content:''; position:absolute; inset:0 66.67% 0 0; pointer-events:none; z-index:2;
-        background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.55) 48%,transparent 60%);
-        opacity:0;
-      }
 
       .tw-card[data-paper="红绸"] .tw-card::before{ clip-path:polygon(0 4%, 100% -2%, 100% 16%, 0 22%); }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card::before{ animation:bm-hong-strand 2.2s ease-in-out 1 0.00s; }
@@ -88,16 +82,7 @@ const material = {
         76%  { opacity:1; }
         100% { opacity:0; }
       }
-      @keyframes bm-hong-sheen{
-        0%   { opacity:0; transform:translateX(-30%); }
-        12%  { opacity:0; transform:translateX(-30%); }
-        28%  { opacity:1; transform:translateX(0%); }
-        70%  { opacity:1; transform:translateX(45%); }
-        86%  { opacity:0; transform:translateX(60%); }
-        100% { opacity:0; transform:translateX(60%); }
-      }
 
-      .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::after{ animation:bm-hong-sheen 3.08s linear 1; }
       .tw-card[data-paper="红绸"] .tw-card-main::after{
         content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
         background-image:url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjAwIDMwMCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MS41Ij48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjQ0NTc4MywwLDAsMC45NzcxOTksMjEuNjg2NzQ3LDQuODg1OTkzKSI+PHJlY3QgeD0iLTE1IiB5PSItNSIgd2lkdGg9IjQxNSIgaGVpZ2h0PSIzMDciIHN0eWxlPSJmaWxsOndoaXRlIi8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDEuMzI4NTI2LDAsMCwxLjEwNjM0MiwxODMuMzI2MzEzLC0xMy43Mzg2NTEpIj48cmVjdCB4PSIyMS41ODMiIHk9IjI3LjA1MSIgd2lkdGg9IjI3NS40MTciIGhlaWdodD0iMjQxLjg5OCIgc3R5bGU9ImZpbGw6bm9uZTtzdHJva2U6cmdiKDIyNCwxODYsMTc5KTtzdHJva2Utd2lkdGg6MC44MnB4Ii8+PC9nPjxnIHRyYW5zZm9ybT0ibWF0cml4KDAuMjUxMjU2LDAsMCwwLjI1MTI1NiwyODUuMzc3MDIzLC0xMi45NTY0MTEpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCg1MCwwLDAsNTAsNzA4LjM0NzkzOCwyMzMuNjQ5NzE1KSIvPjx0ZXh0IHg9IjE1Ni40NDhweCIgeT0iMjMzLjY1cHgiIHN0eWxlPSInU291cmNlIEhhbiBTZXJpZiBDTicsIHNlcmlmO2ZvbnQtc2l6ZTo1MHB4O2ZpbGw6cmdiKDIyNCwxODYsMTc5KSI+Qjx0c3BhbiB4PSIxODguNTk4cHggMjI0LjE5OHB4IDI3My4xNDhweCAzMDYuNTQ4cHggMzQ1LjQ5OHB4ICIgeT0iMjMzLjY1cHggMjMzLjY1cHggMjMzLjY1cHggMjMzLjY1cHggMjMzLjY1cHggIj5BTUJPTzwvdHNwYW4+IElNTTx0c3BhbiB4PSI1MTMuNjQ4cHggNTUwLjk0OHB4IDU4NC42OThweCA2MTMuODQ4cHggNjQ5LjI5OHB4IDY4MC40OThweCAiIHk9IjIzMy42NXB4IDIzMy42NXB4IDIzMy42NXB4IDIzMy42NXB4IDIzMy42NXB4IDIzMy42NXB4ICI+T1JUQUxTPC90c3Bhbj48L3RleHQ+PC9nPjwvc3ZnPg==");
