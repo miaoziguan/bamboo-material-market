@@ -930,8 +930,8 @@
       "name": "红绸",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.2.0",
-      "description": "经典红绸便签：悬停左侧绸带，五笔按笔画走势依次扫染成胭脂红（顶部弧→中央卷→回纹→Z 形→底部大 S），驻留后同刻褪回，绸带几何不动，编辑态自动屏蔽。",
+      "version": "1.3.0",
+      "description": "经典红绸便签：悬停左侧绸带，五笔沿走势以软边墨点依次洇染成胭脂红（@property 半径+多点并集遮罩），起笔顿、行笔润、收笔洇，驻留后逆序收墨回素；绸带几何不动，编辑态自动屏蔽。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/红绸.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/红绸.svg",
       "series": "字造"
