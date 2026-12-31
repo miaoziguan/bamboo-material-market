@@ -930,8 +930,8 @@
       "name": "红绸",
       "type": "paper",
       "author": "羽鳞君",
-      "version": "1.1.1",
-      "description": "经典红绸便签：悬停左侧绸带触发素绸染红（胭脂红渐次洇开）与真丝光泽掠过，绸带几何不动，编辑态自动屏蔽。",
+      "version": "1.1.2",
+      "description": "经典红绸便签：悬停左侧绸带触发 5 条丝缕错相依次染成胭脂红并带真丝光泽掠过，绸带几何不动，编辑态自动屏蔽。",
       "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/红绸.js",
       "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/红绸.svg",
       "series": "字造"
