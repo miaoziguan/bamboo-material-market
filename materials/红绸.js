@@ -43,23 +43,13 @@ const material = {
       .tw-card[data-paper="红绸"] .tw-card-text::-webkit-scrollbar-track{background:transparent;}
       .tw-card[data-paper="红绸"] .tw-card-text::-webkit-scrollbar-thumb{background:transparent;border-radius:2px;}
       .tw-card[data-paper="红绸"]:hover .tw-card-text::-webkit-scrollbar-thumb{background:rgba(35,24,21,0.12);}
-      /* ── 素绸逐笔墨洇：触发区仅左侧绸带。5 笔浓红 SVG 各自独立成层，
-         每笔沿笔画走势布置 6–11 个软边径向渐变墨点（@property 半径变量 --hm-r0..11 驱动），
-         多取并集（mask-composite:add），按笔势先后依次洇开——前沿是羽毛状曲线墨锋，
-         而非直线裁切；起笔小、行笔饱满、收笔洇开，全红驻留后按逆笔顺序逐点收墨褪回。
-         时长 4.55s；真实 DOM 无嵌套 .tw-card，层宿主限定 main/noise/edge-*。 ── */
-@property --hm-r0{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r1{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r2{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r3{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r4{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r5{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r6{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r7{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r8{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r9{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r10{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
-@property --hm-r11{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+      /* ── 素绸逐笔墨洇：触发区仅左侧绸带。5 笔浓红 SVG 各自独立一层，
+         每笔沿笔画走势布置 7–11 个软边径向渐变墨点（mask-image 并集，mask-composite:add），
+         以标准 mask-size 关键帧沿笔势依次绽开——前沿是羽毛状曲线墨锋，而非直线裁切；
+         起笔小、行笔饱满、收笔洇开，全红驻留后逆序逐点收墨回素。
+         【不用 @property】Obsidian Chromium/Shadow DOM 中 @property 可能不注册，
+         会使 var() 无效致整条 mask-image 失效，故仅用基础可动画属性 mask-size。
+         总时长 4.55s；真实 DOM 无嵌套 .tw-card，层宿主限定 main/noise/edge-*。 ── */
       .tw-card[data-paper="红绸"] .tw-card-head{ clip-path:inset(0 66.67% 0 0); }
       .tw-card[data-paper="红绸"] .tw-card-edge,
       .tw-card[data-paper="红绸"] .tw-card-noise{display:none;}
@@ -90,299 +80,319 @@ const material = {
       }
       .tw-card[data-paper="红绸"] .tw-card-noise::before{
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0xNTM4IDcxOGMyMjUtMTkxIDU3OC0xMDAgNjQ5IDE2NiA0Ni03MTMtODkzLTExMzQtMTQwOC0xMDIyQzU5Ny05OCAzOTUgOTIgNDc0IDMyNmMxNjEgNDc1LTk2IDMyOC00NyA2Mi01MSAxNjItMTk5IDE2NS0yNDggNjNDNyA3MDMgMTk2IDkzMiAzNzEgOTA0YzE3OC0yNyAyOTktMjQzIDIzMi01NTEtNjUtMzAwIDM0OS00NjEgNjM4LTI3MSAzNjYgMjQwIDMxNSA1MTggMjk3IDYzNlpNIDE0MjAgLTE1OGMyMDkgNDkgNzU5IDQzMCA3NzkgNzkyVi02Yy0xMi00My0xMTgtMTQyLTIwNC0xNTJoLTU3NVpNIDY5NSAtMTU4QzQ4MC02NCAzMjggMTUwIDM3MSA0NTEgMzAwIDM1MSAxMDEgMzEzLTEgNTEyYzAtMzc5IDk1LTU3NiAyMjAtNjcwaDQ3NlpNIDE1NyAtMTU3Qzk4LTEzMi0zIDQyLTMgMTc0bDQtMzMyIDE1NiAxWk0gMjEwNCAtMTU4YzQwIDE4IDgxIDUzIDk2IDgydi04MmgtOTZaIiBzdHlsZT0iZmlsbDojYjUzNTJiO2ZpbGwtcnVsZTpub256ZXJvIi8+PC9nPjwvc3ZnPg==");
-        -webkit-mask-image:radial-gradient(circle at 5% 7%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 11% 6%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 17% 8%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 23% 11%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 28% 16%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 31% 22%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 30% 28%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 26% 30%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7));
-        mask-image:radial-gradient(circle at 5% 7%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 11% 6%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 17% 8%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 23% 11%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 28% 16%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 31% 22%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 30% 28%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 26% 30%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7));
+        -webkit-mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask-position:-16.18% -69.44%, -7.35% -72.22%, 1.47% -66.67%, 10.29% -58.33%, 17.65% -44.44%, 22.06% -27.78%, 20.59% -11.11%, 14.71% -5.56%;
+        mask-position:-16.18% -69.44%, -7.35% -72.22%, 1.47% -66.67%, 10.29% -58.33%, 17.65% -44.44%, 22.06% -27.78%, 20.59% -11.11%, 14.71% -5.56%;
+        -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+        mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::before{ animation:bm-hong-ms3 4.55s linear 1 0s; }
       .tw-card[data-paper="红绸"] .tw-card-noise::after{
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0gMTg5NSAxODE3Yy0xNTcgMjEtNDExIDEwNC02NDYgMzE2LTIzNCAyMTMtMzIzIDI4Ny00MjEgMzIzLTIzNSA4NC01MDYtMzItMjgyLTM0OSAxODItMjU3IDI1OS00MzMgMTctNTEwLTE1NS00OS0zODMtMjg3LTU5LTUzMyAyOTgtMjI2IDM1Ni0zNjUgMzAzLTYyMy00MC0xOTMgMzQxLTIwMCA0OTUgMjAgMTUyIDIyMS03MiA1NjggMTUxIDQ2MSAyMjEtMTA1IDM1OS0xNjUgNDcyLTczIDE4NiAxNTMtODIgNDk0LTE3MCA1OTMtODcgOTggMTk5LTIzMCAzNjAgOTggMTMtNDcgMzgtMTcxIDUxLTI1NCA0My0yODUtMTktNDAyLTk1LTQ5MC0yNDAtMjc4LTY1OCAxMjQtNjIwIDYgMTQ5LTQ2Mi0zNDMtODI3LTYwOS03MTItMTAzIDQ1LTE1MCAxMjItMTY0IDIwNi0xNyA5NyAzNiAxNjUgMzYgMjc1IDAgMjI1LTI5OSA0NjgtNDgwIDYzMy0xNzYgMTYyLTE4NCAzOTktNTcgNDkzIDI3NCAyMDQgNTk3LTE0OSAxMzcgNTEwLTIzNyAzNDAgMTM1IDg5NCA3NzcgNDY4IDQ4Mi0zMjIgNzEzLTM4OSAxMDQ1LTM2NC0xODktNzUtNDA1LTIxOC0yNDEtNDk0Wk0gMjE5OSAxNTIzczMgMTIxLTY5IDExMWMyIDEzMS0yMiAyNDMtMjE4IDMzMSAwIDE4MCAxMjggMjkyIDI4NyAyOTN2LTczNVpNNzcgNzAzYy0xMCAxMjMgNzMgMjc4IDI2MyAyNzgtODEgMTc0LTM0MiAyNDUtMzQyIDQ5M2wyLTY3MmMwLTQyIDMzLTg5IDc3LTk5Wk0gMjIwMCAyMjc3Yy0xNiA1LTQ4IDQtNzUtNiAyMCAyNCA1NiA4Ni03MCA3OSA2OCAzNSAxMjMgMTI0IDE0NSAyMjB2LTI5M1oiIHN0eWxlPSJmaWxsOiNiNTM1MmI7ZmlsbC1ydWxlOm5vbnplcm8iLz48L2c+PC9zdmc+");
-        -webkit-mask-image:radial-gradient(circle at 14% 13%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 20% 18%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 25% 26%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 28% 36%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 29% 47%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 25% 57%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 17% 62%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 9% 66%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7)),
-          radial-gradient(circle at 6% 76%, #000 0%, #000 calc(var(--hm-r8) * 0.55), transparent var(--hm-r8)),
-          radial-gradient(circle at 9% 86%, #000 0%, #000 calc(var(--hm-r9) * 0.55), transparent var(--hm-r9)),
-          radial-gradient(circle at 15% 90%, #000 0%, #000 calc(var(--hm-r10) * 0.55), transparent var(--hm-r10));
-        mask-image:radial-gradient(circle at 14% 13%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 20% 18%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 25% 26%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 28% 36%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 29% 47%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 25% 57%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 17% 62%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 9% 66%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7)),
-          radial-gradient(circle at 6% 76%, #000 0%, #000 calc(var(--hm-r8) * 0.55), transparent var(--hm-r8)),
-          radial-gradient(circle at 9% 86%, #000 0%, #000 calc(var(--hm-r9) * 0.55), transparent var(--hm-r9)),
-          radial-gradient(circle at 15% 90%, #000 0%, #000 calc(var(--hm-r10) * 0.55), transparent var(--hm-r10));
+        -webkit-mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask-position:-2.94% -52.78%, 5.88% -38.89%, 13.24% -16.67%, 17.65% 11.11%, 19.12% 41.67%, 13.24% 69.44%, 1.47% 83.33%, -10.29% 94.44%, -14.71% 122.22%, -10.29% 150.00%, -1.47% 161.11%;
+        mask-position:-2.94% -52.78%, 5.88% -38.89%, 13.24% -16.67%, 17.65% 11.11%, 19.12% 41.67%, 13.24% 69.44%, 1.47% 83.33%, -10.29% 94.44%, -14.71% 122.22%, -10.29% 150.00%, -1.47% 161.11%;
+        -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+        mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-noise::after{ animation:bm-hong-ms2 4.55s linear 1 0s; }
       .tw-card[data-paper="红绸"] .tw-card-main::before{
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik05NDIgNDI0YzEwNjIgMTIyLTg3NCAxMTM1LTY1IDgzNyA1MzAtMTk0LTcyIDM3OSAxOCAzNDEgMTQyLTYwIDI0OSA4IDE0NSAxNDMtOTMgMTIxLTE0NSAyMTUtMTA1IDI0NiAzNyAyOCA5NC0xOCAxNTctMTIxLTU5IDcyMi03MzcgNTQ5LTQ0NiAyMjEgMjgxLTMxOCAzMDQtNDI5IDE5Ny0zOTQtMTAzIDM4LTE3OC03NiAxMS0yNjcgOTEtOTAgNTktNzgtMTk1IDIwLTEwNCA0MC0xNTQgMzUtMTg4LTIwLTQ3LTc1IDI3LTIwOCAzMjEtNDg3IDE5My0xODMgMjE2LTM5MSAxNTAtNTE5WiIgc3R5bGU9ImZpbGw6I2I1MzUyYjtmaWxsLXJ1bGU6bm9uemVybyIvPjwvZz48L3N2Zz4=");
-        -webkit-mask-image:radial-gradient(circle at 16% 27%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 13% 35%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 9% 44%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 10% 51%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 13% 56%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 10% 63%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 11% 70%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6));
-        mask-image:radial-gradient(circle at 16% 27%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 13% 35%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 9% 44%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 10% 51%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 13% 56%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 10% 63%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 11% 70%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6));
+        -webkit-mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask-position:0.00% -13.89%, -4.41% 8.33%, -10.29% 33.33%, -8.82% 52.78%, -4.41% 66.67%, -8.82% 86.11%, -7.35% 105.56%;
+        mask-position:0.00% -13.89%, -4.41% 8.33%, -10.29% 33.33%, -8.82% 52.78%, -4.41% 66.67%, -8.82% 86.11%, -7.35% 105.56%;
+        -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+        mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-main::before{ animation:bm-hong-ms0 4.55s linear 1 0s; }
       .tw-card[data-paper="红绸"] .tw-card-edge-top::after{
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0gMTE2NSAxMjQ1Yy03Ni04My00NS0yNTcgODYtMjg5LTQxIDc1LTEzIDkzIDQ4IDkzIDI2MSAxIDQ1NS0xOTcgNTQ2LTg0IDU3IDcwIDM2IDIwMy0yMzYgNDg4LTIxMiAyMjEtMjQzIDM5MSAxNzkgODkgMjM2LTE2OCA0MjAgMjA4IDEyMiAzNDggNTAtNjkgMzEtMTQ5LTQwLTE0NC0xNTQgMTMtMjk3IDEwOC01MjEgMjMxLTE1MiA4NS0yMjktNy0xODQtMTU1IDMyLTEwNCAxNzQtMjYyIDI4Ni00MTMgMTE1LTE1NyAxOTYtMzI4LTMwLTE5My02NyA0MC0xOTQgOTctMjU2IDI5WiIgc3R5bGU9ImZpbGw6I2I1MzUyYjtmaWxsLXJ1bGU6bm9uemVybyIvPjwvZz48L3N2Zz4=");
-        -webkit-mask-image:radial-gradient(circle at 18% 38%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 23% 38%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 27% 41%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 22% 48%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 18% 56%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 23% 58%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 28% 57%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 30% 51%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7));
-        mask-image:radial-gradient(circle at 18% 38%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 23% 38%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 27% 41%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 22% 48%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 18% 56%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 23% 58%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 28% 57%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 30% 51%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7));
+        -webkit-mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask-position:2.94% 16.67%, 10.29% 16.67%, 16.18% 25.00%, 8.82% 44.44%, 2.94% 66.67%, 10.29% 72.22%, 17.65% 69.44%, 20.59% 52.78%;
+        mask-position:2.94% 16.67%, 10.29% 16.67%, 16.18% 25.00%, 8.82% 44.44%, 2.94% 66.67%, 10.29% 72.22%, 17.65% 69.44%, 20.59% 52.78%;
+        -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+        mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-top::after{ animation:bm-hong-ms1 4.55s linear 1 0s; }
       .tw-card[data-paper="红绸"] .tw-card-edge-bottom::before{
         background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjA3ODcxMiwwLDAsMC4wNzg3MTIsMjMuMDM0ODg0LDI4LjYyNTYzNykiPjxwYXRoIGQ9Ik0xMDIgMTY1NmM0NiAxNzAgMjc0IDE5NCA0MDEgMTc3LTM3NSAzNDctNDIyIDcxNy0xNzkgOTUzIDEzMiAxMjggMzEyIDE2NSA1MjggODIgNDk3LTE5MiA5NjQtNjYxIDEyNTYtNDE4IDEzNSAxMTIgOTQgNDU2IDIwIDU5OC0xMTktNzYtMjQ1LTEyMi00NTIgMCAyNzEtMzkxIDgyLTQ1NC00OTYtMzUtMjM3IDE3Mi00ODUgMjc5LTc3MiAxODctMjA2LTY2LTM3NC0yNTktMzk4LTc4My0yMC00NDEgNDMtNjY0IDkyLTc2MVpNMCAzMjQydi01MjdjNTIgNDE5IDIzNCA0OTcgNDE5IDUyN0gwWk0gMjAwNCAzMDI1Yy0yNzYgMTMxLTUxMiAxMDktMzIyLTIxNS0xNTUgMTkxLTU3MCA0MDktODc4IDQzMWg4OTRjMTMzLTIxIDI2Ni0xMzUgMzA2LTIxNlpNIDIyMDIgMjkzNmMtMzAgMTQ2LTkxIDE4Mi0xNzAgMTA2IDAgNzYtMTEyIDE5My0yMzYgMTk5bDQwNiAxdi0zMDZaIiBzdHlsZT0iZmlsbDojYjUzNTJiO2ZpbGwtcnVsZTpub256ZXJvIi8+PC9nPjwvc3ZnPg==");
-        -webkit-mask-image:radial-gradient(circle at 5% 88%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 5% 80%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 8% 73%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 15% 71%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 23% 71%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 29% 74%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 29% 82%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 24% 88%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7)),
-          radial-gradient(circle at 30% 90%, #000 0%, #000 calc(var(--hm-r8) * 0.55), transparent var(--hm-r8));
-        mask-image:radial-gradient(circle at 5% 88%, #000 0%, #000 calc(var(--hm-r0) * 0.55), transparent var(--hm-r0)),
-          radial-gradient(circle at 5% 80%, #000 0%, #000 calc(var(--hm-r1) * 0.55), transparent var(--hm-r1)),
-          radial-gradient(circle at 8% 73%, #000 0%, #000 calc(var(--hm-r2) * 0.55), transparent var(--hm-r2)),
-          radial-gradient(circle at 15% 71%, #000 0%, #000 calc(var(--hm-r3) * 0.55), transparent var(--hm-r3)),
-          radial-gradient(circle at 23% 71%, #000 0%, #000 calc(var(--hm-r4) * 0.55), transparent var(--hm-r4)),
-          radial-gradient(circle at 29% 74%, #000 0%, #000 calc(var(--hm-r5) * 0.55), transparent var(--hm-r5)),
-          radial-gradient(circle at 29% 82%, #000 0%, #000 calc(var(--hm-r6) * 0.55), transparent var(--hm-r6)),
-          radial-gradient(circle at 24% 88%, #000 0%, #000 calc(var(--hm-r7) * 0.55), transparent var(--hm-r7)),
-          radial-gradient(circle at 30% 90%, #000 0%, #000 calc(var(--hm-r8) * 0.55), transparent var(--hm-r8));
+        -webkit-mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        mask-image:radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%),
+          radial-gradient(circle, #000 0%, #000 55%, transparent 100%);
+        -webkit-mask-position:-16.18% 155.56%, -16.18% 133.33%, -11.76% 113.89%, -1.47% 108.33%, 10.29% 108.33%, 19.12% 116.67%, 19.12% 138.89%, 11.76% 155.56%, 20.59% 161.11%;
+        mask-position:-16.18% 155.56%, -16.18% 133.33%, -11.76% 113.89%, -1.47% 108.33%, 10.29% 108.33%, 19.12% 116.67%, 19.12% 138.89%, 11.76% 155.56%, 20.59% 161.11%;
+        -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+        mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
       }
       .tw-card[data-paper="红绸"]:not(.editing):not(:focus-within):has(> .tw-card-main > .tw-card-head:hover) .tw-card-edge-bottom::before{ animation:bm-hong-ms4 4.55s linear 1 0s; }
       @keyframes bm-hong-ms3{
-        0.00% { --hm-r0:0%; }
-        2.53% { --hm-r1:0%; }
-        5.05% { --hm-r2:0%; }
-        7.47% { --hm-r0:19%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        7.58% { --hm-r3:0%; }
-        10.00% { --hm-r1:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        10.11% { --hm-r4:0%; }
-        12.53% { --hm-r2:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        12.64% { --hm-r5:0%; }
-        15.05% { --hm-r3:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        15.16% { --hm-r6:0%; }
-        17.58% { --hm-r4:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        17.69% { --hm-r7:0%; }
-        20.11% { --hm-r5:22%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        22.64% { --hm-r6:22%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        25.16% { --hm-r7:24%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        81.76% { --hm-r7:24%; }
-        83.34% { --hm-r6:22%; }
-        84.92% { --hm-r5:22%; }
-        86.51% { --hm-r4:21%; }
-        86.59% { --hm-r7:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        88.09% { --hm-r3:21%; }
-        88.18% { --hm-r6:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        89.67% { --hm-r2:21%; }
-        89.76% { --hm-r5:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        91.25% { --hm-r1:20%; }
-        91.34% { --hm-r4:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        92.84% { --hm-r0:19%; }
-        92.92% { --hm-r3:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        94.51% { --hm-r2:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        96.09% { --hm-r1:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        97.67% { --hm-r0:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        100.00% {  }
+        0.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        2.53% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        5.05% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        7.47% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        7.58% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        10.00% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        10.11% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        12.53% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        12.64% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        15.05% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        15.16% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        17.58% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        17.69% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        20.11% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; }
+        22.64% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; }
+        25.16% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; }
+        81.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        83.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        84.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 42% 84.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.59% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; }
+        88.09% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        88.18% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; }
+        89.67% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        89.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        91.25% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        91.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        92.84% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        92.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        94.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        96.09% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        97.67% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        100.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
       }
       @keyframes bm-hong-ms2{
-        0.00% {  }
-        10.99% { --hm-r0:0%; }
-        13.52% { --hm-r1:0%; }
-        16.04% { --hm-r2:0%; }
-        18.46% { --hm-r0:19%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        18.57% { --hm-r3:0%; }
-        20.99% { --hm-r1:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        21.10% { --hm-r4:0%; }
-        23.52% { --hm-r2:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        23.63% { --hm-r5:0%; }
-        26.04% { --hm-r3:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        26.15% { --hm-r6:0%; }
-        28.57% { --hm-r4:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        28.68% { --hm-r7:0%; }
-        31.10% { --hm-r5:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        31.21% { --hm-r8:0%; }
-        33.63% { --hm-r6:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        33.74% { --hm-r9:0%; }
-        36.15% { --hm-r7:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        36.26% { --hm-r10:0%; }
-        38.68% { --hm-r8:22%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        41.21% { --hm-r9:22%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        43.74% { --hm-r10:24%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        81.76% { --hm-r10:24%; }
-        83.34% { --hm-r9:22%; }
-        84.92% { --hm-r8:22%; }
-        86.51% { --hm-r7:21%; }
-        86.59% { --hm-r10:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        88.09% { --hm-r6:21%; }
-        88.18% { --hm-r9:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        89.67% { --hm-r5:21%; }
-        89.76% { --hm-r8:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        91.25% { --hm-r4:21%; }
-        91.34% { --hm-r7:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        92.84% { --hm-r3:21%; }
-        92.92% { --hm-r6:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        94.42% { --hm-r2:20%; }
-        94.51% { --hm-r5:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        96.00% { --hm-r1:20%; }
-        96.09% { --hm-r4:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        97.58% { --hm-r0:19%; }
-        97.67% { --hm-r3:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        99.25% { --hm-r2:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        100.84% { --hm-r1:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        102.42% { --hm-r0:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        0.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        10.99% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        13.52% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        16.04% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        18.46% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        18.57% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        20.99% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        21.10% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        23.52% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        23.63% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        26.04% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        26.15% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        28.57% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        28.68% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        31.10% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        31.21% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        33.63% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        33.74% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        36.15% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        36.26% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        38.68% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; }
+        41.21% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; }
+        43.74% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; }
+        81.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        83.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        84.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.59% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; }
+        88.09% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 38% 76.0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        88.18% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; }
+        89.67% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        89.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        91.25% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        91.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        92.84% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        92.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        94.42% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        94.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        96.00% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        96.09% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        97.58% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        97.67% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        99.25% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        100.84% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        102.42% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
       }
       @keyframes bm-hong-ms0{
-        0.00% {  }
-        24.62% { --hm-r0:0%; }
-        27.14% { --hm-r1:0%; }
-        29.67% { --hm-r2:0%; }
-        32.09% { --hm-r0:17%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        32.20% { --hm-r3:0%; }
-        34.62% { --hm-r1:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        34.73% { --hm-r4:0%; }
-        37.14% { --hm-r2:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        37.25% { --hm-r5:0%; }
-        39.67% { --hm-r3:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        39.78% { --hm-r6:0%; }
-        42.20% { --hm-r4:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        44.73% { --hm-r5:19%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        47.25% { --hm-r6:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        81.76% { --hm-r6:20%; }
-        83.34% { --hm-r5:19%; }
-        84.92% { --hm-r4:18%; }
-        86.51% { --hm-r3:18%; }
-        86.59% { --hm-r6:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        88.09% { --hm-r2:18%; }
-        88.18% { --hm-r5:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        89.67% { --hm-r1:18%; }
-        89.76% { --hm-r4:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        91.25% { --hm-r0:17%; }
-        91.34% { --hm-r3:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        92.92% { --hm-r2:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        94.51% { --hm-r1:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        96.09% { --hm-r0:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        100.00% {  }
+        0.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        24.62% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        27.14% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        29.67% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        32.09% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        32.20% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        34.62% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        34.73% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        37.14% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        37.25% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        39.67% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; }
+        39.78% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        42.20% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; }
+        44.73% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; }
+        47.25% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; }
+        81.76% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        83.34% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        84.92% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.51% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.59% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; }
+        88.09% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 30% 60.0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        88.18% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; }
+        89.67% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        89.76% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; }
+        91.25% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        91.34% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        92.92% { -webkit-mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        94.51% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        96.09% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        100.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
       }
       @keyframes bm-hong-ms1{
-        0.00% {  }
-        35.60% { --hm-r0:0%; }
-        38.13% { --hm-r1:0%; }
-        40.66% { --hm-r2:0%; }
-        43.08% { --hm-r0:17%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        43.19% { --hm-r3:0%; }
-        45.60% { --hm-r1:17%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        45.71% { --hm-r4:0%; }
-        48.13% { --hm-r2:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        48.24% { --hm-r5:0%; }
-        50.66% { --hm-r3:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        50.77% { --hm-r6:0%; }
-        53.19% { --hm-r4:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        53.30% { --hm-r7:0%; }
-        55.71% { --hm-r5:18%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        58.24% { --hm-r6:19%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        60.77% { --hm-r7:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        81.76% { --hm-r7:20%; }
-        83.34% { --hm-r6:19%; }
-        84.92% { --hm-r5:18%; }
-        86.51% { --hm-r4:18%; }
-        86.59% { --hm-r7:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        88.09% { --hm-r3:18%; }
-        88.18% { --hm-r6:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        89.67% { --hm-r2:18%; }
-        89.76% { --hm-r5:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        91.25% { --hm-r1:17%; }
-        91.34% { --hm-r4:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        92.84% { --hm-r0:17%; }
-        92.92% { --hm-r3:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        94.51% { --hm-r2:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        96.09% { --hm-r1:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        97.67% { --hm-r0:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        100.00% {  }
+        0.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        35.60% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        38.13% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        40.66% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        43.08% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        43.19% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        45.60% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        45.71% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        48.13% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        48.24% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        50.66% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        50.77% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        53.19% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; }
+        53.30% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        55.71% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; }
+        58.24% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; }
+        60.77% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; }
+        81.76% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        83.34% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        84.92% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.51% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 34% 68.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.59% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; }
+        88.09% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 32% 64.0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        88.18% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; }
+        89.67% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        89.76% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; }
+        91.25% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        91.34% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        92.84% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        92.92% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 28% 56.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        94.51% { -webkit-mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        96.09% { -webkit-mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:26% 52.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        97.67% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        100.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
       }
       @keyframes bm-hong-ms4{
-        0.00% {  }
-        48.79% { --hm-r0:0%; }
-        51.32% { --hm-r1:0%; }
-        53.85% { --hm-r2:0%; }
-        56.26% { --hm-r0:19%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        56.37% { --hm-r3:0%; }
-        58.79% { --hm-r1:20%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        58.90% { --hm-r4:0%; }
-        61.32% { --hm-r2:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        61.43% { --hm-r5:0%; }
-        63.85% { --hm-r3:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        63.96% { --hm-r6:0%; }
-        66.37% { --hm-r4:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        66.48% { --hm-r7:0%; }
-        68.90% { --hm-r5:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        69.01% { --hm-r8:0%; }
-        71.43% { --hm-r6:21%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        73.96% { --hm-r7:22%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        76.48% { --hm-r8:24%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
-        81.76% { --hm-r8:24%; }
-        83.34% { --hm-r7:22%; }
-        84.92% { --hm-r6:21%; }
-        86.51% { --hm-r5:21%; }
-        86.59% { --hm-r8:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        88.09% { --hm-r4:21%; }
-        88.18% { --hm-r7:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        89.67% { --hm-r3:21%; }
-        89.76% { --hm-r6:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        91.25% { --hm-r2:21%; }
-        91.34% { --hm-r5:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        92.84% { --hm-r1:20%; }
-        92.92% { --hm-r4:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        94.42% { --hm-r0:19%; }
-        94.51% { --hm-r3:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        96.09% { --hm-r2:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        97.67% { --hm-r1:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        99.25% { --hm-r0:0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
-        100.00% {  }
+        0.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        48.79% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        51.32% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        53.85% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        56.26% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        56.37% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        58.79% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        58.90% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        61.32% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        61.43% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        63.85% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        63.96% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        66.37% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        66.48% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        68.90% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        69.01% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.16,.72,.3,1); }
+        71.43% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; }
+        73.96% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; }
+        76.48% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; }
+        81.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        83.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        84.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 44% 88.0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        86.59% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; }
+        88.09% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 38% 76.0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        88.18% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; }
+        89.67% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        89.76% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; }
+        91.25% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        91.34% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        92.84% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        92.92% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        94.42% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; animation-timing-function:cubic-bezier(.4,0,.2,1); }
+        94.51% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 36% 72.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        96.09% { -webkit-mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 34% 68.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        97.67% { -webkit-mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:32% 64.0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        99.25% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+        100.00% { -webkit-mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; mask-size:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
       }
 
       .tw-card[data-paper="红绸"] .tw-card-main::after{
