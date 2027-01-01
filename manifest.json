@@ -993,6 +993,16 @@
       "series": "字造"
     },
     {
+      "id": "假洋鬼子",
+      "name": "假洋鬼子",
+      "type": "paper",
+      "author": "羽鳞君",
+      "version": "1.0.0",
+      "description": "假洋鬼子便签皮肤：黑色高礼帽配大圆白底与书法题字，字中嵌金牙点缀；圆内下半部为书写区，拖进画布新建卡片。",
+      "url": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/materials/假洋鬼子.js",
+      "previewUrl": "https://raw.githubusercontent.com/miaoziguan/bamboo-material-market/main/previews/假洋鬼子.svg"
+    },
+    {
       "id": "白菜",
       "name": "白菜",
       "type": "sticker",
